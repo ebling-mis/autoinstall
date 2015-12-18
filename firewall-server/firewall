@@ -1,0 +1,268 @@
+#!/bin/sh
+
+# /etc/init.d/firewall
+# FIREWALL CONFIGURATION SCRIPT
+# Load and save iptables rules to provide a firewall service for the
+# system
+# Contact : webmailadress1@gmail.com
+
+### BEGIN INIT INFO
+# Provides:          firewall
+# Default-Start:     S
+# Default-Stop:      0 6
+# Required-Start:    $local_fs
+# Required-Stop:     $local_fs
+# Short-Description: Save and restore firewall rules
+# Description:       Load and save IPTABLES rules to provide a firewall for
+#                    the system (server).
+# X-Start-Before:    $network
+# X-Stop-After:      $network
+### END INIT INFO
+
+# Infos variables
+# These variables are used by this script, but also by update scripts
+# to identify the firewall version.
+# The FIREWALL_REV_NUM variable must by an integer and it must be
+# incremented at each modification of this script.
+FIREWALL_VERSION=server
+FIREWALL_REV_NUM=20151213 # FIXME
+FIREWALL_REV_DATE="Dec 13th, 2015"
+
+
+# Script variables
+PATH="/sbin:/bin"
+IPTABLES=/sbin/iptables
+IFACE_WEB=eth0
+IFACE_LAN=eth1
+
+
+# LSB standards:
+# http://refspecs.linuxfoundation.org/LSB_3.1.0/LSB-Core-generic/LSB-Core-generic/iniscrptact.html
+. /lib/lsb/init-functions
+
+
+############### DEMARRAGE DU DEMON ###############
+firewall_start() {
+    # Test de l'installation d'IPTABLES
+    if ! [ -x $IPTABLES ]; then
+        log_failure_msg "Couldn't find iptables on the system !"
+        exit 5 # program is not installed
+    fi
+
+    # Vidange des tables et filtres existants
+    $IPTABLES -F # Flusher
+    $IPTABLES -X # Supprimer les chaînes utilisateur
+    $IPTABLES -Z # RAZ des compteurs d'octets et de paquets
+    $IPTABLES -F INPUT
+    $IPTABLES -F OUTPUT
+    $IPTABLES -F FORWARD
+    $IPTABLES -t nat -F
+    $IPTABLES -t nat -X
+    $IPTABLES -t nat -Z
+    $IPTABLES -t mangle -F
+    $IPTABLES -t mangle -X
+    $IPTABLES -t mangle -Z
+
+
+    # Réglage des politiques par défaut
+    # Filter est la table par défaut, pas besoin de la spécifier
+    $IPTABLES -P INPUT DROP # Connexions entrantes bloquées par défaut (P)
+    $IPTABLES -P FORWARD DROP # Connexions destinées à être routées bloquées par défaut (P)
+    $IPTABLES -P OUTPUT DROP # Connexions sortantes bloquées par défaut (P)
+
+
+    # Configuration de la boucle locale
+    $IPTABLES -A INPUT -i lo -s 127.0.0.1/8 -d 127.0.0.1/8 -j ACCEPT
+    $IPTABLES -A OUTPUT -o lo -s 127.0.0.1/8 -d 127.0.0.1/8 -j ACCEPT
+
+
+    # Suppression des paquets invalides
+    $IPTABLES -A INPUT -m conntrack --ctstate INVALID -j DROP # Connexions invalides rejetées
+
+
+    # Sécurisation de TCP
+    # Les transferts par TCP (mode connecté) sont constitués de requêtes possédant des flags.
+    # Établissement d'une connexion : trois requêtes, SYN, SYN-ACK, ACK.
+    # Destruction d'une connexion : deux requêtes, FIN, ACK (pour le client ET le serveur)
+    $IPTABLES -N CHECK_BAD_TCP # Nouvelle chaîne pour gérer les paquets TCP mal construits
+    $IPTABLES -A CHECK_BAD_TCP -p tcp -m conntrack --ctstate NEW,RELATED ! --tcp-flags ALL SYN -j DROP # Autre que SYN au début
+    $IPTABLES -A CHECK_BAD_TCP -p tcp --tcp-flags ALL NONE -j DROP # Sans flags
+    $IPTABLES -A CHECK_BAD_TCP -p tcp --tcp-flags ALL ALL -j DROP # Avec tous les flags
+    $IPTABLES -A CHECK_BAD_TCP -p tcp --tcp-flags ALL FIN,URG,PSH -j DROP # Paquets de fin avec données urgentes
+    $IPTABLES -A CHECK_BAD_TCP -p tcp --tcp-flags ALL SYN,RST,ACK,FIN,URG -j DROP # tous flags sauf données (PSH)
+    $IPTABLES -A CHECK_BAD_TCP -p tcp --tcp-flags SYN,RST SYN,RST -j DROP # SYN+RST
+    $IPTABLES -A CHECK_BAD_TCP -p tcp --tcp-flags SYN,FIN SYN,FIN -j DROP # SYN+FIN
+    $IPTABLES -A CHECK_BAD_TCP -j RETURN # retour à la chaîne appelante
+
+    # Analyse des paquets TCP entrants (à compléter avec des règles spécifiques)
+    $IPTABLES -N INPUT_TCP
+    $IPTABLES -A INPUT_TCP -j CHECK_BAD_TCP
+    $IPTABLES -A INPUT_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT # TCP déjà établi
+    #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -m recent --name SSH --set # SSH : protection contre la force brute
+    #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -m recent --name SSH --update --seconds 60 --hitcount 4 --rttl -j DROP # SSH
+    #$IPTABLES -A INPUT_TCP -p tcp -i $IFACE_LAN --dport ssh -m conntrack --ctstate NEW -j ACCEPT # SSH sur ETH1 (l'interface ETH0 est gérée par KNOCKD)
+    #$IPTABLES -A INPUT_TCP -j LOG --log-prefix "INPUT PACKET DROPPED:" --log-level 6
+    # Analyse des paquets TCP routés (à compléter avec des règles spécifiques)
+    $IPTABLES -N FORWARD_TCP
+    $IPTABLES -A FORWARD_TCP -j CHECK_BAD_TCP
+    $IPTABLES -A FORWARD_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT # TCP déjà établi
+    $IPTABLES -A FORWARD_TCP -p tcp -i $IFACE_LAN -o $IFACE_WEB -m conntrack --ctstate RELATED -j ACCEPT # Laisser sortir le RELATED
+    $IPTABLES -A FORWARD_TCP -p tcp -i $IFACE_LAN -o $IFACE_WEB --sport 1024:65535 -m multiport --dports ftp,smtp,http,pop3,imap,https,ssh -m conntrack --ctstate NEW -j ACCEPT # Ports ouverts vers l'extérieur
+    #$IPTABLES -A FORWARD_TCP -j LOG --log-prefix "FORWARD PACKET DROPPED:" --log-level 6
+    # Analyse des paquets TCP sortants (à compléter avec des règles spécifiques)
+    $IPTABLES -N OUTPUT_TCP
+    $IPTABLES -A OUTPUT_TCP -p tcp -m conntrack --ctstate NEW,RELATED ! --tcp-flags ALL SYN -j DROP
+    $IPTABLES -A OUTPUT_TCP -p tcp -m conntrack --ctstate RELATED -j ACCEPT
+    $IPTABLES -A OUTPUT_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT
+    $IPTABLES -A OUTPUT_TCP -p tcp --sport 1024:65535 -m multiport --dports ftp,smtp,http,pop3,imap,https,ssh -m conntrack --ctstate NEW -j ACCEPT # Ports ouverts
+    #$IPTABLES -A OUTPUT_TCP -j LOG --log-prefix "OUTPUT PACKET DROPPED:" --log-level 6
+
+
+    # Sécurisation de UDP
+    # Analyse des paquets UDP entrants (à compléter avec des règles spécifiques)
+    $IPTABLES -N INPUT_UDP
+    $IPTABLES -A INPUT_UDP -p udp --sport ntp -m conntrack --ctstate ESTABLISHED -j ACCEPT # Réponses relatives à des requêtes NTP
+    $IPTABLES -A INPUT_UDP -p udp --sport domain -m conntrack --ctstate ESTABLISHED -j ACCEPT # Réponses relatives à des requêtes DNS
+    $IPTABLES -A INPUT_UDP -p udp --sport bootps --dport bootpc -m conntrack --ctstate ESTABLISHED -j ACCEPT # Réponses DHCP
+    #$IPTABLES -A INPUT_UDP -p udp -i $IFACE_LAN --dport ntp -m conntrack --ctstate NEW -j ACCEPT # Requêtes NTP sur LAN
+    #$IPTABLES -A INPUT_UDP -p udp -i $IFACE_LAN --dport domain -m conntrack --ctstate NEW -j ACCEPT # Requêtes DNS sur LAN
+    #$IPTABLES -A INPUT_UDP -p udp -i $IFACE_LAN --dport bootps -m conntrack --ctstate NEW -j ACCEPT # Requêtes DHCP sur LAN
+    #$IPTABLES -A INPUT_UDP -j LOG --log-prefix "INPUT PACKET DROPPED:" --log-level 6
+    # Analyse des paquets UDP routés (à compléter avec des règles spécifiques)
+    $IPTABLES -N FORWARD_UDP
+    $IPTABLES -A FORWARD_UDP -p udp -i $IFACE_LAN -o $IFACE_WEB --dport domain -j ACCEPT # Requêtes DNS vers l'extérieur
+    $IPTABLES -A FORWARD_UDP -p udp -i $IFACE_LAN -o $IFACE_WEB --dport ntp -j ACCEPT # Requêtes NTP vers l'extérieur
+    $IPTABLES -A FORWARD_UDP -p udp --sport domain -m conntrack --ctstate ESTABLISHED -j ACCEPT # Réponses relatives à des requêtes DNS
+    $IPTABLES -A FORWARD_UDP -p udp --sport ntp -m conntrack --ctstate ESTABLISHED -j ACCEPT # Réponses relatives à des requêtes NTP
+    #$IPTABLES -A FORWARD_UDP -j LOG --log-prefix "FORWARD PACKET DROPPED:" --log-level 6
+    # Analyse des paquets UDP sortants (à compléter avec des règles spécifiques)
+    $IPTABLES -N OUTPUT_UDP
+    $IPTABLES -A OUTPUT_UDP -p udp -m conntrack --ctstate ESTABLISHED -j ACCEPT # échanges UDP en cours
+    $IPTABLES -A OUTPUT_UDP -p udp --sport bootpc --dport bootps -j ACCEPT # Requêtes DHCP
+    $IPTABLES -A OUTPUT_UDP -p udp --dport ntp -j ACCEPT # Requêtes NTP
+    $IPTABLES -A OUTPUT_UDP -p udp --dport domain -j ACCEPT # Requêtes DNS
+    #$IPTABLES -A OUTPUT_UDP -j LOG --log-prefix "OUTPUT PACKET DROPPED:" --log-level 6
+
+
+    # Sécurisation de ICMP
+    # Analyse des paquets ICMP entrants (à compléter avec des règles spécifiques)
+    $IPTABLES -N INPUT_ICMP
+    $IPTABLES -A INPUT_ICMP -p icmp -m pkttype --pkt-type broadcast -j DROP # Supprimer tous les paquets ICMP broadcastés
+    $IPTABLES -A INPUT_ICMP -p icmp --icmp-type echo-reply -m conntrack --ctstate ESTABLISHED -j ACCEPT  # Réponses ping
+    $IPTABLES -A INPUT_ICMP -p icmp --icmp-type destination-unreachable -m conntrack --ctstate RELATED -j ACCEPT # Réponses erreurs d'adresses
+    $IPTABLES -A INPUT_ICMP -p icmp --icmp-type time-exceeded -m conntrack --ctstate RELATED -j ACCEPT # Réponses traceroute
+    $IPTABLES -A INPUT_ICMP -p icmp --icmp-type echo-request -m conntrack --ctstate NEW,ESTABLISHED -m limit --limit 4/s -j ACCEPT # Accepter le ping
+    #echo 1 > /proc/sys/net/ipv4/icmp_echo_ignore_broadcasts
+    #echo 1 > /proc/sys/net/ipv4/icmp_ignore_bogus_error_responses
+    # Analyse des paquets ICMP routés (à compléter avec des règles spécifiques)
+    $IPTABLES -N FORWARD_ICMP
+    $IPTABLES -A FORWARD_ICMP -p icmp -m pkttype --pkt-type broadcast -j DROP # Supprimer tous les paquets ICMP broadcastés
+    $IPTABLES -A FORWARD_ICMP -p icmp --icmp-type echo-reply -m conntrack --ctstate ESTABLISHED -j ACCEPT  # Réponses ping
+    $IPTABLES -A FORWARD_ICMP -p icmp --icmp-type destination-unreachable -m conntrack --ctstate RELATED -j ACCEPT # Réponses erreurs d'adresses
+    $IPTABLES -A FORWARD_ICMP -p icmp --icmp-type time-exceeded -m conntrack --ctstate RELATED -j ACCEPT # Réponses traceroute
+    $IPTABLES -A FORWARD_ICMP -p icmp --icmp-type echo-request -m conntrack --ctstate NEW,ESTABLISHED -m limit --limit 4/s -j ACCEPT # Accepter le ping
+    # Analyse des paquets ICMP sortants (à compléter avec des règles spécifiques)
+    $IPTABLES -N OUTPUT_ICMP
+    $IPTABLES -A OUTPUT_ICMP -p icmp --icmp-type echo-request -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT # Ping et traceroute
+    $IPTABLES -A OUTPUT_ICMP -p icmp --icmp-type echo-reply -m conntrack --ctstate ESTABLISHED -j ACCEPT # Renvoyer les réponses ping
+
+
+    # Application des politiques utilisateur
+    # En entrée
+    $IPTABLES -A INPUT -p tcp -j INPUT_TCP
+    $IPTABLES -A INPUT -p udp -j INPUT_UDP
+    $IPTABLES -A INPUT -p icmp -j INPUT_ICMP
+    # En routage
+    $IPTABLES -A FORWARD -p tcp -j FORWARD_TCP
+    $IPTABLES -A FORWARD -p udp -j FORWARD_UDP
+    $IPTABLES -A FORWARD -p icmp -j FORWARD_ICMP
+    # En sortie
+    $IPTABLES -A OUTPUT -p tcp -j OUTPUT_TCP
+    $IPTABLES -A OUTPUT -p udp -j OUTPUT_UDP
+    $IPTABLES -A OUTPUT -p icmp -j OUTPUT_ICMP
+
+    # Activation du partage de connexion
+    $IPTABLES -t nat -A POSTROUTING -o $IFACE_WEB -j MASQUERADE
+}
+
+firewall_stop () {
+    # Test de l'installation d'IPTABLES
+    if ! [ -x $IPTABLES ]; then
+        log_failure_msg "Couldn't find iptables on the system !"
+        exit 5 # program is not installed
+    fi
+
+    $IPTABLES -F
+    $IPTABLES -X
+    $IPTABLES -t nat -F
+    $IPTABLES -t nat -X
+    $IPTABLES -t mangle -F
+    $IPTABLES -t mangle -X
+    $IPTABLES -P INPUT DROP
+    $IPTABLES -P FORWARD DROP
+    $IPTABLES -P OUTPUT DROP
+}
+
+firewall_clear() {
+    # Test de l'installation d'IPTABLES
+    if ! [ -x $IPTABLES ]; then
+        log_failure_msg "Couldn't find iptables on the system !"
+        exit 5 # program is not installed
+    fi
+
+    $IPTABLES -F
+    $IPTABLES -X
+    $IPTABLES -Z
+    $IPTABLES -F INPUT
+    $IPTABLES -F OUTPUT
+    $IPTABLES -F FORWARD
+    $IPTABLES -t nat -F
+    $IPTABLES -t nat -X
+    $IPTABLES -t nat -Z
+    $IPTABLES -t mangle -F
+    $IPTABLES -t mangle -X
+    $IPTABLES -t mangle -Z
+    $IPTABLES -P INPUT ACCEPT
+    $IPTABLES -P OUTPUT ACCEPT
+    $IPTABLES -P FORWARD ACCEPT
+}
+
+firewall_status() {
+    # Test de l'installation d'IPTABLES
+    if ! [ -x $IPTABLES ]; then
+        log_failure_msg "Couldn't find iptables on the system !"
+        exit 5 # program is not installed
+    fi
+
+    $IPTABLES -v -L -n
+}
+
+
+############### GESTION DU DEMON ###############
+case "$1" in
+    start)
+        log_action_begin_msg "Starting firewall daemon ($FIREWALL_VERSION version from $FIREWALL_REV_DATE)"
+        firewall_start
+        log_action_end_msg $?
+        ;;
+    restart|force-reload) # LSB-compliance
+        $0 stop && $0 start
+        ;;
+    stop)
+        log_action_begin_msg "Stopping firewall daemon (all connection attempts are dropped)"
+        firewall_stop
+        log_action_end_msg $?
+        ;;
+    status)
+        firewall_status &> /dev/null
+        return 4
+        ;;
+    clear)
+        log_warning_msg "Reseting firewall daemon: the system is NOT protected anymore !"
+        firewall_clear
+        ;;
+    *)
+        log_failure_msg "Usage : $0 {start|stop|restart|force-reload|status|clear}"
+        exit 2 # Invalid or excess argument(s)
+        ;;
+esac

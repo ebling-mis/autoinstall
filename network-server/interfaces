@@ -1,0 +1,20 @@
+# /etc/network/interfaces
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+# eth0 network interface, connected to the internet
+allow-hotplug eth0
+iface eth0 inet dhcp
+
+# eth1 network interface, connected to the LAN
+auto eth1
+iface eth1 inet static
+    address 10.0.0.1
+    netmask 255.255.255.0
+    broadcast 10.0.0.255

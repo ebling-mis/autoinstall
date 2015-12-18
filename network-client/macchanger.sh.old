@@ -1,0 +1,58 @@
+#!/bin/bash
+
+# List the interfaces you want to change the MAC adress here
+IFACES="eth0 wlan0"
+
+function rand16 {
+    RANGE=255
+    randomValue=0
+    loopNumber=$(($RANDOM % 1000))
+    while [ $loopNumber -ge 0 ]; do
+        randomValue=$((($randomValue * $RANDOM + 1) % $RANGE))
+        loopNumber=$(($loopNumber - 1))
+    done
+    random16Value=$(echo "obase=16;$randomValue" | bc)
+    if [ ${#randomValue} -eq 1 ]; then
+        echo "0${random16Value}"
+    else
+        echo "${random16Value}"
+    fi
+}
+
+if [[ ! $USER = "root" ]]; then
+    echo "Operation not permitted"
+    exit 1
+fi
+
+for i in $IFACES; do
+    # Creating a new MAC adress
+    currentMAC=$(/sbin/ifconfig | grep $i | head -n 1 | awk '{print $NF}')
+    newMAC=$(echo "${currentMAC:0:8}:$(rand16):$(rand16):$(rand16)" | tr [A-Z] [a-z])
+
+    # Testing if the interface exists
+    ip link show $i &> /dev/null
+    if [[ $? -ne 0 ]]; then
+        echo "Device \"$i\" does not exist."
+    else
+        # Applying the new adress
+        ip link show $i | grep UP -q &> /dev/null
+        if [[ $? -ne 0 ]]; then
+            if [ ${currentMAC} ]; then # if currentMAC is not empty
+                ifconfig $i hw ether $newMAC
+                echo "[$i] Saving new MAC adress: $newMAC (replacing $currentMAC)"
+            else
+                echo "[$i] Interface is disabled and has been skipped"
+            fi
+        else
+            if [[ $# -eq 1 && "$1" == "-f" ]]; then
+                ip link set $i down
+                ifconfig $i hw ether $newMAC
+                echo "[$i] Forcing new MAC adress: $newMAC (replacing $currentMAC)"
+                ip link set $i up
+            else
+                echo "[$i] Network is running, use '$0 -f' to force restarting"
+            fi
+        fi
+    fi
+done
+

@@ -1,0 +1,155 @@
+# /etc/bash.bashrc
+# System-wide .bashrc file for interactive bash(1) shells.
+
+# If not running interactively, don't do anything
+[ -z "$PS1" ] && return
+
+# Check the window size after each command and, if necessary,
+# update the values of LINES and COLUMNS.
+shopt -s checkwinsize
+
+# Aliases
+alias ls='ls --classify --tabsize=0 --literal --color=auto --show-control-chars --human-readable --group-directories-first'
+alias grep='grep --color=auto'
+alias less='less -R'
+alias halt='poweroff'
+alias search='find . -type f -exec grep -il "$1" {} \;'
+alias cleantmp='find . -name '*~' -delete'
+alias netbeans='/usr/local/netbeans-8.0.1/bin/netbeans'
+
+# Configure most as man-pager if it is installed
+[ -x /usr/bin/most ] && export MANPAGER=most
+
+# Change default editor
+[ -x /usr/bin/vim ] && export EDITOR=/usr/bin/vim
+
+# 8-Bits color variables (n: normal; i: intense color; b: bold)
+# See http://misc.flogisoft.com/bash/tip_colors_and_formatting
+# for other colors and compatibility issues
+n_grey="\[\033[0;30m\]"
+i_grey="\[\033[0;90m\]"
+b_grey="\[\033[1;30m\]"
+n_red="\[\033[0;31m\]"
+i_red="\[\033[0;91m\]"
+b_red="\[\033[1;31m\]"
+n_green="\[\033[0;32m\]"
+i_green="\[\033[0;92m\]"
+b_green="\[\033[1;32m\]"
+n_yellow="\[\033[0;33m\]"
+i_yellow="\[\033[0;93m\]"
+b_yellow="\[\033[1;33m\]"
+n_blue="\[\033[0;34m\]"
+i_blue="\[\033[0;94m\]"
+b_blue="\[\033[1;34m\]"
+n_purple="\[\033[0;35m\]"
+i_purple="\[\033[0;95m\]"
+b_purple="\[\033[1;35m\]"
+n_cyan="\[\033[0;36m\]"
+i_cyan="\[\033[0;96m\]"
+b_cyan="\[\033[1;36m\]"
+n_white="\[\033[0;37m\]"
+i_white="\[\033[0;97m\]"
+b_white="\[\033[1;37m\]"
+c_reset="\[\033[0m\]"
+
+# Convert CRLF to LF in a file (for Git purpose mainly, if dos2unix is not installed)
+function crlf2lf {
+    TMP_FILE=$(mktemp)
+    tr -d '\r' < $1 > $TMP_FILE
+    mv $TMP_FILE $1
+}
+
+# Show Git branch in the prompt
+# See /usr/lib/git-core/git-sh-prompt
+function parse_git_branch {
+    local repo_info="$(git rev-parse --git-dir --short HEAD 2> /dev/null)"
+
+    # Git not installed or not in a Git repository: return immediately
+    if [ -z "$repo_info" ]; then
+        return
+    fi
+
+    # Git directory
+    #local git_dir="${repo_info%$'\n'*}"
+
+    local git_branch=$(git symbolic-ref HEAD 2> /dev/null)
+    if [ -n "$git_branch" ]; then
+        git_ps1="${git_branch##refs/heads/}" # Branch name
+    else
+        git_ps1="${repo_info##*$'\n'}" # Sha-1 short
+    fi
+
+    # Check for staged but uncommited changes
+    if ! git diff --cached --no-ext-diff --quiet --exit-code; then
+        echo "${c_reset} [${n_yellow}${git_ps1}${c_reset}]"
+        return
+    # Check for unstaged changes
+    elif ! git diff --no-ext-diff --quiet --exit-code; then
+        echo "${c_reset} [${n_red}${git_ps1}${c_reset}]"
+        return
+    else
+        echo "${c_reset} [${n_green}${git_ps1}${c_reset}]"
+        return
+    fi
+}
+
+function prompt_func() {
+    local previous_return_value=$?
+    # Use a different color for root
+    if [ "`id -u`" -eq 0 ]; then
+        local username="${b_blue}\u"
+        # Disable commands history, may be usefull for hackers
+        export HISTFILE=/dev/null
+    else
+        local username="${b_red}\u"
+    fi
+    # tty can't handle "intense" colors...
+    case "$TERM" in
+    xterm)
+        local prompt="${i_grey}\A ${username}${i_yellow}@${b_white}\h ${i_green}\w$(parse_git_branch) ${n_yellow}\$"
+        ;;
+    *)
+        local prompt="${b_grey}\A ${username}${b_yellow}@${b_white}\h ${b_green}\w$(parse_git_branch) ${n_yellow}\$"
+        ;;
+    esac
+    if test $previous_return_value -eq 0; then
+        PS1="${prompt}>${c_reset} "
+    else
+        PS1="${prompt}${n_red}>${c_reset} "
+    fi
+}
+PROMPT_COMMAND=prompt_func
+
+# Prevent other users to read new files
+umask 027
+
+# Enable bash completion in interactive shells
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+# If the command-not-found package is installed, use it
+if [ -x /usr/lib/command-not-found -o -x /usr/share/command-not-found/command-not-found ]; then
+    function command_not_found_handle {
+        # check because c-n-f could've been removed in the meantime
+        if [ -x /usr/lib/command-not-found ]; then
+            /usr/bin/python /usr/lib/command-not-found -- "$1"
+            return $?
+        elif [ -x /usr/share/command-not-found/command-not-found ]; then
+            /usr/bin/python /usr/share/command-not-found/command-not-found -- "$1"
+            return $?
+        else
+            printf "%s: command not found\n" "$1" >&2
+            return 127
+        fi
+    }
+fi
+
+# Remove root bash history file
+if [ "`id -u`" -eq 0 ]; then
+    rm -f /root/.bash_history
+fi

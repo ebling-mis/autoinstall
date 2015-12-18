@@ -1,0 +1,87 @@
+# /etc/ssh/sshd_config
+# Configuration file for the OpenSSH server. See the sshd_config(5) manpage
+# for details.
+# Some security advices are given in this tutorial:
+# http://www.cyberciti.biz/tips/linux-unix-bsd-openssh-server-best-practices.html
+
+# NETWORK {
+Port 22                                 # What port we listen for
+#ListenAddress 0.0.0.0                   # What ip we listen for
+UseDNS yes                              # Reverse lookup of the ip address before connection
+# }
+
+# PROTOCOL & KEYS {
+Protocol 2                              # Protocol to accept
+HostKey /etc/ssh/ssh_host_rsa_key       # RSA key for protocol 2
+#HostKey /etc/ssh/ssh_host_dsa_key       # DSA key for protocol 2
+#HostKey /etc/ssh/ssh_host_ecdsa_key     # ECDSA key for protocol 2
+#HostKey /etc/ssh/ssh_host_ed25519_key   # EdDSA key for protocol 2
+KeyRegenerationInterval 3600            # Lifetime of ephemeral version 1 server key
+ServerKeyBits 1024                      # Length of ephemeral version 1 server key
+# }
+
+# DAEMON {
+UsePrivilegeSeparation sandbox          # Try to do as much as possible as sshd user, not root
+MaxStartups 2:30:10                     # Max number of concurrent unauthenticated connections
+TCPKeepAlive yes                        # Send keepalive messages to limit ressource consumption
+ClientAliveInterval 300                 # Automatically disconnect pending connections
+ClientAliveCountMax 0                   # Number of messages send to the client without any response
+# }
+
+# LOGGING {
+SyslogFacility AUTH                     # Facility code for sshd
+LogLevel VERBOSE                        # Verbose log level to see authentication failures
+# }
+
+# AUTHENTICATION {
+UseLogin no                             # Don't use login(1) for interactive login sessions
+MaxAuthTries 2                          # Max number of authentication attemps per connection
+LoginGraceTime 30                       # Disconnect the user if it has not logged in immediately
+AllowGroups adm                         # Only allow users from a specific group to connect
+PermitRootLogin no                      # Disable root login
+StrictModes yes                         # Check chmod and ownership of the user’s files before accepting login
+RSAAuthentication yes                   # Pure RSA authentication (protocol 1)
+PubkeyAuthentication yes                # Authentication based on a public key
+#AuthorizedKeysFile	%h/.ssh/authorized_keys
+PasswordAuthentication yes              # Authentication based on a password
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no      # Authentication based on challenge-response, disabled because of issues with PAM modules
+KbdInteractiveAuthentication no         # Keybord-interactive authentication, same value as ChallengeResponseAuthentication
+KerberosAuthentication no               # Authentication based on Kerberos
+#KerberosGetAFSToken no
+#KerberosOrLocalPasswd yes
+#KerberosTicketCleanup yes
+GSSAPIAuthentication no                 # Authentication based on GSSAPI
+#GSSAPIKeyExchange no
+#GSSAPICleanupCredentials yes
+RhostsRSAAuthentication no              # Authentication based on rhosts (protocol 1)
+HostbasedAuthentication no              # Authentication based on rhosts (protocol 2)
+IgnoreRhosts yes                        # Don't read the user's ~/.rhosts and ~/.shosts fiiles
+#IgnoreUserKnownHosts yes                # Ignore the user's~/.ssh/known_hosts file during host-based authentication
+# }
+
+# SESSION {
+#Banner /etc/issue.net                  # Display a message before authentication prompt
+PrintLastLog yes                        # Print date&time of the last user login
+PrintMotd no                            # Print /etc/motd when a user log in
+AcceptEnv LANG LC_*                     # What environment variables will be passed to the remote session
+X11Forwarding no                        # Allow x11-forwarding, incompatible with UseLogin
+X11DisplayOffset 10                     # First display number available for sshd
+# }
+
+# SUBSYSTEMS {
+Subsystem sftp /usr/lib/openssh/sftp-server # SFTP
+# }
+
+# Set this to 'yes' to enable PAM authentication, account processing,
+# and session processing. If this is enabled, PAM authentication will
+# be allowed through the ChallengeResponseAuthentication and
+# PasswordAuthentication.  Depending on your PAM configuration,
+# PAM authentication via ChallengeResponseAuthentication may bypass
+# the setting of "PermitRootLogin without-password".
+# If you just want the PAM account and session checks to run without
+# PAM authentication, then enable this but set PasswordAuthentication
+# and ChallengeResponseAuthentication to 'no'.
+# Note that if UsePAM is enabled, you will not be able to run sshd as
+# a non-root user.
+UsePAM yes

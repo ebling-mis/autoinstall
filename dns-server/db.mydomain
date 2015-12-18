@@ -1,0 +1,21 @@
+;
+; Fichier de configuration de BIND
+; Résolution directe (nom -> IP) sur le domaine mydomain (10.0.0.)
+;
+$TTL    604800
+@   IN  SOA ns.mydomain. emailroot. (
+                20150317    ; Serial
+                604800      ; Refresh
+                86400       ; Retry
+                2419200     ; Expire
+                604800 )    ; Negative Cache TTL
+;
+@           IN  NS  ns.mydomain.
+ns          IN  A   10.0.0.1
+hostname    IN  A   10.0.0.1
+;
+; Add hosts like :
+;host_name  IN  A   complete_ip
+;attis      IN  A   192.168.0.2
+;
+@           IN  AAAA    ::1

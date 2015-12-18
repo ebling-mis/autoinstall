@@ -1,0 +1,85 @@
+"" VIM CONFIGURATION FILE
+"" /etc/vim/vimrc or ~/.vimrc
+
+
+" GENERAL {
+set nocompatible                        " Use Vim defaults
+"set vb                                  " Replace beeping with flashing
+set history=1000                        " Store a ton of history (default is 20)
+"set undofile                            " So is persistent undo...
+set undolevels=1000                     " Maximum number of changes that can be undone
+set undoreload=1000                     " Maximum number of lines to save for undo on a buffer reload
+set viminfo='20,\"50                    " ~/.viminfo file with 50 lines of registers
+" }
+
+" KEY BINDINGS {
+" Wrap text after 72 characters with the '#' key
+map # gwap
+" }
+
+" UI {
+syntax on                               " Use syntax highlight
+filetype on                             " Enable file type detection
+set background=dark                     " Assume a dark background
+colorscheme default                     " Use one of the color schemes in /usr/share/vim/vimXX/colors/
+set ruler                               " Show line and column numbers, as well as percent of file
+set cursorline                          " Underline the current line
+"set colorcolumn=80                      " Color the 80th column of each line
+set laststatus=2                        " Show the status line at the bottom of the windows
+set statusline=%<%f%h%m%r%=%l,%c\ %P    " Format the status line
+set showcmd                             " Always show commands in the status line
+set number                              " Use line number
+set norelativenumber                    " Use normal line number
+set showmatch                           " Show matching brackets/parenthesis
+set nostartofline                       " Try to keep the cursor in the same column for each line
+set backspace=2                         " Activate Backspace
+set bs=indent,eol,start                 " Allow backspacing over everything in insert mode
+set wildmode=list:full                  " Command <Tab> completion (Ctrl+P, Ctrl+N)
+set incsearch                           " Find as you type search
+set ignorecase                          " Case insensitive search...
+set smartcase                           " ...but, if case is used in the pattern, DON'T ignore it
+set hlsearch                            " Highlight searched terms
+set scrolloff=2                         " Minimum lines to keep above and below cursor
+set wrap                                " Display a buffered line on several lines to avoid horizontal scrolling
+set whichwrap=<,>,[,]                   " Allow line switching with left/right arrows
+"set foldmethod=indent                   " Allow code folding based on indentation (temporariliy hide parts such as functions)
+"set foldlevel=12                        " Depth of folds displayed
+set splitright                          " Puts new vsplit windows to the right of the current
+set splitbelow                          " Puts new split windows to the bottom of the current
+" }
+
+" FORMATTING {
+set nobomb                              " Do not prepend a BOM to the file
+set fileformat=unix                     " Converts line endings to \n
+set fileencoding=utf-8                  " Convert characters encoding to utf-8
+set smartindent                         " Indent at the same level of the previous line
+set cinoptions=(0                       " Indent options for C files
+set expandtab                           " Tabs are spaces, not tabs
+set shiftwidth=4                        " Use indents of 4 spaces
+set tabstop=4                           " An indentation every four columns
+"set noexpandtab                         " Swith to this for the GNU coding style
+"set shiftwidth=8                        " Swith to this for the GNU coding style
+"set tabstop=8                           " Swith to this for the GNU coding style
+set autoindent                          " Begin a new line with the same indentation level as the previous one
+set softtabstop=4                       " Let backspace delete indent
+set textwidth=0                         " Automatic word wrapping (0=disabled)
+:highlight DirtyCharacters ctermbg=red guibg=red
+:match DirtyCharacters / \+$\|\t/       " Highlight trailing spaces and tabs
+" You can put only one :match command, so use the appropriate regexp!
+:highlight DiffAdd term=reverse cterm=bold ctermbg=green ctermfg=white
+:highlight DiffChange term=reverse cterm=bold ctermbg=cyan ctermfg=black
+:highlight DiffText term=reverse cterm=bold ctermbg=gray ctermfg=black
+:highlight DiffDelete term=reverse cterm=bold ctermbg=red ctermfg=black
+" }
+
+" SPELL-CHECKING {
+set spelllang=fr
+"let g:languagetool_jar='path_to_languagetool/languagetool-commandline.jar'
+" }
+
+" AUTOCOMMANDS FOR SPECIFIC FILES {
+" Lustre: use Ada syntax highlighting or define a new one in /usr/share/vim/vim74/syntax/lustre.vim
+autocmd BufNewFile,BufRead,Filetype *.lus set filetype=ada
+autocmd BufNewFile,BufRead,Filetype *.log set filetype=messages
+autocmd BufNewFile,BufRead,Filetype Makefile* set noexpandtab " Makefiles need tabs, not spaces
+" }

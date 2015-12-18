@@ -1,0 +1,274 @@
+# System-wide .zshrc file for interactive zsh shells.
+
+# Aliases
+alias ls='ls --classify --tabsize=0 --literal --color=auto --show-control-chars --human-readable'
+alias grep='grep --color=auto'
+
+# Link between keys and functions
+# See man zshzle & /etc/termcap
+bindkey ''    beginning-of-line       # Home
+bindkey "\e[1~" beginning-of-line
+bindkey "\e[H"  beginning-of-line
+bindkey ''    end-of-line             # End
+bindkey "\e[4~" end-of-line
+bindkey "\e[F"  end-of-line
+bindkey ''    delete-char             # Del
+bindkey '[3~' delete-char
+bindkey '[2~' overwrite-mode          # Insert
+bindkey '[5~' history-search-backward # PgUp
+bindkey '[6~' history-search-forward  # PgDn
+
+# Allow prompt substitution
+setopt prompt_subst
+
+# Show Git branch in the prompt
+function parse_git_branch () {
+    git rev-parse --git-dir &> /dev/null
+    if [[ $? != 0 ]]; then
+        git_prompt=""
+        return 0
+    fi
+
+    git_branch=$(git branch 2> /dev/null | sed -n '/^\*/s/^\* //p')
+    git_status=$(git status 2> /dev/null)
+    git_diff=$(git diff 2> /dev/null)
+
+    git_color="%{[32m%}"
+    if [[ ! "${git_status}" =~ "working directory clean" ]] && [[ ! "${git_status}" =~ "la copie de travail est propre" ]]; then
+        git_color="%{[33m%}"
+    fi
+    if [[ -n "${git_diff}" ]]; then
+        git_color="%{[31m%}"
+    fi
+
+    git_prompt=" %{[0m%}[${git_color}${git_branch}%{[0m%}]"
+}
+
+function parse_prompt () {
+    if [ "`id -u`" -eq 0 ]; then
+        PS1="%{[36;1m%}%T %{[34m%}%n%{[33m%}@%{[37m%}%m %{[32m%}%~%b${git_prompt} %{[33m%}%#%(?.>.%{[31m%}>)%{[0m%} "
+        # Disable commands history, may be usefull for hackers...
+        HISTFILE=/dev/null
+    else
+        PS1="%{[36;1m%}%T %{[31m%}%n%{[33m%}@%{[37m%}%m %{[32m%}%~%b${git_prompt} %{[33m%}%#%(?.>.%{[31m%}>)%{[0m%} "
+    fi
+}
+
+# precmd is called just before the prompt is printed
+# We use it to have a dynamic prompt showing git's branch
+precmd() {
+    parse_git_branch
+    parse_prompt
+}
+# We have to call precmd explicitely for interactive shells (/dev/pts),
+# otherwise the PS1 variable won't be defined at terminal launch.
+precmd
+
+
+#autoload -U promptinit
+#promptinit
+
+# Prevent other users to read new files
+umask 027
+
+# create a zkbd compatible hash;
+# to add other keys to this hash, see: man 5 terminfo
+typeset -A key
+
+key[Home]=${terminfo[khome]}
+key[End]=${terminfo[kend]}
+key[Insert]=${terminfo[kich1]}
+key[Delete]=${terminfo[kdch1]}
+key[Up]=${terminfo[kcuu1]}
+key[Down]=${terminfo[kcud1]}
+key[Left]=${terminfo[kcub1]}
+key[Right]=${terminfo[kcuf1]}
+key[PageUp]=${terminfo[kpp]}
+key[PageDown]=${terminfo[knp]}
+
+# setup key accordingly
+[[ -n "${key[Home]}"     ]]  && bindkey  "${key[Home]}"     beginning-of-line
+[[ -n "${key[End]}"      ]]  && bindkey  "${key[End]}"      end-of-line
+[[ -n "${key[Insert]}"   ]]  && bindkey  "${key[Insert]}"   overwrite-mode
+[[ -n "${key[Delete]}"   ]]  && bindkey  "${key[Delete]}"   delete-char
+[[ -n "${key[Up]}"       ]]  && bindkey  "${key[Up]}"       up-line-or-history
+[[ -n "${key[Down]}"     ]]  && bindkey  "${key[Down]}"     down-line-or-history
+[[ -n "${key[Left]}"     ]]  && bindkey  "${key[Left]}"     backward-char
+[[ -n "${key[Right]}"    ]]  && bindkey  "${key[Right]}"    forward-char
+[[ -n "${key[PageUp]}"   ]]  && bindkey  "${key[PageUp]}"   beginning-of-buffer-or-history
+[[ -n "${key[PageDown]}" ]]  && bindkey  "${key[PageDown]}" end-of-buffer-or-history
+
+# Finally, make sure the terminal is in application mode, when zle is
+# active. Only then are the values from $terminfo valid.
+#if (( ${+terminfo[smkx]} )) && (( ${+terminfo[rmkx]} )); then
+#    function zle-line-init () {
+#        printf '%s' "${terminfo[smkx]}"
+#    }
+#    function zle-line-finish () {
+#        printf '%s' "${terminfo[rmkx]}"
+#    }
+#    zle -N zle-line-init
+#    zle -N zle-line-finish
+#fi
+
+
+# Titre de la fenêtre d'un xterm
+case $TERM in
+   xterm*)
+       precmd () {print -Pn "\e]0;%n@%m: %~\a"}
+       ;;
+esac
+
+# Gestion de la couleur pour 'ls' (exportation de LS_COLORS)
+if [ -x /usr/bin/dircolors ]
+then
+  if [ -r ~/.dir_colors ]
+  then
+    eval "`dircolors ~/.dir_colors`"
+  elif [ -r /etc/dir_colors ]
+  then
+    eval "`dircolors /etc/dir_colors`"
+  else
+    eval "`dircolors`"
+  fi
+fi
+
+
+###########################################
+# 3. Options de zsh (cf 'man zshoptions') #
+###########################################
+
+# Je ne veux JAMAIS de beeps
+unsetopt beep
+unsetopt hist_beep
+unsetopt list_beep
+# >| doit être utilisés pour pouvoir écraser un fichier déjà existant ;
+# le fichier ne sera pas écrasé avec '>'
+unsetopt clobber
+# Ctrl+D est équivalent à 'logout'
+unsetopt ignore_eof
+# Affiche le code de sortie si différent de '0'
+setopt print_exit_value
+# Demande confirmation pour 'rm *'
+unsetopt rm_star_silent
+# Correction orthographique des commandes
+# Désactivé car, contrairement à ce que dit le "man", il essaye de
+# corriger les commandes avant de les hasher
+#setopt correct
+# Si on utilise des jokers dans une liste d'arguments, retire les jokers
+# qui ne correspondent à rien au lieu de donner une erreur
+setopt nullglob
+
+# Schémas de complétion
+
+# - Schéma A :
+# 1ère tabulation : complète jusqu'au bout de la partie commune
+# 2ème tabulation : propose une liste de choix
+# 3ème tabulation : complète avec le 1er item de la liste
+# 4ème tabulation : complète avec le 2ème item de la liste, etc...
+# -> c'est le schéma de complétion par défaut de zsh.
+
+# Schéma B :
+# 1ère tabulation : propose une liste de choix et complète avec le 1er item
+#                   de la liste
+# 2ème tabulation : complète avec le 2ème item de la liste, etc...
+# Si vous voulez ce schéma, décommentez la ligne suivante :
+#setopt menu_complete
+
+# Schéma C :
+# 1ère tabulation : complète jusqu'au bout de la partie commune et
+#                   propose une liste de choix
+# 2ème tabulation : complète avec le 1er item de la liste
+# 3ème tabulation : complète avec le 2ème item de la liste, etc...
+# Ce schéma est le meilleur à mon goût !
+# Si vous voulez ce schéma, décommentez la ligne suivante :
+#unsetopt list_ambiguous
+# (Merci à Youri van Rietschoten de m'avoir donné l'info !)
+
+# Options de complétion
+# Quand le dernier caractère d'une complétion est '/' et que l'on
+# tape 'espace' après, le '/' est effacé
+setopt auto_remove_slash
+# Ne fait pas de complétion sur les fichiers et répertoires cachés
+unsetopt glob_dots
+
+# Traite les liens symboliques comme il faut
+setopt chase_links
+
+# Quand l'utilisateur commence sa commande par '!' pour faire de la
+# complétion historique, il n'exécute pas la commande immédiatement
+# mais il écrit la commande dans le prompt
+setopt hist_verify
+# Si la commande est invalide mais correspond au nom d'un sous-répertoire
+# exécuter 'cd sous-répertoire'
+setopt auto_cd
+# L'exécution de "cd" met le répertoire d'où l'on vient sur la pile
+setopt auto_pushd
+# Ignore les doublons dans la pile
+setopt pushd_ignore_dups
+# N'affiche pas la pile après un "pushd" ou "popd"
+setopt pushd_silent
+# "pushd" sans argument = "pushd $HOME"
+setopt pushd_to_home
+
+# Les jobs qui tournent en tâche de fond sont nicé à '0'
+unsetopt bg_nice
+# N'envoie pas de "HUP" aux jobs qui tourent quand le shell se ferme
+unsetopt hup
+
+
+###############################################
+# 4. Paramètres de l'historique des commandes #
+###############################################
+
+# Nombre d'entrées dans l'historique
+export HISTORY=1000
+export SAVEHIST=1000
+
+# Fichier où est stocké l'historique
+export HISTFILE=$HOME/.history
+
+# Ajoute l'historique à la fin de l'ancien fichier
+#setopt append_history
+
+# Chaque ligne est ajoutée dans l'historique à mesure qu'elle est tapée
+setopt inc_append_history
+
+# Ne stocke pas  une ligne dans l'historique si elle  est identique à la
+# précédente
+setopt hist_ignore_dups
+
+# Supprime les  répétitions dans le fichier  d'historique, ne conservant
+# que la dernière occurrence ajoutée
+#setopt hist_ignore_all_dups
+
+# Supprime les  répétitions dans l'historique lorsqu'il  est plein, mais
+# pas avant
+setopt hist_expire_dups_first
+
+# N'enregistre  pas plus d'une fois  une même ligne, quelles  que soient
+# les options fixées pour la session courante
+#setopt hist_save_no_dups
+
+# La recherche dans  l'historique avec l'éditeur de commandes  de zsh ne
+# montre  pas  une même  ligne  plus  d'une fois,  même  si  elle a  été
+# enregistrée
+setopt hist_find_no_dups
+
+
+###########################################
+# 5. Complétion des options des commandes #
+###########################################
+
+zstyle ':completion:*' matcher-list '' 'm:{a-z}={A-Z}'
+zstyle ':completion:*' max-errors 3 numeric
+zstyle ':completion:*' use-compctl false
+
+autoload -U compinit
+compinit
+
+# Le logiciel autojump <https://github.com/joelthelion/autojump> fournit un
+# moyen d'accéder rapidement aux répertoires fréquemment visités, en tapant
+# simplement « j un_bout_du_nom_du_répertoire ». Si vous souhaitez l'utiliser,
+# installez le paquet autojump et décommentez la ligne suivante :
+#. /usr/share/autojump/autojump.sh

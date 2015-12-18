@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# Dependancies
+DEPENDENCIES=""
+
+# Load environment
+. env.sh || exit 1
+
+# Updating databse
+echo -en "$UNKNOWN Updating database..."
+if updatedb &> /dev/null; then
+    log "successfully updated database"
+    echo -en "\r$OK Successfully updated database\n"
+else
+    log "warning: failed to update database"
+    echo -en "\r$WARN Failed to update database!\n"
+    retval=1
+fi
+
+# Show information about the installation process
+LOGFILE_FIRST_LINE=$(grep -n "starting new installation" $AUTOINSTALL_LOG_FILE | cut -d ':' -f 1 | tail -n 1)
+LOG_EXTRACT=$(tail -n +$LOGFILE_FIRST_LINE $AUTOINSTALL_LOG_FILE)
+NB_CRITICAL=$(echo $LOG_EXTRACT | grep -ic critical)
+NB_ERROR=$(echo $LOG_EXTRACT | grep -ic error)
+NB_WARNING=$(echo $LOG_EXTRACT | grep -ic warning)
+START_TIMESTAMP=$(grep -n "starting new installation" $AUTOINSTALL_LOG_FILE | tail -n 1 | sed 's/.*(timestamp: \(.*\))$/\1/g')
+CURRENT_TIMESTAMP=$(date +"%s")
+INSTALLATION_DURATION=$(( ($CURRENT_TIMESTAMP - $START_TIMESTAMP) / 60 + 1 ))
+log "installation process completed (timestamp: $CURRENT_TIMESTAMP)"
+if [ "$1" = "--update" ]; then
+    echo -en "$INFO Update completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)\n"
+    echo -en "$INFO See log file ($AUTOINSTALL_LOG_FILE) for details\n"
+else
+    echo -en "$INFO Installation completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)\n"
+    echo -en "$INFO See log file ($AUTOINSTALL_LOG_FILE) for details\n"
+    echo -en "$INFO It is recommanded to run 'make analyze-install' to check the installation\n"
+fi
+
+# Return value
+exit $retval
+
