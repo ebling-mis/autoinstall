@@ -22,6 +22,10 @@ GRUB2_PASSWD=""
 # this variable to 1, otherwise set it to 0
 RESET_USER_PASSWD=0
 
+# If you want to install and use Firefox instead of Iceweasel, set this
+# variable to 1, otherwise set it to 0
+USE_FIREFOX=0
+
 # SERVER-INSTALL & SSH-SERVER-INSTALL ONLY: knock sequence for SSH server.
 # Example: "7000:tcp,8000:udp,9000:tcp"
 KNOCKD_SEQUENCE=""

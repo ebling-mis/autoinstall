@@ -16,13 +16,16 @@ else
     log "flash plugin is not installed, skipping"
 fi
 
-# Restore the symlink /usr/bin/firefox if firefox is installed instead of
-# iceweasel (aptitude update reset this symlink to iceweasel when an
-# iceweasel update is available)
+# Do some special stuff if Firefox is installed in replacement of Iceweasel
 if [ -x /opt/firefox/firefox ]; then
-    echo -en "$UNKNOWN Restoring firefox symbolic link..."
+    # Restore the symlink (aptitude update reset /usr/bin/firefox to start iceweasel)
+    echo -en "$UNKNOWN Restoring Firefox as default browser..."
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null
-    echo -en "\r$OK Firefox is the default browser         \n"
+    # Hide Iceweasel icon in GNOME Shell
+    if ! grep -q "NoDisplay=true" /usr/share/applications/iceweasel.desktop; then
+        echo "NoDisplay=true" >> /usr/share/applications/iceweasel.desktop
+    fi
+    echo -en "\r$OK Firefox is the default browser                \n"
 fi
 
 # Return value
