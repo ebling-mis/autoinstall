@@ -19,7 +19,7 @@ package-install dosfstools mtools
 [ $? -eq 0 ] || retval=1
 
 # Installing WiFi drivers if needed
-if [ $(lspci | grep -i wifi | wc -l) -gt 0 ]; then
+if lspci | grep -q -i "wifi\|wireless"; then
     log "a WiFi network adapter has been detected"
     package-install firmware-iwlwifi
     [ $? -eq 0 ] || retval=1
