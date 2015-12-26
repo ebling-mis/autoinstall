@@ -33,6 +33,7 @@ security-install: check-params
 common-install: security-install
 	-@locales/install.sh
 	-@drivers/install.sh
+	-@sysutils/install.sh
 	-@vim/install.sh
 	-@pager/install.sh
 	-@ntp-client/install.sh
