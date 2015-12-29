@@ -7,14 +7,14 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Reconfiguring the system clock
-echo -en "$UNKNOWN Reconfiguring the system clock..."
-sed -i 's?UTC?LOCAL?g' /etc/adjtime
-if [ $? -eq 0 ]; then
+if [ -f /etc/adjtime ]; then
+    echo -en "$UNKNOWN Reconfiguring the system clock..."
+    sed -i 's?UTC?LOCAL?g' /etc/adjtime
     log "system time ajusted to local"
-    echo -en "\r$OK System time adjusted to LOCAL\n"
+    echo -en "\r$OK System time adjusted to LOCAL      \n"
 else
-    log "error: failed to adjust system time to local"
-    echo -en "\r$FAIL Failed to adjust the system time to LOCAL!\n"
+    log "warning: no /etc/adjtime file, system default configuration kept"
+    echo -en "\r$WARN system clock default configuration kept\n"
     retval=1
 fi
 
