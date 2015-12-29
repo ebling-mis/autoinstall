@@ -19,8 +19,14 @@ package-install flashplugin-nonfree
 if [ $? -eq 0 ]; then
     # Update flash to the latest version available on Adobe's servers
     echo -en "$UNKNOWN Updating flashplugin-nonfree..."
-    update-flashplugin-nonfree --install &> /dev/null
-    echo -en "\r$OK Update complete: flashplugin-nonfree   \n"
+    if update-flashplugin-nonfree --install &> /dev/null; then
+        log "updated flash plugin"
+        echo -en "\r$OK Flash plugin updated to the latest version\n"
+    else
+        log "error: failed to update flash plugin"
+        echo -en "\r$FAIL Failed to update flash plugin!\n"
+        retval=1
+    fi
 else
     retval=1
 fi

@@ -9,9 +9,14 @@ DEPENDENCIES=""
 # Updating Flash plugin if installed
 if [ -x /usr/sbin/update-flashplugin-nonfree ]; then
     echo -en "$UNKNOWN Updating Flash plugin..."
-    update-flashplugin-nonfree --install &> /dev/null
-    log "updated flash plugin"
-    echo -en "\r$OK Flash plugin updated to the latest version\n"
+    if update-flashplugin-nonfree --install &> /dev/null; then
+        log "updated flash plugin"
+        echo -en "\r$OK Flash plugin updated to the latest version\n"
+    else
+        log "error: failed to update flash plugin"
+        echo -en "\r$FAIL Failed to update flash plugin!\n"
+        retval=1
+    fi
 else
     log "flash plugin is not installed, skipping"
 fi
