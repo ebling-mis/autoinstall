@@ -23,14 +23,42 @@ fi
 
 # Do some special stuff if Firefox is installed in replacement of Iceweasel
 if [ -x /opt/firefox/firefox ]; then
-    # Restore the symlink (aptitude update reset /usr/bin/firefox to start iceweasel)
-    echo -en "$UNKNOWN Restoring Firefox as default browser..."
+    echo -en "$UNKNOWN Updating Firefox..."
+    CURRENT_VERSION=$(/opt/firefox/firefox -v | sed -e 's/Mozilla Firefox //g')
+    CANDIDATE_VERSION=$(wget -q -O - https://www.mozilla.org/en-US/firefox/all/ | grep "os=linux64&amp;lang=fr" | sed 's/.*<a href="\(.*product=firefox-\(.*\)-SSL.*\)" title=.*/\2/g')
+    if ! [ "$CURRENT_VERSION" = "$CANDIDATE_VERSION" ]; then
+        log "installed firefox version: $CURRENT_VERSION; upgrading to $CANDIDATE_VERSION"
+        # Download 32 or 64 bits archive from Mozilla website
+        if [ "$(arch)" = "x86_64" ] || [ "$(arch)" = "amd64" ]; then
+            DOWNLOAD_URL=$(wget -q -O - https://www.mozilla.org/en-US/firefox/all/ | grep "os=linux64&amp;lang=fr" | sed 's/.*<a href="\(.*\)" title=.*/\1/g')
+        elif [ "$(arch)" = "i386" ]; then
+            DOWNLOAD_URL=$(wget -q -O - https://www.mozilla.org/en-US/firefox/all/ | grep "os=linux&amp;lang=fr" | sed 's/.*<a href="\(.*\)" title=.*/\1/g')
+        else
+            log "error: could not determine the version to download"
+            echo -en "\r$FAIL Could not determine if you have a 32 or a 64 bits installation!\n"
+            exit 1
+        fi
+        echo -en "\r$UNKNOWN Downloading Firefox $CANDIDATE_VERSION..."
+        wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 &> /dev/null
+        if [ $? -ne 0 ]; then
+            log "error: failed to download Firefox"
+            echo -en "\r$FAIL Failed to download Firefox!\n"
+            exit 1
+        fi
+        # Extract archive and copy firefox to /opt/
+        echo -en "\r$UNKNOWN Extracting and installing Firefox $CANDIDATE_VERSION..."
+        tar -xjvf /opt/firefox.tar.bz2 --directory /opt/ &> /dev/null
+        rm -f /opt/firefox.tar.bz2
+        echo -en "\r$OK Update completed: Firefox\n"
+    else
+        log "no firefox upgrades available"
+    fi
+    # Restore symlinks and GNOME Shell icons
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null
-    # Hide Iceweasel icon in GNOME Shell
     if ! grep -q "NoDisplay=true" /usr/share/applications/iceweasel.desktop; then
         echo "NoDisplay=true" >> /usr/share/applications/iceweasel.desktop
     fi
-    echo -en "\r$OK Firefox is the default browser                \n"
+    echo -en "\r$OK Update completed: Firefox\n"
 fi
 
 # Return value
