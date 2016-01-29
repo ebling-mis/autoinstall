@@ -79,6 +79,7 @@ analyze-install: analyze-install.sh
 .PHONY: update
 update: check-params
 	-@git/update.sh
+	-@drivers/update.sh
 	-@shell/update.sh
 	-@vim/update.sh
 	-@pam/update.sh
