@@ -30,7 +30,7 @@ install a few depedancies by hand before downloading the AutoInstall itself:
  * _git_ to clone this repository and manage AutoInstall automatic updates,
  * _make_ to launch the AutoInstall.
 
-    aptitude -y install git make
+    apt-get -y install git make
     git clone https://bitbucket.org/linuxtools/autoinstall.git
 
 It is recommanded to clone the AutoInstall repository somewhere in the /root

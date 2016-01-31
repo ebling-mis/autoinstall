@@ -59,18 +59,25 @@ function required-var {
 
 # Functions related to the package manager
 function package-cache-clean {
-    return `aptitude clean &> /dev/null`
+    return `apt-get clean &> /dev/null`
+}
+function package-update {
+    return `apt-get -y update &> /dev/null`
+}
+function package-upgrade {
+    apt-get -y autoremove &> /dev/null
+    return `apt-get -y upgrade &> /dev/null`
 }
 function package-install {
     [ $# -gt 0 ] || return 1
     echo -en "$UNKNOWN Installing $1..."
-    if ! aptitude show $* &> /dev/null; then
+    if ! apt-cache show $* &> /dev/null; then
         log "error: no package with the name: $*"
         echo -en "\r$FAIL No package with the name: $1\n"
         return 1
     fi
     package-cache-clean
-    if aptitude -y -q install $* &> /dev/null; then
+    if apt-get -y -q install $* &> /dev/null; then
         log "installation successful: $*"
         echo -en "\r$OK Installation completed: $1\n"
         return 0
@@ -81,14 +88,15 @@ function package-install {
     fi
 }
 function package-remove {
+    [ $# -eq 0 ] && return 0 # exit immediately if nothing to purge
     [ $# -gt 0 ] || return 1
     echo -en "$UNKNOWN Removing $1..."
-    if ! aptitude show $* &> /dev/null; then
+    if ! apt-cache show $* &> /dev/null; then
         log "error: no package with the name: $*"
         echo -en "\r$FAIL No package with the name: $1\n"
         return 1
     fi
-    if aptitude -y -q purge $* &> /dev/null; then
+    if apt-get -y -q purge $* &> /dev/null; then
         log "purge successful: $*"
         echo -en "\r$OK Remove completed: $1\n"
         return 0
