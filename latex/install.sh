@@ -20,32 +20,28 @@ else
 fi
 
 # Installing minimal LaTeX
-package-install texlive texlive-lang-french texlive-latex-extra
-[ $? -eq 0 ] || retval=1
+package-install texlive texlive-lang-french texlive-latex-extra || retval=1
 
 # Installing Gummi
-package-install gummi
-[ $? -eq 0 ] || retval=1
+package-install gummi || retval=1
 
 # Installing Dia
-package-install dia
-[ $? -eq 0 ] || retval=1
+package-install dia || retval=1
 
 # Installing PDF Split & Merge
-package-install pdfsam
-[ $? -eq 0 ] || retval=1
+package-install pdfsam || retval=1
+
+# Installing Poppler utils
+package-install poppler-utils || retval=1
 
 # Installing LaTeX plugins
-package-install gedit-latex-plugin
-[ $? -eq 0 ] || retval=1
-package-install vim-latexsuite
-[ $? -eq 0 ] || retval=1
+package-install gedit-latex-plugin || retval=1
+package-install vim-latexsuite || retval=1
 
 # Trying to install TeXLive full
 ROOTFREE=$(df / | grep / | sed -e 's?[a-z0-9/]* *[0-9]* *[0-9]* *\([0-9]*\) *[0-9]*% *[a-z/]*?\1?g')
 if [ $ROOTFREE -ge 2097152 ]; then
-    package-install texlive-full texlive-extra-utils
-    [ $? -eq 0 ] || retval=1
+    package-install texlive-full texlive-extra-utils || retval=1
 else
     log "error: not enough free space on your system, skipping texlive-full installation"
     echo -en "$FAIL Not enough free disk space to install full TeXLive!\n"
