@@ -11,6 +11,14 @@
 # Specify the *absolute* path to the log file
 AUTOINSTALL_LOG_FILE="/root/autoinstall.log"
 
+# Check current Linux distribution and version
+# Set this variable to 0 to disable distribution identification. Note that this
+# could lead to unknown errors during installation.
+CHECK_LINUX_DISTR=1
+# Variables set by check-params.sh, any previous value would be ovewritten.
+LINUX_DISTR=""
+LINUX_DISTR_VERSION=""
+
 # Choose a login and password to protect GRUB2.
 # Be aware that your keyboard may be in QWERTY before the OS boots and that
 # your login and password should not contain Q, A, W, Z, M letters and special
@@ -22,7 +30,7 @@ GRUB2_PASSWD=""
 # this variable to 1, otherwise set it to 0
 RESET_USER_PASSWD=0
 
-# CLIENT-INSTALL ONLY: if you do not want to install the macchanger script,
+# CLIENT-INSTALL ONLY: if you do not want to install the macchanger package,
 # set this variable to 0, otherwise set it to 1
 USE_MACCHANGER=1
 
