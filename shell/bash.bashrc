@@ -10,12 +10,12 @@ shopt -s checkwinsize
 
 # Aliases
 alias ls='ls --classify --tabsize=0 --literal --color=auto --show-control-chars --human-readable --group-directories-first'
+alias ll='ls -l'
 alias grep='grep --color=auto'
 alias less='less -R'
 alias halt='poweroff'
 alias search='find . -type f -exec grep -il "$1" {} \;'
 alias cleantmp='find . -name '*~' -delete'
-alias netbeans='/usr/local/netbeans-8.0.1/bin/netbeans'
 
 # Configure most as man-pager if it is installed
 [ -x /usr/bin/most ] && export MANPAGER=most
