@@ -7,12 +7,10 @@ DEPENDENCIES="firefox.desktop"
 . env.sh || exit 1
 
 # Updating Iceweasel installation
-package-install iceweasel iceweasel-l10n-fr xul-ext-adblock-plus
-[ $? -eq 0 ] || retval=1
+package-install iceweasel iceweasel-l10n-fr xul-ext-adblock-plus || retval=1
 
 # Installing Java plugin
-package-install icedtea-plugin
-[ $? -eq 0 ] || retval=1
+package-install icedtea-plugin || retval=1
 
 # Installing Flash plugin (we let the user disable it if he wants)
 package-install flashplugin-nonfree
@@ -21,7 +19,7 @@ if [ $? -eq 0 ]; then
     echo -en "$UNKNOWN Updating flashplugin-nonfree..."
     if update-flashplugin-nonfree --install &> /dev/null; then
         log "updated flash plugin"
-        echo -en "\r$OK Flash plugin updated to the latest version\n"
+        echo -en "\r$OK Update completed: flashplugin-nonfree\n"
     else
         log "error: failed to update flash plugin"
         echo -en "\r$FAIL Failed to update flash plugin!\n"
@@ -44,19 +42,19 @@ if [ $USE_FIREFOX -ne 0 ]; then
         echo -en "\r$FAIL Could not determine if you have a 32 or a 64 bits installation!\n"
         exit 1
     fi
-    echo -en "\r$UNKNOWN Downloading Firefox..."
-    wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 &> /dev/null
+    echo -en "\r$UNKNOWN Downloading Firefox:     "
+    wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 --progress=dot 2>&1 | grep --line-buffered "%" | sed -u -e "s,\.,,g" | awk '{printf("\b\b\b\b%4s", $2)}'
     if [ $? -ne 0 ]; then
         log "error: failed to download Firefox"
         echo -en "\r$FAIL Failed to download Firefox!\n"
         exit 1
     fi
     # Extract archive and copy firefox to /opt/ (proper way to install a programm in Debian)
-    echo -en "\r$UNKNOWN Extracting Firefox...   "
+    echo -en "\r$UNKNOWN Extracting Firefox...             "
     tar -xjvf /opt/firefox.tar.bz2 --directory /opt/ &> /dev/null
     rm -f /opt/firefox.tar.bz2
     # Install symlink and GNOME Shell icons
-    echo -en "\r$UNKNOWN Installing Firefox...   "
+    echo -en "\r$UNKNOWN Installing Firefox...             "
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null
     cp firefox.desktop /usr/share/applications/firefox.desktop
     chmod 644 /usr/share/applications/firefox.desktop
@@ -64,7 +62,7 @@ if [ $USE_FIREFOX -ne 0 ]; then
         echo "NoDisplay=true" >> /usr/share/applications/iceweasel.desktop
     fi
     log "default browser: firefox"
-    echo -en "\r$OK Installation completed: firefox\n"
+    echo -en "\r$OK Installation completed: firefox      \n"
 else
     log "default browser: iceweasel"
 fi
