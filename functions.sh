@@ -97,6 +97,7 @@ function package-remove {
         return 1
     fi
     if apt-get -y -q purge $* &> /dev/null; then
+        apt-get -y autoremove &> /dev/null
         log "purge successful: $*"
         echo -en "\r$OK Remove completed: $1\n"
         return 0
