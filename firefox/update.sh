@@ -49,10 +49,10 @@ if [ -x /opt/firefox/firefox ]; then
         echo -en "\r$UNKNOWN Extracting and installing Firefox $CANDIDATE_VERSION..."
         tar -xjvf /opt/firefox.tar.bz2 --directory /opt/ &> /dev/null
         rm -f /opt/firefox.tar.bz2
-        echo -en "\r$OK Update completed: Firefox            \n"
+        echo -en "\r$OK Update completed: Firefox                     \n"
     else
         log "no firefox upgrades available"
-        echo -en "\r$OK Nothing to do for: Firefox           \n"
+        echo -en "\r$OK Nothing to do for: Firefox                    \n"
     fi
     # Restore symlinks and GNOME Shell icons
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null

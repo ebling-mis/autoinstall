@@ -1,16 +1,20 @@
 #!/bin/bash
 
 # Dependancies
-DEPENDENCIES="sources.list"
+DEPENDENCIES=""
 
 # Load environment
 . env.sh || exit 1
 
 # Configuring apt sources
-echo -en "$UNKNOWN Installing new apt configuration..."
-cp sources.list /etc/apt/sources.list &> /dev/null
-log "new apt sources.list file installed"
-echo -en "\r$OK New apt configuration installed    \n"
+echo -en "$UNKNOWN Configuring package manager..."
+if [ -f "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" ]; then
+    cp "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" /etc/apt/sources.list &> /dev/null
+    log "new apt sources.list file installed for $LINUX_DISTR/$LINUX_DISTR_VERSION"
+else
+    log "no suitable sources.list found for $LINUX_DISTR/$LINUX_DISTR_VERSION, ignoring"
+fi
+echo -en "\r$OK Configuration completed: package manager\n"
 
 # Cleaning system
 echo -en "$UNKNOWN Cleaning system..."
