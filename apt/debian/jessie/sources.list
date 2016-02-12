@@ -16,5 +16,3 @@ deb-src http://ftp.fr.debian.org/debian/ jessie-updates main
 deb http://ftp.fr.debian.org/debian jessie-backports main contrib non-free
 deb-src http://ftp.fr.debian.org/debian jessie-backports main
 
-# Iceweasel backport, requires pkg-mozilla-archive-keyring
-#deb http://mozilla.debian.net/ jessie-backports iceweasel-release
