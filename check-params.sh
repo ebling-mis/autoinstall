@@ -44,7 +44,7 @@ distro=$(cat /etc/issue | head -n 1 | cut -d ' ' -f 1)
 sed -i -e 's/^LINUX_DISTR="\(.*\)"/LINUX_DISTR="'"${distro,,}"'"/g' $ROOT/vars.sh
 . $ROOT/vars.sh || exit 1
 # extracting debian version
-if [ $LINUX_DISTR = "debian" ]; then
+if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
     if grep -qi "8" /etc/issue || grep -qi "jessie" /etc/issue; then
         sed -i -e 's/^LINUX_DISTR_VERSION="\(.*\)"/LINUX_DISTR_VERSION="jessie"/g' $ROOT/vars.sh
     elif grep -qi "9" /etc/issue || grep -qi "stretch" /etc/issue; then
@@ -54,7 +54,7 @@ fi
 . $ROOT/vars.sh || exit 1
 if [ $CHECK_LINUX_DISTR -eq 1 ]; then
     # For now only Debian is supported
-    if [ $LINUX_DISTR = "debian" ]; then
+    if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
         log "Linux distribution detected: ${LINUX_DISTR}"
         echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR}\n"
     else

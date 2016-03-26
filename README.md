@@ -11,6 +11,7 @@ Currently supported versions include:
 
   * Debian 8 _(Jessie)_
   * Debian 9 _(Stretch)_ (partially)
+  * Raspbian (partially)
 
 
 ## Prerequisites
