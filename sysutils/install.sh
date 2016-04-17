@@ -12,6 +12,9 @@ package-install mlocate || retval=1
 # Installing binutils (to provide the strings command for grub2/)
 package-install binutils || retval=1
 
+# Installing moreutils (to provide several usefull commands like isutf8)
+package-install moreutils || retval=1
+
 # Return value
 exit $retval
 
