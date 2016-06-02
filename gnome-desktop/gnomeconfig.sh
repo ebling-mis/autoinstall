@@ -71,6 +71,8 @@ gsettings set org.gnome.gedit.preferences.editor highlight-current-line true &> 
 gsettings set org.gnome.gedit.preferences.editor insert-spaces true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.editor tabs-size 4 &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.editor use-default-font true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.gedit.preferences.editor right-margin-position 80 &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.gedit.preferences.editor display-right-margin true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.print print-line-numbers 1 &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.print print-syntax-highlighting false &> /dev/null || echo -e "WARN: $LINENO"
 
