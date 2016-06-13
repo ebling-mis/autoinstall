@@ -6,8 +6,9 @@ DEPENDENCIES="firefox.desktop"
 # Load environment
 . env.sh || exit 1
 
-# Updating Iceweasel installation
-package-install iceweasel iceweasel-l10n-fr xul-ext-adblock-plus || retval=1
+# Remove Iceweasel transional package and update Firefox ESR installation
+package-remove iceweasel iceweasel-l10n-fr xul-ext-adblock-plus || retval=1
+package-install firefox-esr firefox-esr-l10n-fr || retval=1
 
 # Installing Java plugin
 package-install icedtea-plugin || retval=1
@@ -30,7 +31,7 @@ else
 fi
 
 # (Re)install Firefox if the user selected it in vars.sh
-if [ $USE_FIREFOX -ne 0 ]; then
+if [ $USE_LATEST_FIREFOX -ne 0 ]; then
     echo -en "$UNKNOWN Installing Firefox..."
     # Download 32 or 64 bits archive from Mozilla website
     if [ "$(arch)" = "x86_64" ] || [ "$(arch)" = "amd64" ]; then
@@ -58,13 +59,13 @@ if [ $USE_FIREFOX -ne 0 ]; then
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null
     cp firefox.desktop /usr/share/applications/firefox.desktop
     chmod 644 /usr/share/applications/firefox.desktop
-    if ! grep -q "NoDisplay=true" /usr/share/applications/iceweasel.desktop; then
-        echo "NoDisplay=true" >> /usr/share/applications/iceweasel.desktop
+    if ! grep -q "NoDisplay=true" /usr/share/applications/firefox-esr.desktop; then
+        echo "NoDisplay=true" >> /usr/share/applications/firefox-esr.desktop
     fi
     log "default browser: firefox"
     echo -en "\r$OK Installation completed: firefox      \n"
 else
-    log "default browser: iceweasel"
+    log "default browser: firefox-esr"
 fi
 
 # Return value

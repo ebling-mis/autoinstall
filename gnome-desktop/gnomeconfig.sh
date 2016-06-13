@@ -91,7 +91,7 @@ gsettings set org.gtk.Settings.ColorChooser custom-colors "[(0.0, 1.0, 0.0, 1.0)
 if [ -f /usr/share/applications/firefox.desktop ]; then
     gsettings set org.gnome.shell favorite-apps "['firefox.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" &> /dev/null || echo -e "WARN: $LINENO"
 else
-    gsettings set org.gnome.shell favorite-apps "['iceweasel.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" &> /dev/null || echo -e "WARN: $LINENO"
+    gsettings set org.gnome.shell favorite-apps "['firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" &> /dev/null || echo -e "WARN: $LINENO"
 fi
 
 # Informations

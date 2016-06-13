@@ -6,6 +6,10 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
+# Remove Iceweasel transional package and update Firefox ESR installation
+package-remove iceweasel iceweasel-l10n-fr xul-ext-adblock-plus || retval=1
+package-install firefox-esr firefox-esr-l10n-fr || retval=1
+
 # Updating Flash plugin if installed
 if [ -x /usr/sbin/update-flashplugin-nonfree ]; then
     echo -en "$UNKNOWN Updating flashplugin-nonfree..."
@@ -21,7 +25,7 @@ else
     log "flash plugin is not installed, skipping"
 fi
 
-# Do some special stuff if Firefox is installed in replacement of Iceweasel
+# Do some special stuff if latest Firefox is installed in replacement of Firefox ESR
 if [ -x /opt/firefox/firefox ]; then
     echo -en "$UNKNOWN Updating Firefox..."
     CURRENT_VERSION=$(/opt/firefox/firefox -v | sed -e 's/Mozilla Firefox //g')
@@ -56,8 +60,8 @@ if [ -x /opt/firefox/firefox ]; then
     fi
     # Restore symlinks and GNOME Shell icons
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null
-    if ! grep -q "NoDisplay=true" /usr/share/applications/iceweasel.desktop; then
-        echo "NoDisplay=true" >> /usr/share/applications/iceweasel.desktop
+    if ! grep -q "NoDisplay=true" /usr/share/applications/firefox-esr.desktop; then
+        echo "NoDisplay=true" >> /usr/share/applications/firefox-esr.desktop
     fi
 fi
 

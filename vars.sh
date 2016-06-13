@@ -34,9 +34,10 @@ RESET_USER_PASSWD=0
 # set this variable to 0, otherwise set it to 1
 USE_MACCHANGER=1
 
-# CLIENT-INSTALL ONLY: if you want to install and use Firefox instead of
-# Iceweasel, set this variable to 1, otherwise set it to 0
-USE_FIREFOX=0
+# CLIENT-INSTALL ONLY: if you want to install and use the latest Firefox
+# version instead of the default Firefox ESR, set this variable to 1,
+# otherwise set it to 0
+USE_LATEST_FIREFOX=0
 
 # SERVER-INSTALL & SSH-SERVER-INSTALL ONLY: knock sequence for SSH server.
 # Example: "7000:tcp,8000:udp,9000:tcp"
