@@ -18,7 +18,7 @@ fi
 
 # Checking current user privileges
 echo -en "$UNKNOWN Checking current user privileges..."
-if [ $USER = "root" ]; then
+if [ $UID -eq 0 ]; then
     log "installation launched as root"
     echo -en "\r$OK Installation launched with root privileges\n"
 else

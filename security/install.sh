@@ -6,6 +6,45 @@ DEPENDENCIES="sysctl.conf"
 # Load environment
 . env.sh || exit 1
 
+# Securing permissions on system files
+echo -en "$UNKNOWN Securing permissions on system files..."
+chown -f root:root /root
+chmod -f 0700 /root
+chmod -f 0640 /etc/login.defs
+chmod -f 0600 /etc/ssh/ssh*config
+chmod -f 1777 /tmp
+# Set the immutable bit on some critical files (prevent edition and symlinking)
+#chattr +i /etc/passwd
+#chattr +i /etc/shadow
+#chattr +i /etc/group
+#chattr +i /etc/gshadow
+log "new permissions set on system files and directories"
+echo -en "\r$OK New permissions set on system files and directories\n"
+
+# Securing cron tables
+echo -en "$UNKNOWN Securing cron tables..."
+chmod -f 0700 /etc/cron.monthly/*
+chmod -f 0700 /etc/cron.weekly/*
+chmod -f 0700 /etc/cron.daily/*
+chmod -f 0700 /etc/cron.hourly/*
+chmod -f 0700 /etc/cron.d/*
+chmod -f 0400 /etc/cron.allow
+chmod -f 0400 /etc/cron.deny
+chmod -f 0400 /etc/crontab
+chmod -f 0400 /etc/at.allow
+chmod -f 0400 /etc/at.deny
+chmod -f 0700 /etc/cron.daily
+chmod -f 0700 /etc/cron.weekly
+chmod -f 0700 /etc/cron.monthly
+chmod -f 0700 /etc/cron.hourly
+chmod -f 0700 /var/spool/cron
+chmod -f 0600 /var/spool/cron/*
+chmod -f 0700 /var/spool/at
+chmod -f 0600 /var/spool/at/*
+chmod -f 0400 /etc/anacrontab
+log "new permissions set on cron tables"
+echo -en "\r$OK New permissions set on cron tables\n"
+
 # Updating kernel's security parameters
 echo -en "$UNKNOWN Updating kernel's security parameters..."
 cp sysctl.conf /etc/sysctl.conf
@@ -103,7 +142,7 @@ log "disabling bluetooth"
 package-remove bluetooth &> /dev/null
 insserv -r bluetooth &> /dev/null
 delgroup bluetooth &> /dev/null
-echo -en "\r$OK Disable useless daemons : bluetooth\n"
+echo -en "\r$OK Disable useless daemons: bluetooth\n"
 
 # Return value
 exit $retval

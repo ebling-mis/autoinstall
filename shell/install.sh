@@ -8,13 +8,11 @@ DEPENDENCIES="bash.bashrc"
 
 # Configuring login message
 echo -en "$UNKNOWN Configuring login message..."
-if [ $(wc "/etc/motd" -c | cut -f 1 -d ' ') -ne 0 ]; then
-    mv /etc/motd /etc/motd.old &> /dev/null
-    touch /etc/motd &> /dev/null
-    log "new empty login message set in /etc/motd"
-else
-    log "login message in /etc/motd is already empty, skipping"
-fi
+echo "" > /etc/motd
+echo "" > /etc/issue.net
+chown -f root:root /etc/motd /etc/issue*
+chmod -f 0444 /etc/motd /etc/issue*
+log "new empty login message set in /etc/motd"
 echo -en "\r$OK Configuration complete: login message\n"
 
 # Configuring bash
