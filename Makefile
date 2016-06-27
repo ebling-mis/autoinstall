@@ -7,7 +7,7 @@
 .PHONY: default
 default:
 	@echo "Usage: 'make TARGET' with TARGET being one of the following:"
-	@echo "  - check-params      : to check the parameters before running the installation"
+	@echo "  - pre-install       : to check the parameters before running the installation"
 	@echo "  - security-install  : to reconfigure Debian to improve security"
 	@echo "  - common-install    : to install basic software"
 	@echo "  - client-install    : to install and configure a client with GNOME Desktop"
@@ -17,12 +17,12 @@ default:
 	@echo "  - update            : to look for and install system and config updates"
 	@echo "  - firewall-update   : to update the firewall (interactive)"
 
-.PHONY: check-params
-check-params:
-	@./check-params.sh # critical
+.PHONY: pre-install
+pre-install:
+	@./pre-install.sh # critical
 
 .PHONY: security-install
-security-install: check-params
+security-install: pre-install
 	@apt/install.sh # critical
 	@grub2/install.sh # critical
 	-@security/install.sh
@@ -57,7 +57,7 @@ client-install: common-install
 	-@./post-install.sh # post-install
 
 .PHONY: ssh-server-install
-ssh-server-install: check-params /etc/init.d/firewall
+ssh-server-install: pre-install /etc/init.d/firewall
 	-@ssh-server/install.sh
 	-@./post-install.sh # post-install
 
@@ -78,7 +78,7 @@ analyze-install: analyze-install.sh
 	-@./analyze-install.sh
 
 .PHONY: update
-update: check-params
+update: pre-install
 	-@git/update.sh
 	-@drivers/update.sh
 	-@shell/update.sh

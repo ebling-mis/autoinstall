@@ -17,6 +17,10 @@ else
     retval=1
 fi
 
+# Reset variables LINUX_DISTR and LINUX_DISTR_VERSION in vars.sh
+sed -i -e 's/^LINUX_DISTR=.*/LINUX_DISTR=""/g' $ROOT/vars.sh
+sed -i -e 's/^LINUX_DISTR_VERSION=.*/LINUX_DISTR_VERSION=""/g' $ROOT/vars.sh
+
 # Show information about the installation process
 LOGFILE_FIRST_LINE=$(grep -n "starting new installation" $AUTOINSTALL_LOG_FILE | cut -d ':' -f 1 | tail -n 1)
 LOG_EXTRACT=$(tail -n +$LOGFILE_FIRST_LINE $AUTOINSTALL_LOG_FILE)
