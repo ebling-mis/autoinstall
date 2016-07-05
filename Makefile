@@ -46,7 +46,6 @@ client-install: common-install
 	-@java/install.sh
 	-@firefox/install.sh
 	-@latex/install.sh
-	-@libreoffice/install.sh
 	-@spellchecker/install.sh
 	-@archives/install.sh
 	-@multimedia/install.sh

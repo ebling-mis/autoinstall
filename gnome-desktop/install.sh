@@ -80,6 +80,7 @@ package-install gnome-tweak-tool || retval=1
 package-install network-manager network-manager-gnome || retval=1
 package-install gedit || retval=1
 package-install file-roller || retval=1
+package-install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1
 
 # Copying script to /home/
 echo -en "$UNKNOWN Installing user gnomeconfig scripts..."
