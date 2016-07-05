@@ -6,6 +6,9 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
+# Installing htop
+package-install htop || retval=1
+
 # Installing mlocate to index the system files and provide the updatedb command
 package-install mlocate || retval=1
 
