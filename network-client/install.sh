@@ -32,21 +32,6 @@ else
     retval=1
 fi
 
-# Securing network interfaces since we are not a rooter
-echo -en "$UNKNOWN Securing network interfaces..."
-sed -i -e 's?^#\(.*send_redirects.*\)?\1?' -e 's?^#\(.*accept_source_route.*\)?\1?' /etc/sysctl.conf
-retval_sysctl_1=$?
-sysctl -p &> /dev/null
-retval_sysctl_2=$?
-if [ $retval_sysctl_1 -eq 0 ] && [ $retval_sysctl_2 -eq 0 ]; then
-    log "activated send_redirects and accept_source_route in /etc/sysctl.conf"
-    echo -en "\r$OK Network interfaces secured       \n"
-else
-    log "error: failed to secure network interfaces for a client"
-    echo -en "\r$FAIL Failed to secure network interfaces for a client!\n"
-    retval=1
-fi
-
 # Return value
 exit $retval
 

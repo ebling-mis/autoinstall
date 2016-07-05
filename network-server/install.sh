@@ -20,18 +20,18 @@ log "New configuration file for network interfaces installed"
 echo -e "\r$OK New network interfaces configuration file installed"
 dmesg --console-on # Re-enable dmesg
 
-# Activating the kernel's packet forwarding
-echo -en "$UNKNOWN Activating the kernel's packet forwarding..."
-sed -i -e 's?^#\(net.ipv4.ip_forward=1\)$?\1?1' -e 's?^#\(net.ipv6.conf.all.forwarding=1\)$?\1?1' /etc/sysctl.conf
-retval_sysctl_1=$?
-sysctl -p &> /dev/null
-retval_sysctl_2=$?
-if [ $retval_sysctl_1 -eq 0 ] && [ $retval_sysctl_2 -eq 0 ]; then
-    log "activated net.ipv4.ip_forward and net.ipv6.all.forwarding in /etc/sysctl.conf"
-    echo -en "\r$OK Kernel's packet forwarding activated            \n"
+# Updating kernel's network parameters for rooting and packet forwarding
+echo -en "$UNKNOWN Updating the kernel's network parameters..."
+sed -i -e 's?^#* *\(.*send_redirects.*\)=.*?\1= 1?g' \
+       -e 's?^#* *\(.*accept_source_route.*\)=.*?\1= 1?g' \
+       -e 's?^#* *\(.*ip_forward.*\)=.*?\1= 1?g' \
+       -e 's?^#* *\(.*forwarding.*\)=.*?\1= 1?g' /etc/sysctl.conf
+if [ $? -eq 0 ] && sysctl -p &> /dev/null; then
+    log "activated packet forwarding, accept_source_route and send_redirects in /etc/sysctl.conf"
+    echo -en "\r$OK New kernel's network parameters set            \n"
 else
-    log "error: failed to activate the kernel's packet forwarding"
-    echo -en "\r$FAIL Failed to activate the kernel's packet forwarding!\n"
+    log "error: failed to update the kernel's network parameters"
+    echo -en "\r$FAIL Failed to update the kernel's network parameters!\n"
     retval=1
 fi
 

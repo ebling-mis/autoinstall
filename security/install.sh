@@ -1,26 +1,20 @@
 #!/bin/bash
 
 # Dependancies
-DEPENDENCIES=""
+DEPENDENCIES="sysctl.conf"
 
 # Load environment
 . env.sh || exit 1
 
-# Disabling Magic SysRq Keys
-echo -en "$UNKNOWN Disabling Magic SysRq Keys..."
-if [ $(grep -ic kernel.sysrq /etc/sysctl.conf) -eq 0 ]; then
-    echo -e "#Disable Magic SysRq Keys\nkernel.sysrq = 0" >> /etc/sysctl.conf
-    log "disabling magic sysrq keys : appending to /etc/sysctl.conf"
-else
-    sed -i 's/kernel.sysrq *= *[01]/kernel.sysrq = 0/g' /etc/sysctl.conf
-    log "disabling magic sysrq keys : editing /etc/sysctl.conf"
-fi
+# Updating kernel's security parameters
+echo -en "$UNKNOWN Updating kernel's security parameters..."
+cp sysctl.conf /etc/sysctl.conf
 if sysctl -p &> /dev/null; then # Restart services using /etc/sysctl.conf
-    log "disabling magic sysrq keys : sysctl restart successful"
-    echo -en "\r$OK Disable Magic SysRq Keys     \n"
+    log "new kernel's parameters file installed in /etc/sysctl.conf"
+    echo -en "\r$OK New kernel's security parameters applied     \n"
 else
-    log "error: disabling magic sysrq keys : sysctl restart failed"
-    echo -en "\r$FAIL Disabling Magic SysRq Keys: sysctl daemon restart failed!\n"
+    log "error: new kernel's security parameters: sysctl restart failed"
+    echo -en "\r$FAIL Error applying new kernel's parameters: sysctl daemon restart failed!\n"
     retval=1
 fi
 
@@ -110,12 +104,6 @@ package-remove bluetooth &> /dev/null
 insserv -r bluetooth &> /dev/null
 delgroup bluetooth &> /dev/null
 echo -en "\r$OK Disable useless daemons : bluetooth\n"
-
-# Securing SymLinks
-echo -en "$UNKNOWN Securing SymLinks..."
-log "securing symlinks"
-echo 1 > /proc/sys/fs/protected_symlinks
-echo -en "\r$OK Protected SymLinks enabled\n"
 
 # Return value
 exit $retval
