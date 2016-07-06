@@ -6,6 +6,9 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
+# Installing binutils (to provide the strings command)
+package-install binutils || retval=1
+
 # Exit immediately if GRUB is not the default bootloader
 # For this test, we use the dangerous dd command, be carefull while editing!
 if ! dd bs=512 count=1 if=/dev/sda 2> /dev/null | strings | grep -q GRUB; then
