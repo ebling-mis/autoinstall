@@ -25,8 +25,8 @@
 # The FIREWALL_REV_NUM variable must by an integer and it must be
 # incremented at each modification of this script.
 FIREWALL_VERSION=server
-FIREWALL_REV_NUM=20151213 # FIXME
-FIREWALL_REV_DATE="Dec 13th, 2015"
+FIREWALL_REV_NUM=20160706 # FIXME
+FIREWALL_REV_DATE="Jul 6th, 2016"
 
 
 # Script variables
@@ -152,8 +152,6 @@ firewall_start() {
     $IPTABLES -A INPUT_ICMP -p icmp --icmp-type destination-unreachable -m conntrack --ctstate RELATED -j ACCEPT # Réponses erreurs d'adresses
     $IPTABLES -A INPUT_ICMP -p icmp --icmp-type time-exceeded -m conntrack --ctstate RELATED -j ACCEPT # Réponses traceroute
     $IPTABLES -A INPUT_ICMP -p icmp --icmp-type echo-request -m conntrack --ctstate NEW,ESTABLISHED -m limit --limit 4/s -j ACCEPT # Accepter le ping
-    #echo 1 > /proc/sys/net/ipv4/icmp_echo_ignore_broadcasts
-    #echo 1 > /proc/sys/net/ipv4/icmp_ignore_bogus_error_responses
     # Analyse des paquets ICMP routés (à compléter avec des règles spécifiques)
     $IPTABLES -N FORWARD_ICMP
     $IPTABLES -A FORWARD_ICMP -p icmp -m pkttype --pkt-type broadcast -j DROP # Supprimer tous les paquets ICMP broadcastés
