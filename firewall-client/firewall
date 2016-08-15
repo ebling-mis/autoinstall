@@ -25,8 +25,8 @@
 # The FIREWALL_REV_NUM variable must by an integer and it must be
 # incremented at each modification of this script.
 FIREWALL_VERSION=client
-FIREWALL_REV_NUM=20160706 # FIXME
-FIREWALL_REV_DATE="Jul 6th, 2016"
+FIREWALL_REV_NUM=20160815 # FIXME
+FIREWALL_REV_DATE="Aug 15th, 2016"
 
 
 # Script variables
@@ -98,7 +98,7 @@ firewall_start() {
     $IPTABLES -A INPUT_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT # TCP déjà établi
     #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -m recent --name SSH --set # SSH : protection contre la force brute
     #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -m recent --name SSH --update --seconds 60 --hitcount 4 --rttl -j DROP # SSH
-    #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -j ACCEPT # SSH
+    #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -j ACCEPT # SSH: par défaut, on bypass knockd sur un client. Commenter cette ligne pour forcer la connexion par knockd
     #$IPTABLES -A INPUT_TCP -j LOG --log-prefix "INPUT PACKET DROPPED:" --log-level 6
     # Analyse des paquets TCP sortants (à compléter avec des règles spécifiques)
     $IPTABLES -N OUTPUT_TCP

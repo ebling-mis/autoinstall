@@ -6,6 +6,8 @@ DEPENDENCIES="knockd.conf sshd_config"
 # Load environment
 . env.sh || exit 1
 
+required-var IFACE_WEB "WEB network interface name"
+
 # Installing openssh-server
 package-install openssh-server
 if [ $? -eq 0 ]; then
@@ -45,7 +47,7 @@ else
     retval=1
 fi
 
-# Installing knockd if needed
+# Installing knockd
 package-install knockd
 [ $? -eq 0 ] || retval=1
 # Ask for the knock sequence
@@ -53,11 +55,12 @@ required-var KNOCKD_SEQUENCE " knockd port sequence (ex.: 7000:tcp,8000:udp,9000
 # Configuring knockd
 echo -en "$UNKNOWN Configuring knockd..."
 cp knockd.conf /etc/knockd.conf
+sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/knockd.conf
 sed -i 's?^\( *sequence *=\).*?\1 '"$KNOCKD_SEQUENCE"'?g' /etc/knockd.conf
 log "new knockd configuration file installed"
 # Setup daemon
 sed -i 's?^START_KNOCKD=.*$?START_KNOCKD=1?g' /etc/default/knockd
-sed -i 's?^#KNOCKD_OPTS=".*"?KNOCKD_OPTS="-i eth0"?g' /etc/default/knockd
+sed -i 's?^#KNOCKD_OPTS=".*"?KNOCKD_OPTS="-i '"$IFACE_WEB"'"?g' /etc/default/knockd
 if systemctl restart knockd &> /dev/null; then
     log "knockd configuration completed successfully"
     log "use 'knock <server> `echo $KNOCKD_SEQUENCE | sed 's?,? ?g'`' to connect"

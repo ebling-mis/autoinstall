@@ -6,16 +6,24 @@ DEPENDENCIES="interfaces"
 # Load environment
 . env.sh || exit 1
 
+required-var IFACE_WEB "WEB network interface name"
+
+# Asking for the LAN network interface name
+ifaces_available=$(ip -o link | grep -vi "loopback\|$IFACE_WEB" | sed 's#[0-9]\+: \(.*\): .*#\1#g')
+required-var IFACE_LAN "LAN network interface name [$(echo $ifaces_available | sed 's? ?/?g')]"
+
 # Configure network interfaces
 # We suppose that the server has 2 network interfaces :
-#  - ETH0 is connected to the internet
-#  - ETH1 is connected to the LAN : 10.0.0.1/24
+#  - $IFACE_WEB is connected to the internet
+#  - $IFACE_LAN is connected to the LAN : 10.0.0.1/24
 echo -en "$UNKNOWN Configuring network interfaces..."
 cp interfaces /etc/network/interfaces
+sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/network/interfaces
+sed -i 's?_IFACE_LAN_?'"$IFACE_LAN"'?g' /etc/network/interfaces
 dmesg --console-off # Disable dmesg
 systemctl restart networking &> /dev/null
-sleep 20 # To solve a bug when no cable is connected to eth1 during installation
-dhclient eth0 &> /dev/null
+sleep 20 # To solve a bug when no cable is connected to $IFACE_LAN during installation
+dhclient $IFACE_WEB &> /dev/null
 log "New configuration file for network interfaces installed"
 echo -e "\r$OK New network interfaces configuration file installed"
 dmesg --console-on # Re-enable dmesg
