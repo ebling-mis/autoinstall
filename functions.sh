@@ -59,7 +59,9 @@ function required-var {
 
 # Functions related to the package manager
 function package-cache-clean {
-    return `apt-get clean &> /dev/null`
+    # Empty the package manager cache, to avoid errors with large downloads
+    apt-get -y autoclean &> /dev/null
+    apt-get clean &> /dev/null
 }
 function package-update {
     return `apt-get -y update &> /dev/null`
@@ -97,7 +99,7 @@ function package-remove {
         return 1
     fi
     if apt-get -y -q purge $* &> /dev/null; then
-        apt-get -y autoremove &> /dev/null
+        apt-get -y autoremove &> /dev/null # Purge dependancies
         log "purge successful: $*"
         echo -en "\r$OK Remove completed: $1\n"
         return 0
