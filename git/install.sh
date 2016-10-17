@@ -9,7 +9,7 @@ DEPENDENCIES="gitconfig"
 # Installing git
 package-install rsync
 [ $? -eq 0 ] || retval=1
-package-install git
+package-install git git-doc
 [ $? -eq 0 ] || retval=1
 
 # Configuring git
