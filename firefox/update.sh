@@ -6,8 +6,7 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
-# Remove Iceweasel transional package and update Firefox ESR installation
-package-remove iceweasel iceweasel-l10n-fr xul-ext-adblock-plus || retval=1
+# Update Firefox ESR installation
 package-install firefox-esr firefox-esr-l10n-fr || retval=1
 
 # Updating Flash plugin if installed
