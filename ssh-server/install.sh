@@ -48,8 +48,7 @@ else
 fi
 
 # Installing knockd
-package-install knockd
-[ $? -eq 0 ] || retval=1
+package-install knockd || exit 1
 # Ask for the knock sequence
 required-var KNOCKD_SEQUENCE " knockd port sequence (ex.: 7000:tcp,8000:udp,9000:tcp)"
 # Configuring knockd
