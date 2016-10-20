@@ -22,7 +22,7 @@ if [ $? -eq 0 ]; then
     sed -i 's?^option domain-name "\(.*\)";$?option domain-name "'"$DOMAIN_NAME"'";?1' /etc/dhcp/dhcpd.conf
     log "new dhcpd.conf configuration file copied and updated"
     # Restarting daemon
-    if systemctl restart isc-dhcp-server &> /dev/null; then
+    if systemctl restart isc-dhcp-server.service &> /dev/null; then
         log "DHCP server configuration successfully reloaded"
         echo -en "$OK DHCP server configuration successfully reloaded\n"
     else
@@ -40,7 +40,7 @@ echo -en "$UNKNOWN Reconfiguring firewall..."
 if [ -f /etc/init.d/firewall ] && grep -q "FIREWALL_VERSION=server" /etc/init.d/firewall; then
     # Uncomment the lines related to dhcp in /etc/init.d/firewall
     sed -i -e 's/\(.*\)#\(.* --dport bootps .*\)/\1\2/g' /etc/init.d/firewall
-    if systemctl restart firewall &> /dev/null; then
+    if systemctl restart firewall.service &> /dev/null; then
         log "firewall configuration successfully updated"
         echo -en "\r$OK Successfully reconfigured firewall\n"
     else

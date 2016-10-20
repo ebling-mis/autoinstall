@@ -29,7 +29,7 @@ if [ $? -eq 0 ]; then
     log "zone files copied and updated"
     log "warning: you will need to edit files /etc/bind/db.10 and db.$DOMAIN_NAME to configure your DNS records"
     # Restarting daemon
-    if systemctl restart bind9 &> /dev/null; then
+    if systemctl restart bind9.service &> /dev/null; then
         log "DNS server configuration successfully reloaded"
         echo -en "$OK DNS server configuration successfully reloaded\n"
         echo -en "$WARN You will need to edit some files manually, see log file\n"
@@ -48,7 +48,7 @@ echo -en "$UNKNOWN Reconfiguring firewall..."
 if [ -f /etc/init.d/firewall ] && grep -q "FIREWALL_VERSION=server" /etc/init.d/firewall; then
     # Uncomment the lines related to dhcp in /etc/init.d/firewall
     sed -i -e 's/\(.*\)#\(.* --dport domain .*\)/\1\2/g' /etc/init.d/firewall
-    if systemctl restart firewall &> /dev/null; then
+    if systemctl restart firewall.service &> /dev/null; then
         log "firewall configuration successfully updated"
         echo -en "\r$OK Successfully reconfigured firewall\n"
     else

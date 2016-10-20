@@ -23,7 +23,7 @@ fi
 echo -en "$UNKNOWN Installing GNOME desktop (this may take a while)..."
 # We use tasksel if possible, and aptitude in case of failure
 # see https://wiki.debian.org/fr/DebianGnome
-# TODO: check tasksel targets with tasksel --list-tasks for a new distro
+# TODO: check tasksel targets with `tasksel --list-tasks` for a new distro
 echo "Oui" >> interactive.tmp
 tasksel install desktop gnome-desktop &> /dev/null || aptitude -q --without-recommends -o APT::Install-Recommends=no -y install ~t^desktop$ ~t^gnome-desktop$ < interactive.tmp &> /dev/null
 if [ $? -eq 0 ]; then

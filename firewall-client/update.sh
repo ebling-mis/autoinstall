@@ -21,7 +21,7 @@ if grep -q "FIREWALL_VERSION=client" /etc/init.d/firewall; then
         # Open the two files, with the newest version in read-only mode and at the left
         vimdiff -c ":set nomodifiable" firewall /etc/init.d/firewall
         # Restart the firewall
-        if ! systemctl restart firewall &> /dev/null; then
+        if ! systemctl restart firewall.service &> /dev/null; then
             log "error: failed to restart firewall, probably due to a syntax error"
             echo -en "\r$FAIL Failed to restart firewall, probably a syntax error\n"
             retval=1

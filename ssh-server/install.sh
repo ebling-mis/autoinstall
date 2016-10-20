@@ -13,7 +13,7 @@ package-install openssh-server
 if [ $? -eq 0 ]; then
     cp sshd_config /etc/ssh/sshd_config
     # Check the config file and restarting daemon
-    if /usr/sbin/sshd -t && systemctl restart ssh; then
+    if /usr/sbin/sshd -t && systemctl restart ssh.service; then
         log "configuration complete: openssh-server"
         echo -en "$OK Configuration complete: openssh-server\n"
     else
@@ -33,7 +33,7 @@ echo -en "$UNKNOWN Reconfiguring firewall..."
 if [ -f /etc/init.d/firewall ]; then
     # Uncomment the lines related to ssh in /etc/init.d/firewall
     sed -i -e 's/\(.*\)#\(.* --dport ssh .*\)/\1\2/g' /etc/init.d/firewall
-    if systemctl restart firewall &> /dev/null; then
+    if systemctl restart firewall.service &> /dev/null; then
         log "firewall configuration successfully updated"
         echo -en "\r$OK Successfully reconfigured firewall\n"
     else
@@ -61,7 +61,7 @@ log "new knockd configuration file installed"
 # Setup daemon
 sed -i 's?^START_KNOCKD=.*$?START_KNOCKD=1?g' /etc/default/knockd
 sed -i 's?^#KNOCKD_OPTS=".*"?KNOCKD_OPTS="-i '"$IFACE_WEB"'"?g' /etc/default/knockd
-if systemctl restart knockd &> /dev/null; then
+if systemctl restart knockd.service &> /dev/null; then
     log "knockd configuration completed successfully"
     log "use 'knock <server> `echo $KNOCKD_SEQUENCE | sed 's?,? ?g'`' to connect"
     echo -en "\r$OK Configuration complete: knockd\n"

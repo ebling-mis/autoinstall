@@ -21,7 +21,7 @@ cp interfaces /etc/network/interfaces
 sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/network/interfaces
 sed -i 's?_IFACE_LAN_?'"$IFACE_LAN"'?g' /etc/network/interfaces
 dmesg --console-off # Disable dmesg
-systemctl restart networking &> /dev/null
+systemctl restart networking.service &> /dev/null
 sleep 20 # To solve a bug when no cable is connected to $IFACE_LAN during installation
 dhclient $IFACE_WEB &> /dev/null
 log "New configuration file for network interfaces installed"
