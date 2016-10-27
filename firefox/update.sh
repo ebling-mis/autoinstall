@@ -6,9 +6,6 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
-# Update Firefox ESR installation
-package-install firefox-esr firefox-esr-l10n-fr || retval=1
-
 # Updating Flash plugin if installed
 if [ -x /usr/sbin/update-flashplugin-nonfree ]; then
     echo -en "$UNKNOWN Updating flashplugin-nonfree..."
