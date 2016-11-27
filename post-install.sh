@@ -38,6 +38,17 @@ else
     echo -en "$INFO It is recommanded to run 'make analyze-install' to check the installation\n"
 fi
 
+# Send notifications if asked
+if [ -x /usr/bin/notify-send ] && [ $SEND_DESKTOP_NOTIFICATIONS -ne 0 ]; then
+    for user in $(who | cut -d ' ' -f 1 | sort | uniq); do
+        if [ "$1" = "--update" ]; then
+            su $user -c "/usr/bin/notify-send 'System update completed.'" &> /dev/null
+        else
+            su $user -c "/usr/bin/notify-send 'System installation and configuration completed.'" &> /dev/null
+        fi
+    done
+fi
+
 # Return value
 exit $retval
 

@@ -39,6 +39,13 @@ USE_MACCHANGER=0
 # otherwise set it to 0
 USE_LATEST_FIREFOX=0
 
+# Choose whether a desktop notification is send to all connected users when
+# the installation/update is finished or not. This configuration variable is
+# read only if the 'notify-send' program is installed in /usr/bin/. The
+# notification will not display any information about warnings or errors, only
+# the fact that the process is finished.
+SEND_DESKTOP_NOTIFICATIONS=1
+
 # SERVER-INSTALL & SSH-SERVER-INSTALL ONLY: network interfaces names
 # If these variables are empty, the scripts will prompt the user which
 # interface to use among the available interfaces at that point.
