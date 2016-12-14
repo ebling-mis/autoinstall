@@ -28,7 +28,7 @@ if [ $? -eq 0 ]; then
     if [ $(cat /etc/pam.d/common-password | grep -E '^password.*pam_cracklib.so.*$' | wc -l) -eq 1 ]; then
         log "libpam-cracklib configuration successful"
         log "passwords can be checked with <echo \"pass\" | cracklib-check>"
-        echo -en "$OK Configuration complete: libpam-cracklib\n"
+        echo -en "$OK Package configuration completed: libpam-cracklib\n"
     else
         log "error: libpam-cracklib has not been activated in /etc/pam.d/common-password"
         echo -en "$FAIL libpam-cracklib installed, but not activated in /etc/pam.d/common-password!\n"
@@ -60,7 +60,7 @@ if [ $? -eq 0 ]; then
     # /etc/pam.d/common-session: we check this
     if [ $(cat /etc/pam.d/common-session | grep -E '^session.*pam_tmpdir.so.*$' | wc -l) -eq 1 ]; then
         log "libpam-tmpdir configuration successful"
-        echo -en "$OK Configuration complete: libpam-tmpdir                  \n"
+        echo -en "$OK Package configuration completed: libpam-tmpdir                  \n"
     else
         log "error: libpam-tmpdir has not been activated in /etc/pam.d/common-session"
         echo -en "$FAIL libpam-tmpdir installed, but not activated in /etc/pam.d/common-session!\n"

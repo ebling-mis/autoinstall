@@ -26,7 +26,7 @@ if [ $? -eq 0 ]; then
     ## TODO: add a file /etc/logcheck/ignore.d.server/local
     ## containing regexp to exclude from mails
     log "successfully configured logcheck"
-    echo -en "$OK Configuration complete: logcheck\n"
+    echo -en "$OK Package configuration completed: logcheck\n"
 else
     return 1
 fi

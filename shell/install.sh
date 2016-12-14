@@ -13,13 +13,13 @@ echo "" > /etc/issue.net
 chown -f root:root /etc/motd /etc/issue*
 chmod -f 0444 /etc/motd /etc/issue*
 log "new empty login message set in /etc/motd"
-echo -en "\r$OK Configuration complete: login message\n"
+echo -en "\r$OK Configuration completed: login message\n"
 
 # Configuring bash
 echo -en "$UNKNOWN Configuring bash..."
 cp bash.bashrc /etc/bash.bashrc &> /dev/null
 log "new bash configuration file installed"
-echo -en "\r$OK Configuration complete: bash\n"
+echo -en "\r$OK Configuration completed: bash\n"
 
 # Return value
 exit $retval

@@ -14,7 +14,7 @@ if [ $? -eq 0 ]; then
     JDK_ALTERNATIVE=$(update-java-alternatives -l | grep java-1.8.0 | cut -d ' ' -f 1)
     if update-java-alternatives -s $JDK_ALTERNATIVE &> /dev/null; then
         log "successfully configured openjdk-1.8-jre"
-        echo -en "\r$OK Configuration complete: openjdk-8-jre\n"
+        echo -en "\r$OK Package configuration completed: openjdk-8-jre\n"
     else
         log "error: failed to configure openjdk-1.8-jre (update-java-alternatives failed)"
         echo -en "\r$FAIL Failed to configure openjdk-1.8-jre\n"

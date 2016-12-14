@@ -30,7 +30,7 @@ if [ $? -eq 0 ]; then
     else
         log "warning: missing lustre syntax file for vim"
     fi
-    echo -en "\r$OK Configuration complete: vim\n"
+    echo -en "\r$OK Package configuration completed: vim\n"
 else
     retval=1
 fi

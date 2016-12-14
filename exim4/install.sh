@@ -22,7 +22,7 @@ if [ $? -eq 0 ]; then
     fi
     if update-exim4.conf &> /dev/null; then
         log "successfully reloaded exim4 configuration"
-        echo -en "$OK Configuration complete: exim4\n"
+        echo -en "$OK Package configuration completed: exim4\n"
         echo -e "This email was sent on $(date) and confirms that exim4 has been successfully installed and configured on $HOSTNAME." | mail -s "Testing mail sending over SMTP" $MAIL_ROOT
     else
         log "error: failed to load new exim4 configuration"

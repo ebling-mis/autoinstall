@@ -14,8 +14,8 @@ if [ $? -eq 0 ]; then
     cp sshd_config /etc/ssh/sshd_config
     # Check the config file and restarting daemon
     if /usr/sbin/sshd -t && systemctl restart ssh.service; then
-        log "configuration complete: openssh-server"
-        echo -en "$OK Configuration complete: openssh-server\n"
+        log "openssh-server configuration completed successfully"
+        echo -en "$OK Package configuration completed: openssh-server\n"
     else
         log "error: failed to load openssh-server new configuration file"
         echo -en "$FAIL Failed to load openssh-server configuration file!\n"
@@ -63,7 +63,7 @@ sed -i 's?^#KNOCKD_OPTS=".*"?KNOCKD_OPTS="-i '"$IFACE_WEB"'"?g' /etc/default/kno
 if systemctl restart knockd.service &> /dev/null; then
     log "knockd configuration completed successfully"
     log "use 'knock <server> `echo $KNOCKD_SEQUENCE | sed 's?,? ?g'`' to connect"
-    echo -en "\r$OK Configuration complete: knockd\n"
+    echo -en "\r$OK Package configuration completed: knockd\n"
 else
     log "error: failed to reload knockd daemon"
     echo -en "\r$FAIL Failed to reload knockd daemon\n"

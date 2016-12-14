@@ -11,7 +11,7 @@ package-install less
 if [ $? -eq 0 ]; then
     if update-alternatives --set pager /bin/less &> /dev/null; then
         log "less set as default pager"
-        echo -en "$OK Configuration complete: less\n"
+        echo -en "$OK Package configuration completed: less\n"
     else
         log "error: less is not the default pager, update-alternatives failed"
         echo -en "$WARN Failed to configure less!\n"
