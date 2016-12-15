@@ -9,7 +9,7 @@
 
 
 # Specify the *absolute* path to the log file
-AUTOINSTALL_LOG_FILE="/root/autoinstall.log"
+AUTOINSTALL_LOG_FILE="/var/log/autoinstall.log"
 
 # Check current Linux distribution and version
 # Set this variable to 0 to disable distribution identification. Note that this
@@ -44,7 +44,7 @@ USE_LATEST_FIREFOX=0
 # read only if the 'notify-send' program is installed in /usr/bin/. The
 # notification will not display any information about warnings or errors, only
 # the fact that the process is finished.
-SEND_DESKTOP_NOTIFICATIONS=1
+SEND_DESKTOP_NOTIFICATIONS=0
 
 # SERVER-INSTALL & SSH-SERVER-INSTALL ONLY: network interfaces names
 # If these variables are empty, the scripts will prompt the user which
