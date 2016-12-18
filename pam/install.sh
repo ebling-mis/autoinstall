@@ -39,7 +39,7 @@ fi
 
 # Force user passwords expiration
 echo -en "$UNKNOWN Forcing user passwords expiration..."
-if [ $RESET_USER_PASSWD -ne 0 ]; then
+if [ "$reset_user_passwords" = "true" ]; then
     rm -Rf /home/lost+found/ &> /dev/null
     for user in `ls /home`
     do
@@ -48,8 +48,8 @@ if [ $RESET_USER_PASSWD -ne 0 ]; then
     done
     echo -en "\r$OK All user passwords have expired        \n"
 else
-    log "warning: user password expiration has been disabled in vars.sh"
-    echo -en "\r$WARN User password expiration has been disabled in vars.sh\n"
+    log "warning: user password expiration has been disabled in configuration file"
+    echo -en "\r$WARN User password expiration has been disabled in configuration file\n"
 fi
 
 # Installing libpam-tmpdir to secure permissions for temporary files

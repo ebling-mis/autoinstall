@@ -8,7 +8,7 @@ DEPENDENCIES=""
 
 # Checking log file
 echo -en "$UNKNOWN Checking log file..."
-if echo "" >> $AUTOINSTALL_LOG_FILE &> /dev/null; then
+if ! [ -z $logfile ] && echo "" >> "$logfile" &> /dev/null; then
     log "starting new installation (timestamp: $(date +"%s"))"
     echo -en "\r$OK Log file checked      \n"
 else
@@ -117,25 +117,23 @@ if git pull &> /dev/null; then
     fi
 else
     log "error: failed to update git repository (unstaged local changes)"
-    echo -en "\r$FAIL Failed to update git repository !\n"
+    echo -en "\r$FAIL Failed to update git repository ! \n"
     exit 1
 fi
 
 # Identifying Linux distribution
 echo -en "$UNKNOWN Identifiying Linux distribution..."
 distro=$(cat /etc/issue | head -n 1 | cut -d ' ' -f 1)
-sed -i -e 's/^\(LINUX_DISTR=.*\)$/LINUX_DISTR="'"${distro,,}"'" #old:\1/g' $ROOT/vars.sh
-. $ROOT/vars.sh || exit 1
+save-var LINUX_DISTR "${distro,,}"
 # extracting debian version
 if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
     if grep -qi "8" /etc/issue || grep -qi "jessie" /etc/issue; then
-        sed -i -e 's/^\(LINUX_DISTR_VERSION=.*\)$/LINUX_DISTR_VERSION="jessie" #old:\1/g' $ROOT/vars.sh
+        save-var LINUX_DISTR_VERSION "jessie"
     elif grep -qi "9" /etc/issue || grep -qi "stretch" /etc/issue; then
-        sed -i -e 's/^\(LINUX_DISTR_VERSION=.*\)$/LINUX_DISTR_VERSION="stretch" #old:\1/g' $ROOT/vars.sh
+        save-var LINUX_DISTR_VERSION "stretch"
     fi
 fi
-. $ROOT/vars.sh || exit 1
-if [ $CHECK_LINUX_DISTR -eq 1 ]; then
+if ! [ "$check_compatibility" = "false" ]; then
     # For now only Debian is supported
     if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
         log "Linux distribution detected: ${LINUX_DISTR}"
@@ -146,8 +144,8 @@ if [ $CHECK_LINUX_DISTR -eq 1 ]; then
         exit 1
     fi
 else
-    log "warning: distribution check disabled in vars.sh"
-    echo -en "\r$WARN Distribution check disabled in vars.sh\n"
+    log "warning: distribution check disabled in configuration file"
+    echo -en "\r$WARN Distribution check disabled in configuration file\n"
 fi
 
 # Asking for default network interface name

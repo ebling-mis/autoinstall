@@ -13,7 +13,7 @@ chmod -f 0700 /root
 chmod -f 0640 /etc/login.defs
 chmod -f 0600 /etc/ssh/ssh*config
 chmod -f 1777 /tmp
-# Set the immutable bit on some critical files (prevent edition and symlinking)
+# Set the immutable bit on some critical files (prevent edition and symlinking), but will cause some apt installations to fail (cannot create user or group for chroot)
 #chattr +i /etc/passwd
 #chattr +i /etc/shadow
 #chattr +i /etc/group

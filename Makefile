@@ -3,6 +3,7 @@
 # http://ftp.gnu.org/old-gnu/Manuals/make-3.79.1/html_chapter/make_5.html
 # Use "@" before a command to avoid echoing it
 # Use "-" before a command to prevent "make" to stop executing the rule on an error on this command
+CONFIGURATION ?= autoinstall.conf
 
 .PHONY: default
 default:
@@ -16,9 +17,10 @@ default:
 	@echo "  - analyze-install   : to check running daemons and the kernel version"
 	@echo "  - update            : to look for and install system and config updates"
 	@echo "  - firewall-update   : to update the firewall (interactive)"
+	@echo "  - $(CONFIGURATION)  : to generate a default configuration file"
 
 .PHONY: pre-install
-pre-install:
+pre-install: $(CONFIGURATION)
 	@./pre-install.sh # critical
 
 .PHONY: security-install
@@ -77,7 +79,7 @@ analyze-install: analyze-install.sh
 	-@./analyze-install.sh
 
 .PHONY: update
-update:
+update: $(CONFIGURATION)
 	@./pre-install.sh --update # critical
 	-@git/update.sh
 	-@drivers/update.sh
@@ -91,4 +93,7 @@ update:
 .PHONY: firewall-update
 firewall-update: /etc/init.d/firewall /usr/bin/vimdiff
 	@grep -q "FIREWALL_VERSION=client" /etc/init.d/firewall && firewall-client/update.sh || firewall-server/update.sh
+
+$(CONFIGURATION): generate-conf.sh
+	@./generate-conf.sh "$(CONFIGURATION)"
 
