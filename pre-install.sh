@@ -107,10 +107,18 @@ else
 fi
 
 # Look for autoinstall updates
-echo -en "$UNKNOWN Updating git repository..."
+echo -en "$UNKNOWN Looking for autoinstall updates..."
+OLD_HEAD=$(cat .git/$(git symbolic-ref HEAD))
 if git pull &> /dev/null; then
-    log "git repository now up-to-dare"
-    echo -en "\r$OK Update completed: git repository\n"
+    NEW_HEAD=$(cat .git/$(git symbolic-ref HEAD))
+    if [ "$OLD_HEAD" = "$NEW_HEAD" ]; then
+        log "git repository already up-to-date"
+        echo -en "\r$OK No autoinstall update available       \n"
+    else
+        log "git repository updated, exiting and prompting the user to relaunch autoinstall"
+        echo -en "\r$REQ I just upgraded to a new version, please relaunch me :)\n"
+        exit 1
+    fi
 else
     log "error: failed to update git repository (unstaged local changes)"
     echo -en "\r$FAIL Failed to update git repository !\n"
