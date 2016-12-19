@@ -24,6 +24,7 @@ gsettings set org.gnome.nautilus.desktop volumes-visible true &> /dev/null || ec
 gsettings set org.gnome.nautilus.preferences always-use-location-entry true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences confirm-trash true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gtk.Settings.FileChooser sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
 # Largeur du panneau de gauche dans l'explorateur
