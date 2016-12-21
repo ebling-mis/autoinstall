@@ -51,14 +51,12 @@ fi
 
 # Testing internet connectivity
 echo -en "$UNKNOWN Testing internet connectivity..."
-ping -q -c 2 -w 2 8.8.8.8 &> /dev/null
-if [ $? -eq 0 ]; then
+if ping -q -c 2 -w 2 8.8.8.8 &> /dev/null; then
     log "internet is up"
     echo -en "\r$OK Internet is up                     \n"
 else
     log "warning: no ping response from 8.8.8.8"
-    ping -q -c 2 -w 2 www.google.com &> /dev/null
-    if [ $? -eq 0 ]; then
+    if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
         log "internet is up"
         echo -en "\r$OK Internet is up                     \n"
     else
@@ -74,8 +72,7 @@ else
             log "user-defined proxy server: $PROXY"
             ip=$(echo $PROXY | sed -n 's#^http://\(.*@\)\?\([0-9]\{1,3\}\.[0-9]\{1,3\}.[0-9]\{1,3\}.[0-9]\{1,3\}\):[0-9]\{2,4\}$#\2#p')
             echo -en "$UNKNOWN Trying to contact ${ip}..."
-            ping -q -c 2 -w 2 ${ip} &> /dev/null
-            if [ $? -ne 0 ]; then
+            if ping -q -c 2 -w 2 ${ip} &> /dev/null; then
                 log "warning: proxy not responding, aborting"
                 echo -en "\r$WARN Proxy server ${ip} not responding!\n"
                 max_retries=$(( $max_retries - 1 ))
@@ -83,8 +80,7 @@ else
                 continue
             fi
             export http_proxy=$PROXY
-            ping -q -c 2 -w 2 www.google.com &> /dev/null
-            if [ $? -ne 0 ]; then
+            if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
                 log "warning: proxy is responding, but no internet connection has been detected, aborting"
                 echo -en "\r$WARN Proxy server ${ip} responding, but no internet connection has been detected!\n"
                 max_retries=$(( $max_retries - 1 ))

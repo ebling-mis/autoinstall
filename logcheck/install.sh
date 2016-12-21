@@ -9,8 +9,7 @@ DEPENDENCIES=""
 # Asking for the root email address
 required-var MAIL_ROOT "root email address"
 # Installing logcheck
-package-install logcheck
-if [ $? -eq 0 ]; then
+if package-install logcheck; then
     # Specify where to send emails
     sed -i -e 's?^SENDMAILTO=.*?SENDMAILTO="'"$MAIL_ROOT"'"?' /etc/logcheck/logcheck.conf
     # Which logs are analyzed

@@ -7,8 +7,7 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Installing Java 1.8 Runtime-Environment
-package-install openjdk-8-jre
-if [ $? -eq 0 ]; then
+if package-install openjdk-8-jre; then
     echo -en "$UNKNOWN Configuring openjdk-8-jre..."
     # List options available and select openjdk 1.8.0
     JDK_ALTERNATIVE=$(update-java-alternatives -l | grep java-1.8.0 | cut -d ' ' -f 1)

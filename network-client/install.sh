@@ -10,10 +10,8 @@ DEPENDENCIES=""
 if [ $USE_MACCHANGER -ne 0 ]; then
     # To avoid dialog prompt (use debconf-get-selections in package debconf-utils to get the echo line to put here for your package)
     echo "macchanger macchanger/automatically_run boolean true" | debconf-set-selections &> /dev/null
-    package-install macchanger
-    if [ $? -eq 0 ]; then
-        sed -i "s/^ENABLE_ON_POST_UP_DOWN=\(.*\)/ENABLE_ON_POST_UP_DOWN=true/g" /etc/default/macchanger
-        if [ $? -eq 0 ]; then
+    if package-install macchanger; then
+        if sed -i "s/^ENABLE_ON_POST_UP_DOWN=\(.*\)/ENABLE_ON_POST_UP_DOWN=true/g" /etc/default/macchanger; then
             log "macchanger activated at each post-up-down"
             sed -i "s?/usr/bin/\${package} -e \$IFACE?/usr/bin/\${package} -r \$IFACE?g" /etc/macchanger/ifupdown.sh
             log "macchanger now choose random MAC adresses"

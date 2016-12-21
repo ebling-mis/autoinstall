@@ -9,8 +9,7 @@ DEPENDENCIES="knockd.conf sshd_config"
 required-var IFACE_WEB "WEB network interface name"
 
 # Installing openssh-server
-package-install openssh-server
-if [ $? -eq 0 ]; then
+if package-install openssh-server; then
     cp sshd_config /etc/ssh/sshd_config
     # Check the config file and restarting daemon
     if /usr/sbin/sshd -t && systemctl restart ssh.service; then

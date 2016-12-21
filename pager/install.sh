@@ -7,8 +7,7 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Installing and configuring less as default pager
-package-install less
-if [ $? -eq 0 ]; then
+if package-install less; then
     if update-alternatives --set pager /bin/less &> /dev/null; then
         log "less set as default pager"
         echo -en "$OK Package configuration completed: less\n"
@@ -22,8 +21,7 @@ else
 fi
 
 # Installing most (can handle color, for man-pages only)
-package-install most
-[ $? -eq 0 ] || retval=1
+package-install most || retval=1
 
 # Return value
 exit $retval

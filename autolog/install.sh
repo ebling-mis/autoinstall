@@ -9,8 +9,7 @@ DEPENDENCIES="autolog.conf"
 # Installing autolog to disconnect idle users
 # Warning: this is meant to be done at the end of the auto-installation,
 # otherwise it could disconnect the user executing it!
-package-install autolog
-if [ $? -eq 0 ]; then
+if package-install autolog; then
     cp autolog.conf /etc/autolog.conf
     log "autolog configuration complete"
     echo -en "$OK Package configuration completed: autolog\n"

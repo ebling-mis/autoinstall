@@ -11,8 +11,7 @@ required-var DOMAIN_NAME "domain name"
 required-var MAIL_ROOT "root email address"
 # Installing DNS Bind9 server
 # TODO: switch to another, more secured, DNS server!
-package-install bind9
-if [ $? -eq 0 ]; then
+if package-install bind9; then
     # Copy configuration files
     cp named.conf.options /etc/bind/named.conf.options
     log "named.conf.options configuration file copied"

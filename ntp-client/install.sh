@@ -19,8 +19,7 @@ else
 fi
 
 # Installing ntp-client
-package-install ntp
-if [ $? -eq 0 ]; then
+if package-install ntp; then
     # NTP default configuration is only a client one
     echo -en "$UNKNOWN Synchronizing the system clock..."
     systemctl stop ntp.service

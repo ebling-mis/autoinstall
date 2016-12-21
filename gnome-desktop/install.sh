@@ -25,8 +25,7 @@ echo -en "$UNKNOWN Installing GNOME desktop (this may take a while)..."
 # see https://wiki.debian.org/fr/DebianGnome
 # TODO: check tasksel targets with `tasksel --list-tasks` for a new distro
 echo "Oui" >> interactive.tmp
-tasksel install desktop gnome-desktop &> /dev/null || aptitude -q --without-recommends -o APT::Install-Recommends=no -y install ~t^desktop$ ~t^gnome-desktop$ < interactive.tmp &> /dev/null
-if [ $? -eq 0 ]; then
+if tasksel install desktop gnome-desktop &> /dev/null || aptitude -q --without-recommends -o APT::Install-Recommends=no -y install ~t^desktop$ ~t^gnome-desktop$ < interactive.tmp &> /dev/null; then
     log "GNOME installation successfull"
     echo -en "\r$OK Installation complete: GNOME desktop                   \n"
 else
@@ -38,8 +37,7 @@ rm -f interactive.tmp
 
 # Disabling XDMCP
 echo -en "$UNKNOWN Disabling XDMCP..."
-sed -i 's?^\[xdmcp\]$?[xdmcp]\nEnable=false?' /etc/gdm3/daemon.conf
-if [ $? -eq 0 ]; then
+if sed -i 's?^\[xdmcp\]$?[xdmcp]\nEnable=false?' /etc/gdm3/daemon.conf; then
     log "XDMCP disabled"
     echo -en "\r$OK XDMCP disabled in GDM3 configuration\n"
 else

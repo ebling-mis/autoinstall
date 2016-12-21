@@ -19,8 +19,7 @@ echo -en "\r$OK Configuration completed: package manager\n"
 # Cleaning system
 echo -en "$UNKNOWN Cleaning system..."
 package-cache-clean
-package-remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') &> /dev/null
-if [ $? -eq 0 ]; then
+if package-remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') &> /dev/null; then
     log "useless apt packages cleaned"
     echo -en "\r$OK Apt cache and useless packages cleaned\n"
 else

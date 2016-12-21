@@ -7,10 +7,8 @@ DEPENDENCIES="gitconfig"
 . env.sh || exit 1
 
 # Installing git
-package-install rsync
-[ $? -eq 0 ] || retval=1
-package-install git git-doc
-[ $? -eq 0 ] || retval=1
+package-install rsync || retval=1
+package-install git git-doc || retval=1
 
 # Configuring git
 echo -en "$UNKNOWN Configuring git..."

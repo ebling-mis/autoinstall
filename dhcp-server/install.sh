@@ -10,8 +10,7 @@ DEPENDENCIES="dhcpd.conf isc-dhcp-server"
 required-var DOMAIN_NAME "domain name"
 required-var IFACE_LAN "LAN network interface name"
 # Installing DHCP server
-package-install isc-dhcp-server
-if [ $? -eq 0 ]; then
+if package-install isc-dhcp-server; then
     # Interfaces configuration file
     cp isc-dhcp-server /etc/default/isc-dhcp-server
     sed -i 's/INTERFACES=".*"/INTERFACES="'"$IFACE_LAN"'"/g' /etc/default/isc-dhcp-server

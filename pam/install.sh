@@ -20,8 +20,7 @@ fi
 
 # Installing libpam-cracklib to provide password constraints (length,
 # complexity, ...) alongside with the french & american dictionnaries
-package-install libpam-cracklib wfrench wamerican
-if [ $? -eq 0 ]; then
+if package-install libpam-cracklib wfrench wamerican; then
     update-cracklib &> /dev/null
     # During installation, cracklib automatically changes the right
     # entry in /etc/pam.d/common-password: we check this
@@ -54,8 +53,7 @@ else
 fi
 
 # Installing libpam-tmpdir to secure permissions for temporary files
-package-install libpam-tmpdir
-if [ $? -eq 0 ]; then
+if package-install libpam-tmpdir; then
     # During installation, tmpdir automatically changes the right entry in
     # /etc/pam.d/common-session: we check this
     if [ $(cat /etc/pam.d/common-session | grep -E '^session.*pam_tmpdir.so.*$' | wc -l) -eq 1 ]; then
@@ -74,8 +72,7 @@ fi
 echo -en "$UNKNOWN Securing some system logs..."
 chmod 660 /var/log/lastlog &> /dev/null
 chmod 660 /var/log/faillog &> /dev/null
-sed -i -e 's?.*Umask.*?$Umask 0027?' /etc/rsyslog.conf
-if [ $? -eq 0 ]; then
+if sed -i -e 's?.*Umask.*?$Umask 0027?' /etc/rsyslog.conf; then
     log "default umask changed to 0027 in /etc/rsyslog.conf"
     echo -en "\r$OK Secured some system logs from being read\n"
 else
@@ -91,8 +88,7 @@ fi
 echo -en "$UNKNOWN Defining some resource limits to users..."
 cp limits.conf /etc/security/limits.conf &> /dev/null
 log "new limits.conf file copied to /etc/security/limits.conf"
-sed -i 's?^# \(.*pam_limits.so\)$?\1?1' /etc/pam.d/login
-if [ $? -eq 0 ]; then
+if sed -i 's?^# \(.*pam_limits.so\)$?\1?1' /etc/pam.d/login; then
     log "limits.conf file activated in /etc/pam.d/login"
     echo -en "\r$OK Resource limits successfully defined in limits.conf\n"
 else

@@ -36,8 +36,7 @@ fi
 echo -en "$UNKNOWN Removing restrictions on Debian GNU/Linux..."
 # MENUENTRY is like :
 #       echo "menuentry '$(echo "title" | grub_quote)' ${CLASS} ... \$menuentry_id_option"
-sed -i -e 's?\(.* ${CLASS}\) \(\\$menuentry_id_option .*\)?\1 --unrestricted \2?g' /etc/grub.d/10_linux
-if [ $? -eq 0 ]; then
+if sed -i -e 's?\(.* ${CLASS}\) \(\\$menuentry_id_option .*\)?\1 --unrestricted \2?g' /etc/grub.d/10_linux; then
     log "successfully removed restrictions on Debian GNU/Linux entries"
     echo -en "\r$OK grub2 restrictions on Debian GNU/Linux successfully removed\n"
 else
@@ -48,8 +47,7 @@ fi
 
 # Editing menu entries to allow all other OS to be booted unrestrictedly
 echo -en "$UNKNOWN Removing restrictions on other operating systems..."
-sed -i -e 's?\(.* --class os\) \(\\$menuentry_id_option .*\)?\1 --unrestricted \2?g' /etc/grub.d/30_os-prober
-if [ $? -eq 0 ]; then
+if sed -i -e 's?\(.* --class os\) \(\\$menuentry_id_option .*\)?\1 --unrestricted \2?g' /etc/grub.d/30_os-prober; then
     log "successfully removed restrictions on other OS entries"
     echo -en "\r$OK grub2 restrictions on other operating systems successfully removed\n"
 else
