@@ -18,6 +18,7 @@ echo -en "# Send desktop notifications to all connected users when the autoinsta
 echo -en "# Set to 'true' to force password expiration during installation. All existing\n# users will need to change their password after running 'make install'.\n# Allowed values: [true|false]\nreset_user_passwords=false\n\n" >> "$CONFIG_FILE_NAME"
 echo -en "# CLIENT-INSTALL ONLY: Set to 'true' if you want to install the macchanger\n# package\n# Allowed values: [true|false]\ninstall_macchanger=false\n\n" >> "$CONFIG_FILE_NAME"
 echo -en "# CLIENT-INSTALL ONLY: Set to 'true' if you want to install and use the latest\n# Firefox version instead of the default Firefox ESR.\n# Allowed values: [true|false]\ninstall_latest_firefox=false\n\n" >> "$CONFIG_FILE_NAME"
+echo -en "# CLIENT-INSTALL ONLY: Set to 'true' if you want to install games.\n# Installed games include: Minecraft.\n# Allowed values: [true|false]\ninstall_games=false\n\n" >> "$CONFIG_FILE_NAME"
 
 # CHeck if the file has changed and warn user
 if [ -f "${CONFIG_FILE_NAME}.old" ]; then

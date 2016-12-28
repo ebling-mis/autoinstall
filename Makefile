@@ -51,6 +51,7 @@ client-install: common-install
 	-@spellchecker/install.sh
 	-@archives/install.sh
 	-@multimedia/install.sh
+	-@games/install.sh
 	-@git/install.sh
 	-@network-client/install.sh
 	-@firewall-client/install.sh
