@@ -19,8 +19,8 @@ package-install gmusicbrowser gstreamer0.10-plugins-bad gstreamer0.10-plugins-ba
 # Install a minimal video converter for Firefox add-on Video Download Helper
 package-install libav-tools || retval=1
 
-# Installing easytag (MP3 tags edition)
-package-install easytag || retval=1
+# Installing puddletag (MP3 tags edition)
+package-install puddletag || retval=1
 
 # Installing soundconverter
 package-install soundconverter || retval=1
