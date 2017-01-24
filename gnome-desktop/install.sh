@@ -50,7 +50,7 @@ fi
 # Games
 package-remove gnome-games aisleriot gdesklets tali gnome-chess xboard gnome-tetravex gnome-klotski gnome-nibbles hitori iagno gnome-mahjongg gnome-robots gnome-mines quadrapassel gnome-sudoku five-or-more swell-foop four-in-a-row lightsoff || retval=1
 # Cheese (webcam), Empathy (instant messaging), Hamster (calendar), Polari (IRC client)
-package-remove cheese empathy empathy-common gnome-contacts hamster-applet polari || retval=1
+package-remove cheese empathy empathy-common gnome-contacts hamster-applet polari telepathy || retval=1
 # A la carte, not suited for GNOME Shell
 package-remove alacarte || retval=1
 # Note editor Bijiben
@@ -77,7 +77,6 @@ package-install libnotify-bin || retval=1
 package-install gnome-control-center || retval=1
 package-install gnome-tweak-tool || retval=1
 package-install gnome-themes || retval=1
-package-install gnome-search-tool || retval=1
 package-install network-manager network-manager-gnome || retval=1
 package-install nautilus || retval=1
 package-install meld nautilus-compare || retval=1
