@@ -69,8 +69,6 @@ package-remove gnome-system-log gnome-logs || retval=1
 package-remove synaptic || retval=1
 # Transmission (Bittorrent client)
 package-remove transmission transmission-common transmission-gtk || retval=1
-# Evolution
-package-remove evolution evolution-common evolution-plugins || retval=1
 
 # Completing GNOME desktop installation
 package-install libnotify-bin || retval=1

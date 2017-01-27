@@ -25,8 +25,8 @@
 # The FIREWALL_REV_NUM variable must by an integer and it must be
 # incremented at each modification of this script.
 FIREWALL_VERSION=server
-FIREWALL_REV_NUM=20160815 # FIXME
-FIREWALL_REV_DATE="Aug 15th, 2016"
+FIREWALL_REV_NUM=20170127 # FIXME
+FIREWALL_REV_DATE="Jan 27th, 2017"
 
 
 # Script variables
@@ -107,14 +107,14 @@ firewall_start() {
     $IPTABLES -A FORWARD_TCP -j CHECK_BAD_TCP
     $IPTABLES -A FORWARD_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT # TCP déjà établi
     $IPTABLES -A FORWARD_TCP -p tcp -i $IFACE_LAN -o $IFACE_WEB -m conntrack --ctstate RELATED -j ACCEPT # Laisser sortir le RELATED
-    $IPTABLES -A FORWARD_TCP -p tcp -i $IFACE_LAN -o $IFACE_WEB --sport 1024:65535 -m multiport --dports ftp,smtp,http,pop3,imap,https,ssh -m conntrack --ctstate NEW -j ACCEPT # Ports ouverts vers l'extérieur
+    $IPTABLES -A FORWARD_TCP -p tcp -i $IFACE_LAN -o $IFACE_WEB --sport 1024:65535 -m multiport --dports ftp,http,https,imap,imaps,pop3,smtp,smtps,ssh -m conntrack --ctstate NEW -j ACCEPT # Ports ouverts vers l'extérieur
     #$IPTABLES -A FORWARD_TCP -j LOG --log-prefix "FORWARD PACKET DROPPED:" --log-level 6
     # Analyse des paquets TCP sortants (à compléter avec des règles spécifiques)
     $IPTABLES -N OUTPUT_TCP
     $IPTABLES -A OUTPUT_TCP -p tcp -m conntrack --ctstate NEW,RELATED ! --tcp-flags ALL SYN -j DROP
     $IPTABLES -A OUTPUT_TCP -p tcp -m conntrack --ctstate RELATED -j ACCEPT
     $IPTABLES -A OUTPUT_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT
-    $IPTABLES -A OUTPUT_TCP -p tcp --sport 1024:65535 -m multiport --dports ftp,smtp,http,pop3,imap,https,ssh -m conntrack --ctstate NEW -j ACCEPT # Ports ouverts
+    $IPTABLES -A OUTPUT_TCP -p tcp --sport 1024:65535 -m multiport --dports ftp,http,https,imap,imaps,pop3,smtp,smtps,ssh -m conntrack --ctstate NEW -j ACCEPT # Ports ouverts
     #$IPTABLES -A OUTPUT_TCP -j LOG --log-prefix "OUTPUT PACKET DROPPED:" --log-level 6
 
 
