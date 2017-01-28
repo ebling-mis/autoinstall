@@ -76,6 +76,12 @@ function required-var {
 ###########################################################################
 # PACKAGE MANAGER INTERFACE
 
+function check-dependancy {
+    if ! which $1 &> /dev/null; then
+        echo -en "$FAIL Missing dependancy: $1\n"
+        exit 1
+    fi
+}
 function package-cache-clean {
     # Empty the package manager cache, to avoid errors with large downloads
     apt-get -y autoclean &> /dev/null

@@ -6,6 +6,17 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
+# Checking prerequisites
+check-dependancy echo
+check-dependancy bc
+check-dependancy git
+check-dependancy sed
+check-dependancy awk
+check-dependancy grep
+check-dependancy cat
+check-dependancy ping
+check-dependancy /sbin/ip
+
 # Checking log file
 echo -en "$UNKNOWN Checking log file..."
 if ! [ -z $logfile ] && echo "" >> "$logfile" &> /dev/null; then
