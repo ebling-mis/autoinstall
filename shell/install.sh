@@ -22,6 +22,9 @@ cp .bashrc /etc/skel/.bashrc &> /dev/null
 log "new bash configuration file installed"
 echo -en "\r$OK Configuration completed: bash\n"
 
+# Installing ruby
+package-install ruby ruby-nokogiri
+
 # Return value
 exit $retval
 
