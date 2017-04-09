@@ -117,17 +117,8 @@ else
 fi
 
 # Securing existing files in /home/
-echo -en "$UNKNOWN Reseting permissions to system defaults in /home..."
-# We are ignoring hidden files to avoid problems with .ssh files for instance
-find /home/* -type d \( ! -regex '.*/\..*' \) -print0 | xargs -0 chmod 750 # Directories
-retval_chmod_1=$?
-find /home/* -type f \( ! -regex '.*/\..*' \) -print0 -exec chmod 640 {} \; &> /dev/null # Files
-retval_chmod_2=$?
-find /home/* -type f \( ! -regex '.*/\..*' \) -name '*.sh' -print0 -exec chmod 750 {} \;  &> /dev/null # Scripts
-retval_chmod_3=$?
-find /home/* -type f \( ! -regex '.*/\..*' \) -name '*.bin' -print0 -exec chmod 750 {} \; &> /dev/null # Binaries
-retval_chmod_4=$?
-if [ $retval_chmod_1 -eq 0 ] && [ $retval_chmod_2 -eq 0 ] && [ $retval_chmod_3 -eq 0 ] && [ $retval_chmod_4 -eq 0 ]; then
+echo -en "$UNKNOWN Applying permission restrictions in /home..."
+if chmod -R o-rwx,g-w /home/*; then
     log "successfully resetted permissions to system defaults in /home"
     echo -en "\r$OK Permissions in /home resetted to system defaults     \n"
 else
