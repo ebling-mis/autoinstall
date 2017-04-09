@@ -74,7 +74,6 @@ package-remove transmission transmission-common transmission-gtk || retval=1
 package-install libnotify-bin || retval=1
 package-install gnome-control-center || retval=1
 package-install gnome-tweak-tool || retval=1
-package-install gnome-themes || retval=1
 package-install network-manager network-manager-gnome || retval=1
 package-install nautilus || retval=1
 package-install meld nautilus-compare || retval=1

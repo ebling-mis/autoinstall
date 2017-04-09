@@ -44,7 +44,7 @@ common-install: security-install
 
 .PHONY: client-install
 client-install: common-install
-	@gnome-desktop/install.sh # critical
+	-@gnome-desktop/install.sh
 	-@java/install.sh
 	-@firefox/install.sh
 	-@latex/install.sh

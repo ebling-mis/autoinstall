@@ -34,7 +34,6 @@ package-install pdfsam || retval=1
 package-install poppler-utils || retval=1
 
 # Installing LaTeX plugins
-package-install gedit-latex-plugin || retval=1
 package-install vim-latexsuite || retval=1
 
 # Return value

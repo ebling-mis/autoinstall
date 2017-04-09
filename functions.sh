@@ -219,9 +219,8 @@ function package-remove {
     # Check if the required packages are know to apt
     for package in "$@"; do
         if ! apt-cache show $package &> /dev/null; then
-            log "error: no package with the name: $package"
-            echo -en "\r$FAIL No package with the name: $package\n"
-            return 1
+            log "warning: no package with the name: $package"
+            echo -en "\r$WARN No package with the name: $package\n"
         fi
     done
 
