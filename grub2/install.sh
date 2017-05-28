@@ -9,11 +9,10 @@ DEPENDENCIES=""
 # Installing binutils (to provide the strings command)
 package-install binutils || retval=1
 
-# Exit immediately if GRUB is not the default bootloader
-# For this test, we use the dangerous dd command, be carefull while editing!
-if ! dd bs=512 count=1 if=/dev/sda 2> /dev/null | strings | grep -q GRUB; then
-    log "warning: grub is not the default bootloader, skipping grub installation"
-    echo -en "$WARN Grub is not the default bootloader, skipping\n"
+# Exit immediately if GRUB is not installed
+if ! [ -x /usr/sbin/update-grub ]; then
+    log "warning: grub is not installed, skipping grub installation"
+    echo -en "$WARN Grub is not installed, skipping\n"
     exit 1
 fi
 
