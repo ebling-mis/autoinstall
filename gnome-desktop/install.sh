@@ -79,6 +79,15 @@ package-install gedit || retval=1
 package-install file-roller || retval=1
 package-install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1
 
+# Install ATOM text editor
+echo -en "$UNKNOWN Downloading Atom..."
+if wget -O atom-amd64.deb https://atom.io/download/deb &> /dev/null && dpkg --install atom-amd64.deb &> /dev/null; then
+    echo -en "\r$OK Installation complete: Atom     \n"
+else
+    echo -en "\r$WARN Failed to install: Atom       \n"
+fi
+rm -f atom-amd64.deb
+
 # Copying script to /home/
 echo -en "$UNKNOWN Installing user gnomeconfig scripts..."
 rm -Rf /home/lost+found/ &> /dev/null

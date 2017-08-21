@@ -86,6 +86,7 @@ update: $(CONFIGURATION)
 	-@vim/update.sh
 	-@pam/update.sh
 	-@apt/update.sh
+	-@gnome-desktop/update.sh
 	-@firefox/update.sh # must come after apt-update to restore symlink
 	-@./post-install.sh --update # post-install
 
