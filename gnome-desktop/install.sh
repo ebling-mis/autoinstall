@@ -50,7 +50,10 @@ fi
 # Games
 package-remove gnome-games aisleriot gdesklets tali gnome-chess xboard gnome-tetravex gnome-klotski gnome-nibbles hitori iagno gnome-mahjongg gnome-robots gnome-mines quadrapassel gnome-sudoku five-or-more swell-foop four-in-a-row lightsoff || retval=1
 # Cheese (webcam), Empathy (instant messaging), Hamster (calendar), Polari (IRC client)
-package-remove cheese empathy empathy-common hamster-applet polari telepathy || retval=1
+package-remove cheese || retval=1
+package-remove empathy empathy-common || retval=1
+package-remove hamster-applet || retval=1
+package-remove polari || retval=1
 # A la carte, not suited for GNOME Shell
 package-remove alacarte || retval=1
 # Note editor Bijiben
