@@ -31,6 +31,9 @@ fi
 # Updating system
 package-upgrade || retval=1
 
+# Install package for APT over HTTPS (required for some package repositories)
+package-install apt-transport-https || retval=1
+
 # Installing debconf to configure the Debian system
 package-install debconf debconf-utils || retval=1
 
