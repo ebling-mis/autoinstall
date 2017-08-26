@@ -122,7 +122,7 @@ function prompt_func() {
     fi
     # tty can't handle "intense" colors...
     case "$TERM" in
-    xterm)
+    xterm*)
         local prompt="\[${i_grey}\]\A ${username}\[${i_yellow}\]@\[${b_white}\]\h \[${i_green}\]\w$(parse_git_branch) \[${n_yellow}\]\$"
         ;;
     *)
