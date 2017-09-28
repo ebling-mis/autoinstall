@@ -87,7 +87,7 @@ update: $(CONFIGURATION)
 	-@pam/update.sh
 	-@apt/update.sh
 	-@gnome-desktop/update.sh
-	-@firefox/update.sh # must come after apt-update to restore symlink
+	-@firefox/update.sh
 	-@./post-install.sh --update # post-install
 
 .PHONY: firewall-update
