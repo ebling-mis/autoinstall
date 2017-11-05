@@ -1,0 +1,11 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=MCEdit Unified
+Comment=Open MCEdit Unified
+X-GNOME-FullName=MCEdit Unified
+Exec=/opt/mcedit-unified/mcedit.sh
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=/opt/mcedit-unified/mcedit-unified256.png
+Categories=Games;
