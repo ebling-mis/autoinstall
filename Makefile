@@ -86,7 +86,6 @@ update: $(CONFIGURATION)
 	-@vim/update.sh
 	-@pam/update.sh
 	-@apt/update.sh
-	-@gnome-desktop/update.sh
 	-@firefox/update.sh
 	-@./post-install.sh --update # post-install
 

@@ -28,7 +28,7 @@ if [ "$install_games" = "true" ]; then
     if [ $(grep -ic mapcrafter /etc/apt/sources.list) -eq 0 ]; then
         log "updating APT sources.list with mapcrafter repository"
         echo -en "# Minecraft Mapcrafter\ndeb http://packages.mapcrafter.org/debian $(lsb_release -sc) main\n\n" >> /etc/apt/sources.list
-        wget -O /etc/apt/trusted.gpg.d/mapcrafter.gpg http://packages.mapcrafter.org/debian/keyring.gpg &> /dev/null
+        wget --max-redirect=0 -O /etc/apt/trusted.gpg.d/mapcrafter.gpg https://packages.mapcrafter.org/debian/keyring.gpg &> /dev/null
         package-update
     fi
     package-install mapcrafter
