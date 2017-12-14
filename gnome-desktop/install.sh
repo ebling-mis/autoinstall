@@ -59,7 +59,7 @@ package-remove alacarte || retval=1
 # Note editor Bijiben
 package-remove bijiben || retval=1
 # Gnome Photos & Documents, Music
-package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-recorder gnome-font-viewer || retval=1
+package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-recorder gnome-font-viewer gnome-dictionary || retval=1
 # Vinagre (Remote desktop client for GNOME) & VINO (VNC client for GNOME)
 package-remove vinagre vino || retval=1
 # Nettool (Network diagnostic for GNOME)
@@ -70,6 +70,8 @@ package-remove gnome-system-log gnome-logs || retval=1
 package-remove synaptic || retval=1
 # Transmission (Bittorrent client)
 package-remove transmission transmission-common transmission-gtk || retval=1
+# Gnome Weather
+package-remove gnome-weather || retval=1
 
 # Completing GNOME desktop installation
 package-install libnotify-bin || retval=1
