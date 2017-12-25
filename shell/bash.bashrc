@@ -120,6 +120,9 @@ function prompt_func() {
 }
 PROMPT_COMMAND=prompt_func
 
+# Colored GCC warnings and errors (see /etc/skel/.bashrc)
+export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+
 # Prevent other users to read new files
 umask 027
 

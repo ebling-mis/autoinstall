@@ -19,7 +19,8 @@ package-install dosfstools mtools
 [ $? -eq 0 ] || retval=1
 
 # Installing WiFi drivers if needed
-if [ $(lspci | grep -i wifi | wc -l) -gt 0 ]; then
+# If lspci doesn't exist there is no PCI and no wireless card (RaspberryPi)
+if lspci 2> /dev/null | grep -q -i "wifi\|wireless"; then
     log "a WiFi network adapter has been detected"
     package-install firmware-iwlwifi
     [ $? -eq 0 ] || retval=1

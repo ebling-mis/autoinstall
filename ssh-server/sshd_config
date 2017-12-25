@@ -42,7 +42,7 @@ PermitRootLogin no                      # Disable root login
 StrictModes yes                         # Check chmod and ownership of the user’s files before accepting login
 RSAAuthentication yes                   # Pure RSA authentication (protocol 1)
 PubkeyAuthentication yes                # Authentication based on a public key
-#AuthorizedKeysFile	%h/.ssh/authorized_keys
+AuthorizedKeysFile %h/.ssh/authorized_keys
 PasswordAuthentication yes              # Authentication based on a password
 PermitEmptyPasswords no
 ChallengeResponseAuthentication no      # Authentication based on challenge-response, disabled because of issues with PAM modules

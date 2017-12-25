@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Mozilla Firefox
+GenericName=Mozilla Firefox
+Comment=Navigateur Web
+Exec=firefox
+Icon=/opt/firefox/browser/icons/mozicon128.png
+Type=Application
+NoDisplay=false
+Hidden=false
+Categories=Network
+Terminal=false
