@@ -6,11 +6,14 @@
 # autoinstall scripts and execute some target-independant code. It should NOT
 # be edited by the normal user.
 
+USER_CONF_FILE="autoinstall.conf" # must be consistent with name in Makefile
+SELF_CONF_FILE=".autoinstall.lock"
 
-# Load user-defined variables and functions (after the variables)
-. vars.sh || exit 1
+
+# Load configuration
+. $USER_CONF_FILE || exit 1
 . functions.sh || exit 1
-
+[ -f $SELF_CONF_FILE ] && . $SELF_CONF_FILE
 
 # Colors variables
 UNKNOWN="[    ]"
@@ -29,8 +32,7 @@ ROOT=$PWD
 cd "$(dirname "$0")" || exit 1
 
 # We check that all the dependancies are available in the script directory
-for file in $DEPENDENCIES
-do
+for file in $DEPENDENCIES; do
     if ! [ -f $file ]; then
         log "error: missing file $file"
         echo -en "$FAIL Missing file $file!\n"

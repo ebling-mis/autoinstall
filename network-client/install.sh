@@ -6,8 +6,8 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
-# Installing macchanger if selected in vars.sh
-if [ $USE_MACCHANGER -ne 0 ]; then
+# Installing macchanger according to configuration
+if [ "$install_macchanger" = "true" ]; then
     # To avoid dialog prompt (use debconf-get-selections in package debconf-utils to get the echo line to put here for your package)
     echo "macchanger macchanger/automatically_run boolean true" | debconf-set-selections &> /dev/null
     if package-install macchanger; then
@@ -25,8 +25,8 @@ if [ $USE_MACCHANGER -ne 0 ]; then
         retval=1
     fi
 else
-    log "warning: macchanger installation disabled in vars.sh"
-    echo -en "$WARN macchanger installation disabled in vars.sh\n"
+    log "warning: macchanger installation disabled in configuration file"
+    echo -en "$WARN macchanger installation disabled in configuration file\n"
     retval=1
 fi
 

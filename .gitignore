@@ -1,2 +1,6 @@
 *~
+*.swp
+*.old
 *.log
+*.conf
+*.lock

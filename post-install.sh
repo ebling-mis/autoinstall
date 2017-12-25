@@ -17,32 +17,31 @@ else
     retval=1
 fi
 
-# Reset variables that have been modified by the scripts
-sed -i -e 's/^.*#old:\(.*\)/\1/g' $ROOT/vars.sh
-
 # Show information about the installation process
-LOGFILE_FIRST_LINE=$(grep -n "starting new installation" $AUTOINSTALL_LOG_FILE | tail -n 1 | cut -d ':' -f 1)
-NB_CRITICAL=$(sed -n "${LOGFILE_FIRST_LINE},\$p" $AUTOINSTALL_LOG_FILE | grep -ic critical)
-NB_ERROR=$(sed -n "${LOGFILE_FIRST_LINE},\$p" $AUTOINSTALL_LOG_FILE | grep -ic error)
-NB_WARNING=$(sed -n "${LOGFILE_FIRST_LINE},\$p" $AUTOINSTALL_LOG_FILE | grep -ic warning)
-START_TIMESTAMP=$(sed -n "${LOGFILE_FIRST_LINE}p" $AUTOINSTALL_LOG_FILE | sed 's/.*(timestamp: \(.*\))$/\1/g')
+LOGFILE_FIRST_LINE=$(grep -n "starting new installation" $logfile | tail -n 1 | cut -d ':' -f 1)
+NB_CRITICAL=$(sed -n "${LOGFILE_FIRST_LINE},\$p" $logfile | grep -ic critical)
+NB_ERROR=$(sed -n "${LOGFILE_FIRST_LINE},\$p" $logfile | grep -ic error)
+NB_WARNING=$(sed -n "${LOGFILE_FIRST_LINE},\$p" $logfile | grep -ic warning)
+START_TIMESTAMP=$(sed -n "${LOGFILE_FIRST_LINE}p" $logfile | sed 's/.*(timestamp: \(.*\))$/\1/g')
 CURRENT_TIMESTAMP=$(date +"%s")
 INSTALLATION_DURATION=$(( ($CURRENT_TIMESTAMP - $START_TIMESTAMP) / 60 + 1 ))
 log "installation process completed (timestamp: $CURRENT_TIMESTAMP)"
 if [ "$1" = "--update" ]; then
     echo -en "$INFO Update completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)\n"
-    echo -en "$INFO See log file ($AUTOINSTALL_LOG_FILE) for details\n"
+    echo -en "$INFO See log file ($logfile) for details\n"
 else
     echo -en "$INFO Installation completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)\n"
-    echo -en "$INFO See log file ($AUTOINSTALL_LOG_FILE) for details\n"
+    echo -en "$INFO See log file ($logfile) for details\n"
     echo -en "$INFO It is recommanded to run 'make analyze-install' to check the installation\n"
 fi
 
 # Send notifications if asked
-if [ -x /usr/bin/notify-send ] && [ $SEND_DESKTOP_NOTIFICATIONS -ne 0 ] && [ "$1" = "--update" ]; then
-    for user in $(who | cut -d ' ' -f 1 | sort | uniq); do
-        su $user -c "/usr/bin/notify-send 'System update completed.'" &> /dev/null
-    done
+if [ -x /usr/bin/notify-send ]; then
+    if [ "$1" = "--update" ] && [ "$send_desktop_notifications" = "update" ] || [ "$send_desktop_notifications" = "always" ]; then
+        for user in $(who | cut -d ' ' -f 1 | sort | uniq); do
+            su $user -c "/usr/bin/notify-send 'System update completed.'" &> /dev/null
+        done
+    fi
 fi
 
 # Return value

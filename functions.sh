@@ -1,13 +1,16 @@
-############################################
-#          Functions declarations          #
-############################################
+###########################################################################
+#                          FUNCTIONS DECLARATIONS                         #
+###########################################################################
 
-# These functions are used by the autoinstall scripts and should NOT be changed
-# by the user. Their behaviour can indeed be changed by setting up the
-# variables in the "vars.sh" file.
+# These functions are used by the autoinstall scripts and should NOT be
+# changed by the user. Their behaviour can indeed be changed by editing
+# configuration file 'autoinstall.conf'
 
 
-# Log function
+###########################################################################
+# LOGGING
+
+# Simple log function
 # $1: log message
 function log {
     # Warning: log lines are formatted in adherence to vim syntax=messages
@@ -16,11 +19,8 @@ function log {
         local logsource=$(basename "$0")
         local logsource=${logsource%%.*}
     fi
-    local old_LANG=$LANG
-    LANG=en_US.UTF-8
-    local logdate=$(date +"%b %e %T")
-    LANG=$old_LANG
-    echo -en "${logdate} ${HOSTNAME^^} ${logsource}: $1\n" >> $AUTOINSTALL_LOG_FILE
+    local logdate=$(LANG= date +"%b %e %T")
+    echo -en "${logdate} ${HOSTNAME^^} ${logsource}: $1\n" >> "$logfile"
 }
 # Display the content of a temporary file in the log file
 # $1: tmp file
@@ -38,7 +38,24 @@ function logtmpfile {
     fi
 }
 
-# Check if a variable is defined in vars.sh, and if not, prompt the user
+###########################################################################
+# INTER-SCRIPTS COMMUNICATION through .autoinstall.lock file
+
+# Save a variable for another script
+# $1: variable name
+# $2: variable value
+function save-var {
+    if ! [ -f $SELF_CONF_FILE ] || ! grep -qi "$1" $SELF_CONF_FILE; then
+        # Add the variable
+        echo -en "${1}=\"${2}\"\n" >> $SELF_CONF_FILE
+    else
+        # Modify the value of the variable
+        sed -i -e 's/^\('"$1"'=.*\)$/'"$1"'="'"$2"'"/g' $SELF_CONF_FILE
+    fi
+    . $SELF_CONF_FILE || exit 1
+}
+# Check if a variable is defined in .autoinstall.lock, and if not, prompt
+# the user
 # $1: variable name
 # $2: prompt message (what is displayed to the user)
 # $3 = --passwd if password prompt
@@ -52,12 +69,13 @@ function required-var {
         else
             read buffer
         fi
-        sed -i -e 's/^'"$1"'="\(.*\)"/'"$1"'="'"$buffer"'"/g' $ROOT/vars.sh
-        . $ROOT/vars.sh || exit 1
+        save-var $1 "$buffer"
     done
 }
 
-# Functions related to the package manager
+###########################################################################
+# PACKAGE MANAGER INTERFACE
+
 function package-cache-clean {
     # Empty the package manager cache, to avoid errors with large downloads
     apt-get -y autoclean &> /dev/null

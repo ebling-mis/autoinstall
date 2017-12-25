@@ -28,8 +28,8 @@ else
     retval=1
 fi
 
-# (Re)install Firefox if the user selected it in vars.sh
-if [ $USE_LATEST_FIREFOX -ne 0 ]; then
+# (Re)install Firefox according to configuration
+if [ "$install_latest_firefox" = "true" ]; then
     echo -en "$UNKNOWN Installing Firefox..."
     # Download 32 or 64 bits archive from Mozilla website
     if [ "$(arch)" = "x86_64" ] || [ "$(arch)" = "amd64" ]; then
