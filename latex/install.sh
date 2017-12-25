@@ -18,7 +18,7 @@ rm -Rf /home/lost+found/ &> /dev/null
 for user in `ls /home`; do
     mkdir -p /home/$user/.config/texstudio
     cp texstudio.ini /home/$user/.config/texstudio/texstudio.ini
-    chown $user:$user /home/$user/.config/texstudio/texstudio.ini
+    chown -R $user:$user /home/$user/.config
     chmod 750 /home/$user/.config/texstudio/texstudio.ini
     log "copied texstudio.ini to /home/$user/.config/texstudio/"
 done
