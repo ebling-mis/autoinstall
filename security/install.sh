@@ -111,6 +111,12 @@ insserv -r bluetooth &> /dev/null
 delgroup bluetooth &> /dev/null
 echo -en "\r$OK Disable useless daemons : bluetooth\n"
 
+# Securing SymLinks
+echo -en "$UNKNOWN Securing SymLinks..."
+log "securing symlinks"
+echo 1 > /proc/sys/fs/protected_symlinks
+echo -en "\r$OK Protected SymLinks enabled\n"
+
 # Return value
 exit $retval
 
