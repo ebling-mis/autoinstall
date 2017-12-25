@@ -10,6 +10,7 @@ the software setup.
 Currently supported versions include:
 
   * Debian 8 _(Jessie)_
+  * Debian 9 _(Stretch)_ (partially)
 
 
 ## Prerequisites
@@ -30,7 +31,7 @@ install a few depedancies by hand before downloading the AutoInstall itself:
  * _git_ to clone this repository and manage AutoInstall automatic updates,
  * _make_ to launch the AutoInstall.
 
-    aptitude -y install git make
+    apt-get -y install git make
     git clone https://bitbucket.org/linuxtools/autoinstall.git
 
 It is recommanded to clone the AutoInstall repository somewhere in the /root
@@ -82,6 +83,11 @@ targets (run _make_ to see a list of all of them):
 The AutoInstall loads a customizable environment in each of its scripts through
 the _env.sh_ file. This file loads the variables stored in the _vars.sh_ file,
 and then the functions of the _functions.sh_ file.
+
+The AutoInstall detects the Linux distribution installed on your computer and
+can adapt to it. However, if the distribution is not supported, the AutoInstall
+will stop to avoid errors. This behaviour is controlled by the variable
+*CHECK_LINUX_DISTR* in the _vars.sh_ file.
 
 The basic user can change the AutoInstall behaviour by editing _vars.sh_ and
 defining specific values (root email address for example) that would otherwise

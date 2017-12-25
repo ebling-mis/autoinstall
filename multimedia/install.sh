@@ -6,31 +6,26 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
-# Replacing the default music/video reader
-package-remove banshee
-[ $? -eq 0 ] || retval=1
-package-install gmusicbrowser gstreamer0.10-plugins-bad gstreamer0.10-plugins-base gstreamer0.10-plugins-base-apps gstreamer0.10-plugins-good gstreamer0.10-plugins-ugly
-[ $? -eq 0 ] || retval=1
+# Replacing the default video reader
+package-remove totem || retval=1
+package-install vlc || retval=1
 
-# Installing vlc
-package-install vlc
-[ $? -eq 0 ] || retval=1
+# Replacing the default music reader
+package-remove banshee || retval=1
+package-remove rhythmbox || retval=1
+package-remove goobox || retval=1 # default minimal CD reader
+package-install gmusicbrowser gstreamer0.10-plugins-bad gstreamer0.10-plugins-base gstreamer0.10-plugins-base-apps gstreamer0.10-plugins-good gstreamer0.10-plugins-ugly || retval=1
 
 # Installing easytag (MP3 tags edition)
-package-install easytag
-[ $? -eq 0 ] || retval=1
+package-install easytag || retval=1
 
 # Installing soundconverter
-package-install soundconverter
-[ $? -eq 0 ] || retval=1
+package-install soundconverter || retval=1
 
 # Replace the default picture reader
-package-remove shotwell shotwell-common
-[ $? -eq 0 ] || retval=1
-package-install gimp
-[ $? -eq 0 ] || retval=1
-package-install feh
-[ $? -eq 0 ] || retval=1
+package-remove shotwell shotwell-common || retval=1
+package-install gimp || retval=1
+package-install feh || retval=1
 
 # Return value
 exit $retval

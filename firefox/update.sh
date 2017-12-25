@@ -8,10 +8,10 @@ DEPENDENCIES=""
 
 # Updating Flash plugin if installed
 if [ -x /usr/sbin/update-flashplugin-nonfree ]; then
-    echo -en "$UNKNOWN Updating Flash plugin..."
+    echo -en "$UNKNOWN Updating flashplugin-nonfree..."
     if update-flashplugin-nonfree --install &> /dev/null; then
         log "updated flash plugin"
-        echo -en "\r$OK Flash plugin updated to the latest version\n"
+        echo -en "\r$OK Update completed: flashplugin-nonfree\n"
     else
         log "error: failed to update flash plugin"
         echo -en "\r$FAIL Failed to update flash plugin!\n"
@@ -38,27 +38,27 @@ if [ -x /opt/firefox/firefox ]; then
             echo -en "\r$FAIL Could not determine if you have a 32 or a 64 bits installation!\n"
             exit 1
         fi
-        echo -en "\r$UNKNOWN Downloading Firefox $CANDIDATE_VERSION..."
-        wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 &> /dev/null
+        echo -en "\r$UNKNOWN Downloading Firefox $CANDIDATE_VERSION:     "
+        wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 --progress=dot 2>&1 | grep --line-buffered "%" | sed -u -e "s,\.,,g" | awk '{printf("\b\b\b\b%4s", $2)}'
         if [ $? -ne 0 ]; then
             log "error: failed to download Firefox"
-            echo -en "\r$FAIL Failed to download Firefox!\n"
+            echo -en "\r$FAIL Failed to download Firefox!             \n"
             exit 1
         fi
         # Extract archive and copy firefox to /opt/
         echo -en "\r$UNKNOWN Extracting and installing Firefox $CANDIDATE_VERSION..."
         tar -xjvf /opt/firefox.tar.bz2 --directory /opt/ &> /dev/null
         rm -f /opt/firefox.tar.bz2
-        echo -en "\r$OK Update completed: Firefox\n"
+        echo -en "\r$OK Update completed: Firefox                     \n"
     else
         log "no firefox upgrades available"
+        echo -en "\r$OK Nothing to do for: Firefox                    \n"
     fi
     # Restore symlinks and GNOME Shell icons
     ln -sf /opt/firefox/firefox /usr/bin/firefox &> /dev/null
     if ! grep -q "NoDisplay=true" /usr/share/applications/iceweasel.desktop; then
         echo "NoDisplay=true" >> /usr/share/applications/iceweasel.desktop
     fi
-    echo -en "\r$OK Update completed: Firefox\n"
 fi
 
 # Return value

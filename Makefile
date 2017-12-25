@@ -33,6 +33,7 @@ security-install: check-params
 common-install: security-install
 	-@locales/install.sh
 	-@drivers/install.sh
+	-@sysutils/install.sh
 	-@vim/install.sh
 	-@pager/install.sh
 	-@ntp-client/install.sh
@@ -79,6 +80,7 @@ analyze-install: analyze-install.sh
 .PHONY: update
 update: check-params
 	-@git/update.sh
+	-@drivers/update.sh
 	-@shell/update.sh
 	-@vim/update.sh
 	-@pam/update.sh

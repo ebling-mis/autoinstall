@@ -6,16 +6,16 @@ DEPENDENCIES="gnomeconfig.sh"
 # Load environment
 . env.sh || exit 1
 
-# Checking aptitude cache space available
-echo -en "$UNKNOWN Checking aptitude cache..."
+# Checking apt cache space available
+echo -en "$UNKNOWN Checking apt cache..."
 package-cache-clean
 VARFREE=$(df /var/cache | grep / | sed 's?[a-z0-9/]* *[0-9]* *[0-9]* *\([0-9]*\) *[0-9]*% *[a-z/]*?\1?g')
 if [ $VARFREE -ge 2097152 ]; then
     log "enough free space on /var/cache, proceeding with GNOME installation"
-    echo -en "\r$OK Aptitude cache successfully checked\n"
+    echo -en "\r$OK Apt cache successfully checked\n"
 else
     log "error: not enough free space on /var/cache, 2GB are required at least, aborting GNOME installation"
-    echo -en "\r$FAIL Not enough free space in aptitude cache, aborting GNOME installation!\n"
+    echo -en "\r$FAIL Not enough free space in apt cache, aborting GNOME installation!\n"
     exit 1
 fi
 
@@ -48,21 +48,38 @@ else
     retval=1
 fi
 
-# Removing useless packages (default games)
-package-remove aisleriot
-[ $? -eq 0 ] || retval=1
-package-remove gdesklets
-[ $? -eq 0 ] || retval=1
-package-remove rygel
-[ $? -eq 0 ] || retval=1
+# Removing useless packages
+# Games
+package-remove gnome-games aisleriot gdesklets tali gnome-chess xboard gnome-tetravex gnome-klotski gnome-nibbles hitori iagno gnome-mahjongg gnome-robots gnome-mines quadrapassel gnome-sudoku five-or-more swell-foop four-in-a-row lightsoff || retval=1
+# Cheese (webcam), Empathy (instant messaging), Hamster (calendar), Polari (IRC client)
+package-remove cheese empathy gnome-contacts hamster-applet polari || retval=1
+# A la carte, not suited for GNOME Shell
+package-remove alacarte || retval=1
+# Note editor Bijiben
+package-remove bijiben || retval=1
+# Gnome Photos & Documents, Music, and Maps
+package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-recorder gnome-maps gnome-font-viewer || retval=1
+# Vinagre (Remote desktop client for GNOME)
+package-remove vinagre || retval=1
+# Nettool (Network diagnostic for GNOME)
+package-remove gnome-nettool || retval=1
+# Seahorse (Passwords and Private keys)
+package-remove seahorse || retval=1
+# Logs viewers
+package-remove gnome-system-log gnome-logs || retval=1
+# Package manager (graphical)
+package-remove synaptic || retval=1
+# Transmission (Bittorrent client)
+package-remove transmission transmission-common transmission-gtk || retval=1
+# Evolution
+package-remove evolution evolution-common evolution-plugins || retval=1
 
 # Completing GNOME desktop installation
-package-install gnome-tweak-tool
-[ $? -eq 0 ] || retval=1
-package-install network-manager network-manager-gnome
-[ $? -eq 0 ] || retval=1
-package-install gedit
-[ $? -eq 0 ] || retval=1
+package-install gnome-control-center || retval=1
+package-install gnome-tweak-tool || retval=1
+package-install network-manager network-manager-gnome || retval=1
+package-install gedit || retval=1
+package-install file-roller || retval=1
 
 # Copying script to /home/
 echo -en "$UNKNOWN Installing user gnomeconfig scripts..."
