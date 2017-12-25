@@ -71,6 +71,8 @@ gsettings set org.gnome.gedit.preferences.editor highlight-current-line true &> 
 gsettings set org.gnome.gedit.preferences.editor insert-spaces true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.editor tabs-size 4 &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.editor use-default-font true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.gedit.preferences.editor right-margin-position 80 &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.gedit.preferences.editor display-right-margin true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.print print-line-numbers 1 &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.print print-syntax-highlighting false &> /dev/null || echo -e "WARN: $LINENO"
 
@@ -89,7 +91,7 @@ gsettings set org.gtk.Settings.ColorChooser custom-colors "[(0.0, 1.0, 0.0, 1.0)
 if [ -f /usr/share/applications/firefox.desktop ]; then
     gsettings set org.gnome.shell favorite-apps "['firefox.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" &> /dev/null || echo -e "WARN: $LINENO"
 else
-    gsettings set org.gnome.shell favorite-apps "['iceweasel.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" &> /dev/null || echo -e "WARN: $LINENO"
+    gsettings set org.gnome.shell favorite-apps "['firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" &> /dev/null || echo -e "WARN: $LINENO"
 fi
 
 # Informations
