@@ -1,5 +1,7 @@
 [user]
 [alias]
+    st = status
+    wc = whatchanged --graph --decorate --oneline
     history = log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(yellow)%h%C(reset) %C(green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)[%an]%C(reset)%C(bold yellow)%d%C(reset)' --all
 [core]
     editor = /usr/bin/vim
@@ -9,7 +11,7 @@
 [color]
     ui = true
 [push]
-    default = current
+    default = simple
 [diff]
     renames = true
 [help]

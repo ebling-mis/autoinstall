@@ -4,6 +4,7 @@
 
 " GENERAL {
 set nocompatible                        " Use Vim defaults
+let g:skip_defaults_vim=1               " Disable the loading of /usr/share/vim/vimXX/defaults.vim
 "set vb                                  " Replace beeping with flashing
 set history=1000                        " Store a ton of history (default is 20)
 "set undofile                            " So is persistent undo...
@@ -28,11 +29,12 @@ set cursorline                          " Underline the current line
 set laststatus=2                        " Show the status line at the bottom of the windows
 set statusline=%<%f%h%m%r%=%l,%c\ %P    " Format the status line
 set showcmd                             " Always show commands in the status line
+set wildmenu                            " Display completion matches in a status line
 set number                              " Use line number
 set norelativenumber                    " Use normal line number
 set showmatch                           " Show matching brackets/parenthesis
 set nostartofline                       " Try to keep the cursor in the same column for each line
-set backspace=2                         " Activate Backspace
+set backspace=2                         " Allow backspacing over everything in insert mode
 set bs=indent,eol,start                 " Allow backspacing over everything in insert mode
 set wildmode=list:full                  " Command <Tab> completion (Ctrl+P, Ctrl+N)
 set incsearch                           " Find as you type search
@@ -78,8 +80,10 @@ set spelllang=fr
 " }
 
 " AUTOCOMMANDS FOR SPECIFIC FILES {
-" Lustre: use Ada syntax highlighting or define a new one in /usr/share/vim/vim74/syntax/lustre.vim
-autocmd BufNewFile,BufRead,Filetype *.lus set filetype=ada
-autocmd BufNewFile,BufRead,Filetype *.log set filetype=messages
-autocmd BufNewFile,BufRead,Filetype Makefile* set noexpandtab " Makefiles need tabs, not spaces
+if has("autocmd")
+  " Lustre: use Ada syntax highlighting or define a new one in /usr/share/vim/vimXX/syntax/lustre.vim
+  autocmd BufNewFile,BufRead,Filetype *.lus set filetype=ada
+  autocmd BufNewFile,BufRead,Filetype *.log set filetype=messages
+  autocmd BufNewFile,BufRead,Filetype Makefile* set noexpandtab " Makefiles need tabs, not spaces
+endif
 " }

@@ -27,7 +27,7 @@ if grep -q "FIREWALL_VERSION=server" /etc/init.d/firewall; then
             retval=1
         else
             log "new firewall installed and restarted successfully"
-            echo -en "\r$OK Reconfiguration complete: firewall\n"
+            echo -en "\r$OK Reconfiguration completed: firewall\n"
         fi
     else
         log "firewall configuration up-to-date, nothing to do"

@@ -21,7 +21,7 @@ cp interfaces /etc/network/interfaces
 sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/network/interfaces
 sed -i 's?_IFACE_LAN_?'"$IFACE_LAN"'?g' /etc/network/interfaces
 dmesg --console-off # Disable dmesg
-systemctl restart networking &> /dev/null
+systemctl restart networking.service &> /dev/null
 sleep 20 # To solve a bug when no cable is connected to $IFACE_LAN during installation
 dhclient $IFACE_WEB &> /dev/null
 log "New configuration file for network interfaces installed"
@@ -30,11 +30,11 @@ dmesg --console-on # Re-enable dmesg
 
 # Updating kernel's network parameters for rooting and packet forwarding
 echo -en "$UNKNOWN Updating the kernel's network parameters..."
-sed -i -e 's?^#* *\(.*send_redirects.*\)=.*?\1= 1?g' \
+if sed -i -e 's?^#* *\(.*send_redirects.*\)=.*?\1= 1?g' \
        -e 's?^#* *\(.*accept_source_route.*\)=.*?\1= 1?g' \
        -e 's?^#* *\(.*ip_forward.*\)=.*?\1= 1?g' \
-       -e 's?^#* *\(.*forwarding.*\)=.*?\1= 1?g' /etc/sysctl.conf
-if [ $? -eq 0 ] && sysctl -p &> /dev/null; then
+       -e 's?^#* *\(.*forwarding.*\)=.*?\1= 1?g' /etc/sysctl.conf \
+    && sysctl -p &> /dev/null; then
     log "activated packet forwarding, accept_source_route and send_redirects in /etc/sysctl.conf"
     echo -en "\r$OK New kernel's network parameters set            \n"
 else

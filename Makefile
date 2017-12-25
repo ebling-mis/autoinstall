@@ -78,7 +78,7 @@ analyze-install: analyze-install.sh
 
 .PHONY: update
 update:
-	-@./pre-install.sh --update
+	@./pre-install.sh --update # critical
 	-@git/update.sh
 	-@drivers/update.sh
 	-@shell/update.sh

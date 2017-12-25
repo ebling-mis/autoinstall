@@ -59,51 +59,153 @@ function required-var {
 
 # Functions related to the package manager
 function package-cache-clean {
-    return `apt-get clean &> /dev/null`
-}
-function package-update {
-    return `apt-get -y update &> /dev/null`
+    # Empty the package manager cache, to avoid errors with large downloads
+    apt-get -y autoclean &> /dev/null
+    apt-get clean &> /dev/null
 }
 function package-upgrade {
+    log "packages update request"
+    echo -en "$UNKNOWN Looking for package updates..."
+    apt-get -y update &> /dev/null
     apt-get -y autoremove &> /dev/null
-    return `apt-get -y upgrade &> /dev/null`
+
+    # Saving and formatting the package upgrades list into the log file
+    local TMP_FILE=$(mktemp)
+    apt-get -s -y -V upgrade | grep '^ ' | sed -e 's/^ *//g' > $TMP_FILE
+    local nb_update=$(wc -l $TMP_FILE | cut -d ' ' -f 1)
+    if [ $nb_update -gt 0 ]; then
+        log "system updates available ($nb_update):"
+        logtmpfile $TMP_FILE
+        echo -en "\r$UNKNOWN Downloading $nb_update package updates..."
+
+        # Check disk space for download
+        local download_size=$(LANG= apt-get -y upgrade --print-uris | grep "archives" | awk '{ print $4, $5 }')
+        [ -z "$download_size" ] && local download_size="0 B"
+        local reserved_download_size_kb=$(echo "scale=0;($(echo $download_size | sed 's#GB# * 1000 MB#; s#MB# * 1000 #; s#kB##; s#B# /1000#;'))*2.5/1" | bc)
+        local apt_cache_free_kb=$(df /var/cache/apt | grep '/' | awk '{ print $4 }')
+        if [ $reserved_download_size_kb -gt $apt_cache_free_kb ]; then
+            log "error: package upgrade require $reserved_download_size_kb kB, only $apt_cache_free_kb kB available in apt cache"
+            echo -en "\r$FAIL Not enough disk space to download package updates\n"
+            return 1
+        fi
+
+        # Download upgrades
+        echo -en "\r$UNKNOWN Downloading $nb_update package updates ($download_size)..."
+        if apt-get -y -q upgrade --download-only &> /dev/null; then
+            log "package updates download completed ($download_size)"
+        else
+            log "error: package updates download failed ($download_size)"
+            return 1
+        fi
+
+        # Check if there is enough disk space to install updates
+        local install_size=$(LANG= apt-get -y upgrade --print-uris | grep "disk space" | awk '{ print $4, $5 }')
+        [ -z "$install_size" ] && local install_size="0 B"
+        local reserved_install_size_kb=$(echo "scale=0;($(echo $install_size | sed 's#GB# * 1000 MB#; s#MB# * 1000 #; s#kB##; s#B# /1000#;'))*2.5/1" | bc)
+        local partition_free_kb=$(df /bin /usr /etc /lib | grep '/' | uniq | awk '{print $4 }' | sort | head -n 1)
+        if [ $reserved_install_size_kb -gt $partition_free_kb ]; then
+            log "error: package upgrade require $reserved_install_size_kb kB, only $partition_free_kb kB safely available"
+            echo -en "\r$FAIL Not enough disk space to install package updates\n"
+            return 1
+        fi
+
+        # Perform the upgrade
+        echo -en "\r$UNKNOWN Installing $nb_update package updates ($install_size)...    "
+        if apt-get -y upgrade &> /dev/null; then
+            log "system update successful"
+            echo -en "\r$OK System update complete                                       \n"
+        else
+            log "error: apt-get upgrade failed for at least one update"
+            echo -en "\r$FAIL System update failed!                                      \n"
+            return 1
+        fi
+    else
+        log "no package updates available"
+        echo -en "\r$OK No package update available, system is already up-to-date        \n"
+    fi
+    rm $TMP_FILE
+
+    return 0
 }
 function package-install {
     [ $# -gt 0 ] || return 1
-    echo -en "$UNKNOWN Installing $1..."
+    log "package installation request: $*"
+    echo -en "$UNKNOWN Downloading $1..."
+
+    # Check if the required packages are know to apt
     if ! apt-cache show $* &> /dev/null; then
         log "error: no package with the name: $*"
         echo -en "\r$FAIL No package with the name: $1\n"
         return 1
     fi
+
     package-cache-clean
-    if apt-get -y -q install $* &> /dev/null; then
-        log "installation successful: $*"
-        echo -en "\r$OK Installation completed: $1\n"
-        return 0
-    else
-        log "error: failed to install: $*"
-        echo -en "\r$FAIL Failed to install: $1\n"
+
+    # Check if there is enough disk space to download package and dependancies
+    local download_size=$(LANG= apt-get -y install $* --print-uris | grep "archives" | awk '{ print $4, $5 }')
+    [ -z "$download_size" ] && local download_size="0 B"
+    local reserved_download_size_kb=$(echo "scale=0;($(echo $download_size | sed 's#GB# * 1000 MB#; s#MB# * 1000 #; s#kB##; s#B# /1000#;'))*2.5/1" | bc)
+    local apt_cache_free_kb=$(df /var/cache/apt | grep '/' | awk '{ print $4 }')
+    if [ $reserved_download_size_kb -gt $apt_cache_free_kb ]; then
+        log "error: download of package $1 and dependancies require $reserved_download_size_kb kB, only $apt_cache_free_kb kB available in apt cache"
+        echo -en "\r$FAIL Not enough disk space to download package $1\n"
         return 1
     fi
+
+    # Proceed with download
+    echo -en "\r$UNKNOWN Downloading $1 ($download_size)..."
+    if apt-get -y -q install $* --download-only &> /dev/null; then
+        log "package download completed: $* ($download_size)"
+    else
+        log "error: package download failed: $* ($download_size)"
+        return 1
+    fi
+
+    # Check if there is enough disk space to install package and dependancies
+    local install_size=$(LANG= apt-get -y install $* --print-uris | grep "disk space" | awk '{ print $4, $5 }')
+    [ -z "$install_size" ] && local install_size="0 B"
+    local reserved_install_size_kb=$(echo "scale=0;($(echo $install_size | sed 's#GB# * 1000 MB#; s#MB# * 1000 #; s#kB##; s#B# /1000#;'))*2.5/1" | bc)
+    local partition_free_kb=$(df /bin /usr /etc /lib | grep '/' | uniq | awk '{print $4 }' | sort | head -n 1)
+    if [ $reserved_install_size_kb -gt $partition_free_kb ]; then
+        log "error: installation of package $1 and dependancies require $reserved_install_size_kb kB, only $partition_free_kb kB safely available"
+        echo -en "\r$FAIL Not enough disk space to install package $1\n"
+        return 1
+    fi
+
+    # Proceed with installation
+    echo -en "\r$UNKNOWN Installing package $1 ($install_size)..."
+    if apt-get -y -q install $* &> /dev/null; then
+        log "package installation completed: $*"
+        echo -en "\r$OK Package installation completed: $1\n"
+    else
+        log "error: failed to install: $*"
+        echo -en "\r$FAIL Package installation failed: $1\n"
+        return 1
+    fi
+
+    return 0
 }
 function package-remove {
     [ $# -eq 0 ] && return 0 # exit immediately if nothing to purge
-    [ $# -gt 0 ] || return 1
+    log "package removal request: $*"
     echo -en "$UNKNOWN Removing $1..."
+
+    # Check if the required packages are know to apt
     if ! apt-cache show $* &> /dev/null; then
         log "error: no package with the name: $*"
         echo -en "\r$FAIL No package with the name: $1\n"
         return 1
     fi
+
+    # Proceed with uninstallation
     if apt-get -y -q purge $* &> /dev/null; then
-        apt-get -y autoremove &> /dev/null
-        log "purge successful: $*"
-        echo -en "\r$OK Remove completed: $1\n"
+        apt-get -y autoremove &> /dev/null # Purge dependancies
+        log "package removal completed: $*"
+        echo -en "\r$OK Package removal completed: $1\n"
         return 0
     else
-        log "error: failed to purge: $*"
-        echo -en "\r$FAIL Failed to remove: $1\n"
+        log "error: failed to remove: $*"
+        echo -en "\r$FAIL Package removal failed: $1\n"
         return 1
     fi
 }

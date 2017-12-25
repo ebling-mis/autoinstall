@@ -10,16 +10,12 @@ DEPENDENCIES=""
 # represent a security leak!
 
 # Purging telnet, ftp and portmap (unsecured daemons)
-package-remove telnet
-[ $? -eq 0 ] || retval=1
-package-remove ftp
-[ $? -eq 0 ] || retval=1
-package-remove portmap
-[ $? -eq 0 ] || retval=1
+package-remove telnet || retval=1
+package-remove ftp || retval=1
+package-remove portmap || retval=1
 
 # Installing openssh-client
-package-install openssh-client
-[ $? -eq 0 ] || retval=1
+package-install openssh-client || retval=1
 
 # Return value
 exit $retval

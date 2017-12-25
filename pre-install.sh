@@ -51,14 +51,12 @@ fi
 
 # Testing internet connectivity
 echo -en "$UNKNOWN Testing internet connectivity..."
-ping -q -c 2 -w 2 8.8.8.8 &> /dev/null
-if [ $? -eq 0 ]; then
+if ping -q -c 2 -w 2 8.8.8.8 &> /dev/null; then
     log "internet is up"
     echo -en "\r$OK Internet is up                     \n"
 else
     log "warning: no ping response from 8.8.8.8"
-    ping -q -c 2 -w 2 www.google.com &> /dev/null
-    if [ $? -eq 0 ]; then
+    if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
         log "internet is up"
         echo -en "\r$OK Internet is up                     \n"
     else
@@ -74,8 +72,7 @@ else
             log "user-defined proxy server: $PROXY"
             ip=$(echo $PROXY | sed -n 's#^http://\(.*@\)\?\([0-9]\{1,3\}\.[0-9]\{1,3\}.[0-9]\{1,3\}.[0-9]\{1,3\}\):[0-9]\{2,4\}$#\2#p')
             echo -en "$UNKNOWN Trying to contact ${ip}..."
-            ping -q -c 2 -w 2 ${ip} &> /dev/null
-            if [ $? -ne 0 ]; then
+            if ping -q -c 2 -w 2 ${ip} &> /dev/null; then
                 log "warning: proxy not responding, aborting"
                 echo -en "\r$WARN Proxy server ${ip} not responding!\n"
                 max_retries=$(( $max_retries - 1 ))
@@ -83,8 +80,7 @@ else
                 continue
             fi
             export http_proxy=$PROXY
-            ping -q -c 2 -w 2 www.google.com &> /dev/null
-            if [ $? -ne 0 ]; then
+            if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
                 log "warning: proxy is responding, but no internet connection has been detected, aborting"
                 echo -en "\r$WARN Proxy server ${ip} responding, but no internet connection has been detected!\n"
                 max_retries=$(( $max_retries - 1 ))
@@ -107,10 +103,18 @@ else
 fi
 
 # Look for autoinstall updates
-echo -en "$UNKNOWN Updating git repository..."
+echo -en "$UNKNOWN Looking for autoinstall updates..."
+OLD_HEAD=$(cat .git/$(git symbolic-ref HEAD))
 if git pull &> /dev/null; then
-    log "git repository now up-to-dare"
-    echo -en "\r$OK Update completed: git repository\n"
+    NEW_HEAD=$(cat .git/$(git symbolic-ref HEAD))
+    if [ "$OLD_HEAD" = "$NEW_HEAD" ]; then
+        log "git repository already up-to-date"
+        echo -en "\r$OK No autoinstall update available       \n"
+    else
+        log "git repository updated, exiting and prompting the user to relaunch autoinstall"
+        echo -en "\r$REQ I just upgraded to a new version, please relaunch me :)\n"
+        exit 1
+    fi
 else
     log "error: failed to update git repository (unstaged local changes)"
     echo -en "\r$FAIL Failed to update git repository !\n"

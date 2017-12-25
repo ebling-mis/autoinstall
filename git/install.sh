@@ -7,10 +7,8 @@ DEPENDENCIES="gitconfig"
 . env.sh || exit 1
 
 # Installing git
-package-install rsync
-[ $? -eq 0 ] || retval=1
-package-install git
-[ $? -eq 0 ] || retval=1
+package-install rsync || retval=1
+package-install git git-doc || retval=1
 
 # Configuring git
 echo -en "$UNKNOWN Configuring git..."
@@ -18,7 +16,7 @@ cp gitconfig /etc/gitconfig || log "error: failed to copy git system wide config
 chown root:root /etc/gitconfig
 chmod 644 /etc/gitconfig
 log "git configuration completed"
-echo -en "\r$OK Configuration complete: git\n"
+echo -en "\r$OK Package configuration completed: git\n"
 
 # Return value
 exit $retval

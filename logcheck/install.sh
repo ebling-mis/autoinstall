@@ -9,8 +9,7 @@ DEPENDENCIES=""
 # Asking for the root email address
 required-var MAIL_ROOT "root email address"
 # Installing logcheck
-package-install logcheck
-if [ $? -eq 0 ]; then
+if package-install logcheck; then
     # Specify where to send emails
     sed -i -e 's?^SENDMAILTO=.*?SENDMAILTO="'"$MAIL_ROOT"'"?' /etc/logcheck/logcheck.conf
     # Which logs are analyzed
@@ -26,7 +25,7 @@ if [ $? -eq 0 ]; then
     ## TODO: add a file /etc/logcheck/ignore.d.server/local
     ## containing regexp to exclude from mails
     log "successfully configured logcheck"
-    echo -en "$OK Configuration complete: logcheck\n"
+    echo -en "$OK Package configuration completed: logcheck\n"
 else
     return 1
 fi

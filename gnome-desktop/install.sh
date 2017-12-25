@@ -23,10 +23,9 @@ fi
 echo -en "$UNKNOWN Installing GNOME desktop (this may take a while)..."
 # We use tasksel if possible, and aptitude in case of failure
 # see https://wiki.debian.org/fr/DebianGnome
-# TODO: check tasksel targets with tasksel --list-tasks for a new distro
+# TODO: check tasksel targets with `tasksel --list-tasks` for a new distro
 echo "Oui" >> interactive.tmp
-tasksel install desktop gnome-desktop &> /dev/null || aptitude -q --without-recommends -o APT::Install-Recommends=no -y install ~t^desktop$ ~t^gnome-desktop$ < interactive.tmp &> /dev/null
-if [ $? -eq 0 ]; then
+if tasksel install desktop gnome-desktop &> /dev/null || aptitude -q --without-recommends -o APT::Install-Recommends=no -y install ~t^desktop$ ~t^gnome-desktop$ < interactive.tmp &> /dev/null; then
     log "GNOME installation successfull"
     echo -en "\r$OK Installation complete: GNOME desktop                   \n"
 else
@@ -38,8 +37,7 @@ rm -f interactive.tmp
 
 # Disabling XDMCP
 echo -en "$UNKNOWN Disabling XDMCP..."
-sed -i 's?^\[xdmcp\]$?[xdmcp]\nEnable=false?' /etc/gdm3/daemon.conf
-if [ $? -eq 0 ]; then
+if sed -i 's?^\[xdmcp\]$?[xdmcp]\nEnable=false?' /etc/gdm3/daemon.conf; then
     log "XDMCP disabled"
     echo -en "\r$OK XDMCP disabled in GDM3 configuration\n"
 else
@@ -52,13 +50,13 @@ fi
 # Games
 package-remove gnome-games aisleriot gdesklets tali gnome-chess xboard gnome-tetravex gnome-klotski gnome-nibbles hitori iagno gnome-mahjongg gnome-robots gnome-mines quadrapassel gnome-sudoku five-or-more swell-foop four-in-a-row lightsoff || retval=1
 # Cheese (webcam), Empathy (instant messaging), Hamster (calendar), Polari (IRC client)
-package-remove cheese empathy gnome-contacts hamster-applet polari || retval=1
+package-remove cheese empathy empathy-common gnome-contacts hamster-applet polari || retval=1
 # A la carte, not suited for GNOME Shell
 package-remove alacarte || retval=1
 # Note editor Bijiben
 package-remove bijiben || retval=1
-# Gnome Photos & Documents, Music, and Maps
-package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-recorder gnome-maps gnome-font-viewer || retval=1
+# Gnome Photos & Documents, Music
+package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-recorder gnome-font-viewer || retval=1
 # Vinagre (Remote desktop client for GNOME) & VINO (VNC client for GNOME)
 package-remove vinagre vino || retval=1
 # Nettool (Network diagnostic for GNOME)
@@ -77,7 +75,11 @@ package-remove evolution evolution-common evolution-plugins || retval=1
 # Completing GNOME desktop installation
 package-install gnome-control-center || retval=1
 package-install gnome-tweak-tool || retval=1
+package-install gnome-themes || retval=1
+package-install gnome-search-tool || retval=1
 package-install network-manager network-manager-gnome || retval=1
+package-install nautilus || retval=1
+package-install meld nautilus-compare || retval=1
 package-install gedit || retval=1
 package-install file-roller || retval=1
 package-install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1

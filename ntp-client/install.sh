@@ -19,11 +19,10 @@ else
 fi
 
 # Installing ntp-client
-package-install ntp
-if [ $? -eq 0 ]; then
+if package-install ntp; then
     # NTP default configuration is only a client one
     echo -en "$UNKNOWN Synchronizing the system clock..."
-    systemctl stop ntp
+    systemctl stop ntp.service
     if ntpd -g &> /dev/null; then
         log "ntp time synchronization successful"
         echo -en "\r$OK System clock synchronized via NTP\n"
@@ -32,7 +31,7 @@ if [ $? -eq 0 ]; then
         echo -en "\r$WARN Failed to synchronize the system clock!\n"
         retval=1
     fi
-    systemctl start ntp
+    systemctl start ntp.service
 else
     retval=1
 fi

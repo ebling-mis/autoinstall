@@ -10,8 +10,7 @@ DEPENDENCIES="dhcpd.conf isc-dhcp-server"
 required-var DOMAIN_NAME "domain name"
 required-var IFACE_LAN "LAN network interface name"
 # Installing DHCP server
-package-install isc-dhcp-server
-if [ $? -eq 0 ]; then
+if package-install isc-dhcp-server; then
     # Interfaces configuration file
     cp isc-dhcp-server /etc/default/isc-dhcp-server
     sed -i 's/INTERFACES=".*"/INTERFACES="'"$IFACE_LAN"'"/g' /etc/default/isc-dhcp-server
@@ -22,7 +21,7 @@ if [ $? -eq 0 ]; then
     sed -i 's?^option domain-name "\(.*\)";$?option domain-name "'"$DOMAIN_NAME"'";?1' /etc/dhcp/dhcpd.conf
     log "new dhcpd.conf configuration file copied and updated"
     # Restarting daemon
-    if systemctl restart isc-dhcp-server &> /dev/null; then
+    if systemctl restart isc-dhcp-server.service &> /dev/null; then
         log "DHCP server configuration successfully reloaded"
         echo -en "$OK DHCP server configuration successfully reloaded\n"
     else
@@ -40,7 +39,7 @@ echo -en "$UNKNOWN Reconfiguring firewall..."
 if [ -f /etc/init.d/firewall ] && grep -q "FIREWALL_VERSION=server" /etc/init.d/firewall; then
     # Uncomment the lines related to dhcp in /etc/init.d/firewall
     sed -i -e 's/\(.*\)#\(.* --dport bootps .*\)/\1\2/g' /etc/init.d/firewall
-    if systemctl restart firewall &> /dev/null; then
+    if systemctl restart firewall.service &> /dev/null; then
         log "firewall configuration successfully updated"
         echo -en "\r$OK Successfully reconfigured firewall\n"
     else

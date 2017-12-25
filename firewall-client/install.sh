@@ -26,7 +26,7 @@ else
     exit 1
 fi
 # Restaring service
-systemctl restart firewall &> /dev/null
+systemctl restart firewall.service &> /dev/null
 echo -en "\r$OK Firewall installed and activated\n"
 
 # Return value

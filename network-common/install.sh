@@ -7,12 +7,10 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Installing iptables (for the firewall)
-package-install iptables
-[ $? -eq 0 ] || retval=1
+package-install iptables || retval=1
 
 # Installing knockd (port-knocking both for server and client)
-package-install knockd
-[ $? -eq 0 ] || retval=1
+package-install knockd || retval=1
 
 # Return value
 exit $retval

@@ -13,8 +13,7 @@ required-var SMTP_LOGIN "SMTP login"
 required-var SMTP_PASSWD "SMTP password" --passwd
 # We use exim4 to send mails over SMTP, it should be installed by default
 # http://elliptips.info/guide-debian-7-envoi-de-mails-ligne-de-commande/
-package-install exim4
-if [ $? -eq 0 ]; then
+if package-install exim4; then
     sed -i -e 's/^dc_smarthost=\(.*\)$/dc_smarthost='"'$SMTP_SERVER'"'/g' /etc/exim4/update-exim4.conf.conf
     sed -i -e 's/^dc_eximconfig_configtype=\(.*\)$/dc_eximconfig_configtype='"'"'satellite'"'"'/g' /etc/exim4/update-exim4.conf.conf
     if [ $(cat /etc/exim4/passwd.client | grep -c -v '#') -eq 0 ]; then
@@ -22,7 +21,7 @@ if [ $? -eq 0 ]; then
     fi
     if update-exim4.conf &> /dev/null; then
         log "successfully reloaded exim4 configuration"
-        echo -en "$OK Configuration complete: exim4\n"
+        echo -en "$OK Package configuration completed: exim4\n"
         echo -e "This email was sent on $(date) and confirms that exim4 has been successfully installed and configured on $HOSTNAME." | mail -s "Testing mail sending over SMTP" $MAIL_ROOT
     else
         log "error: failed to load new exim4 configuration"

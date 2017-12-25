@@ -6,10 +6,6 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
-# Remove Iceweasel transional package and update Firefox ESR installation
-package-remove iceweasel iceweasel-l10n-fr xul-ext-adblock-plus || retval=1
-package-install firefox-esr firefox-esr-l10n-fr || retval=1
-
 # Updating Flash plugin if installed
 if [ -x /usr/sbin/update-flashplugin-nonfree ]; then
     echo -en "$UNKNOWN Updating flashplugin-nonfree..."
@@ -43,8 +39,7 @@ if [ -x /opt/firefox/firefox ]; then
             exit 1
         fi
         echo -en "\r$UNKNOWN Downloading Firefox $CANDIDATE_VERSION:     "
-        wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 --progress=dot 2>&1 | grep --line-buffered "%" | sed -u -e "s,\.,,g" | awk '{printf("\b\b\b\b%4s", $2)}'
-        if [ $? -ne 0 ]; then
+        if ! wget "$DOWNLOAD_URL" -O /opt/firefox.tar.bz2 --progress=dot 2>&1 | grep --line-buffered "%" | sed -u -e "s,\.,,g" | awk '{printf("\b\b\b\b%4s", $2)}'; then
             log "error: failed to download Firefox"
             echo -en "\r$FAIL Failed to download Firefox!             \n"
             exit 1
