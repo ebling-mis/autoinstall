@@ -104,9 +104,9 @@ fi
 
 # Look for autoinstall updates
 echo -en "$UNKNOWN Looking for autoinstall updates..."
-OLD_HEAD=$(cat .git/$(git symbolic-ref HEAD))
+OLD_HEAD=$(git rev-parse HEAD)
 if git pull &> /dev/null; then
-    NEW_HEAD=$(cat .git/$(git symbolic-ref HEAD))
+    NEW_HEAD=$(git rev-parse HEAD)
     if [ "$OLD_HEAD" = "$NEW_HEAD" ]; then
         log "git repository already up-to-date"
         echo -en "\r$OK No autoinstall update available       \n"
