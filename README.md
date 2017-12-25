@@ -59,8 +59,9 @@ targets (run _make_ to see a list of all of them):
 
  * _make client-install_ will install a client as described above
  * _make server-install_ will install a rooter/server as described above
- * _make check-params_ will just check that your computer is ready to proceed
-   with the automatic installation, without actually launching it
+ * _make pre-install_ will update the autoinstall scripts and check that your
+   computer is ready to proceed with the automatic installation, without actually
+   launching it
  * _make security-install_ will start the automatic installation, but will stop
    immediately after having your Debian installation secured; common software
    won't be installed with this command

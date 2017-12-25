@@ -6,11 +6,6 @@ DEPENDENCIES="gitconfig"
 # Load environment
 . env.sh || exit 1
 
-# We update this repository
-echo -en "$UNKNOWN Updating git repository..."
-git pull &> /dev/null # no rebase on default branch
-echo -en "\r$OK Update completed: git repository\n"
-
 # Reconfiguring git
 echo -en "$UNKNOWN Updating git configuration..."
 if ! diff gitconfig /etc/gitconfig &> /dev/null; then

@@ -15,7 +15,7 @@ AUTOINSTALL_LOG_FILE="/root/autoinstall.log"
 # Set this variable to 0 to disable distribution identification. Note that this
 # could lead to unknown errors during installation.
 CHECK_LINUX_DISTR=1
-# Variables set by check-params.sh, any previous value would be ovewritten.
+# Variables set by pre-install.sh, any previous value would be ovewritten.
 LINUX_DISTR=""
 LINUX_DISTR_VERSION=""
 

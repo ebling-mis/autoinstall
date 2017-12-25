@@ -38,35 +38,6 @@ else
     exit 1
 fi
 
-# Identifying Linux distribution
-echo -en "$UNKNOWN Identifiying Linux distribution..."
-distro=$(cat /etc/issue | head -n 1 | cut -d ' ' -f 1)
-sed -i -e 's/^LINUX_DISTR="\(.*\)"/LINUX_DISTR="'"${distro,,}"'"/g' $ROOT/vars.sh
-. $ROOT/vars.sh || exit 1
-# extracting debian version
-if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
-    if grep -qi "8" /etc/issue || grep -qi "jessie" /etc/issue; then
-        sed -i -e 's/^LINUX_DISTR_VERSION="\(.*\)"/LINUX_DISTR_VERSION="jessie"/g' $ROOT/vars.sh
-    elif grep -qi "9" /etc/issue || grep -qi "stretch" /etc/issue; then
-        sed -i -e 's/^LINUX_DISTR_VERSION="\(.*\)"/LINUX_DISTR_VERSION="stretch"/g' $ROOT/vars.sh
-    fi
-fi
-. $ROOT/vars.sh || exit 1
-if [ $CHECK_LINUX_DISTR -eq 1 ]; then
-    # For now only Debian is supported
-    if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
-        log "Linux distribution detected: ${LINUX_DISTR}"
-        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR}\n"
-    else
-        log "error: unsupported Linux distribution: ${LINUX_DISTR}"
-        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR}!\n"
-        exit 1
-    fi
-else
-    log "warning: distribution check disabled in vars.sh"
-    echo -en "\r$WARN Distribution check disabled in vars.sh\n"
-fi
-
 # Testing network connectivity (try to contact the default gateway)
 echo -en "$UNKNOWN Testing network connectivity..."
 if ping -q -c 2 -w 2 `/sbin/ip r | grep default | head -n 1 | cut -d ' ' -f 3` &> /dev/null; then
@@ -133,6 +104,46 @@ else
             exit 1
         fi
     fi
+fi
+
+# Look for autoinstall updates
+echo -en "$UNKNOWN Updating git repository..."
+if git pull &> /dev/null; then
+    log "git repository now up-to-dare"
+    echo -en "\r$OK Update completed: git repository\n"
+else
+    log "error: failed to update git repository (unstaged local changes)"
+    echo -en "\r$FAIL Failed to update git repository !\n"
+    exit 1
+fi
+
+# Identifying Linux distribution
+echo -en "$UNKNOWN Identifiying Linux distribution..."
+distro=$(cat /etc/issue | head -n 1 | cut -d ' ' -f 1)
+sed -i -e 's/^LINUX_DISTR=.*/LINUX_DISTR="'"${distro,,}"'"/g' $ROOT/vars.sh
+. $ROOT/vars.sh || exit 1
+# extracting debian version
+if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
+    if grep -qi "8" /etc/issue || grep -qi "jessie" /etc/issue; then
+        sed -i -e 's/^LINUX_DISTR_VERSION=.*/LINUX_DISTR_VERSION="jessie"/g' $ROOT/vars.sh
+    elif grep -qi "9" /etc/issue || grep -qi "stretch" /etc/issue; then
+        sed -i -e 's/^LINUX_DISTR_VERSION=.*/LINUX_DISTR_VERSION="stretch"/g' $ROOT/vars.sh
+    fi
+fi
+. $ROOT/vars.sh || exit 1
+if [ $CHECK_LINUX_DISTR -eq 1 ]; then
+    # For now only Debian is supported
+    if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
+        log "Linux distribution detected: ${LINUX_DISTR}"
+        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR}\n"
+    else
+        log "error: unsupported Linux distribution: ${LINUX_DISTR}"
+        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR}!\n"
+        exit 1
+    fi
+else
+    log "warning: distribution check disabled in vars.sh"
+    echo -en "\r$WARN Distribution check disabled in vars.sh\n"
 fi
 
 # Return value
