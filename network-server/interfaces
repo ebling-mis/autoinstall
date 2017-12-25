@@ -8,13 +8,13 @@ source /etc/network/interfaces.d/*
 auto lo
 iface lo inet loopback
 
-# eth0 network interface, connected to the internet
-allow-hotplug eth0
-iface eth0 inet dhcp
+# _IFACE_WEB_ network interface, connected to the internet
+allow-hotplug _IFACE_WEB_
+iface _IFACE_WEB_ inet dhcp
 
-# eth1 network interface, connected to the LAN
-auto eth1
-iface eth1 inet static
+# _IFACE_LAN_ network interface, connected to the LAN
+auto _IFACE_LAN_
+iface _IFACE_LAN_ inet static
     address 10.0.0.1
     netmask 255.255.255.0
     broadcast 10.0.0.255

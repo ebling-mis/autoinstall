@@ -25,8 +25,8 @@
 # The FIREWALL_REV_NUM variable must by an integer and it must be
 # incremented at each modification of this script.
 FIREWALL_VERSION=client
-FIREWALL_REV_NUM=20151220 # FIXME
-FIREWALL_REV_DATE="Dec 20th, 2015"
+FIREWALL_REV_NUM=20160815 # FIXME
+FIREWALL_REV_DATE="Aug 15th, 2016"
 
 
 # Script variables
@@ -98,7 +98,7 @@ firewall_start() {
     $IPTABLES -A INPUT_TCP -p tcp ! --syn -m conntrack --ctstate ESTABLISHED -j ACCEPT # TCP déjà établi
     #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -m recent --name SSH --set # SSH : protection contre la force brute
     #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -m recent --name SSH --update --seconds 60 --hitcount 4 --rttl -j DROP # SSH
-    #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -j ACCEPT # SSH
+    #$IPTABLES -A INPUT_TCP -p tcp --dport ssh -m conntrack --ctstate NEW -j ACCEPT # SSH: par défaut, on bypass knockd sur un client. Commenter cette ligne pour forcer la connexion par knockd
     #$IPTABLES -A INPUT_TCP -j LOG --log-prefix "INPUT PACKET DROPPED:" --log-level 6
     # Analyse des paquets TCP sortants (à compléter avec des règles spécifiques)
     $IPTABLES -N OUTPUT_TCP
@@ -133,8 +133,6 @@ firewall_start() {
     $IPTABLES -A INPUT_ICMP -p icmp --icmp-type destination-unreachable -m conntrack --ctstate RELATED -j ACCEPT # Réponses erreurs d'adresses
     $IPTABLES -A INPUT_ICMP -p icmp --icmp-type time-exceeded -m conntrack --ctstate RELATED -j ACCEPT # Réponses traceroute
     $IPTABLES -A INPUT_ICMP -p icmp --icmp-type echo-request -m conntrack --ctstate NEW,ESTABLISHED -m limit --limit 4/s -j ACCEPT # Accepter le ping
-    #echo 1 > /proc/sys/net/ipv4/icmp_echo_ignore_broadcasts
-    #echo 1 > /proc/sys/net/ipv4/icmp_ignore_bogus_error_responses
     # Analyse des paquets ICMP sortants (à compléter avec des règles spécifiques)
     $IPTABLES -N OUTPUT_ICMP
     $IPTABLES -A OUTPUT_ICMP -p icmp --icmp-type echo-request -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT # Ping et traceroute

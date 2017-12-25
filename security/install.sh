@@ -1,26 +1,59 @@
 #!/bin/bash
 
 # Dependancies
-DEPENDENCIES=""
+DEPENDENCIES="sysctl.conf"
 
 # Load environment
 . env.sh || exit 1
 
-# Disabling Magic SysRq Keys
-echo -en "$UNKNOWN Disabling Magic SysRq Keys..."
-if [ $(grep -ic kernel.sysrq /etc/sysctl.conf) -eq 0 ]; then
-    echo -e "#Disable Magic SysRq Keys\nkernel.sysrq = 0" >> /etc/sysctl.conf
-    log "disabling magic sysrq keys : appending to /etc/sysctl.conf"
-else
-    sed -i 's/kernel.sysrq *= *[01]/kernel.sysrq = 0/g' /etc/sysctl.conf
-    log "disabling magic sysrq keys : editing /etc/sysctl.conf"
-fi
+# Securing permissions on system files
+echo -en "$UNKNOWN Securing permissions on system files..."
+chown -f root:root /root
+chmod -f 0700 /root
+chmod -f 0640 /etc/login.defs
+chmod -f 0600 /etc/ssh/ssh*config
+chmod -f 1777 /tmp
+# Set the immutable bit on some critical files (prevent edition and symlinking)
+#chattr +i /etc/passwd
+#chattr +i /etc/shadow
+#chattr +i /etc/group
+#chattr +i /etc/gshadow
+log "new permissions set on system files and directories"
+echo -en "\r$OK New permissions set on system files and directories\n"
+
+# Securing cron tables
+echo -en "$UNKNOWN Securing cron tables..."
+chmod -f 0700 /etc/cron.monthly/*
+chmod -f 0700 /etc/cron.weekly/*
+chmod -f 0700 /etc/cron.daily/*
+chmod -f 0700 /etc/cron.hourly/*
+chmod -f 0700 /etc/cron.d/*
+chmod -f 0400 /etc/cron.allow
+chmod -f 0400 /etc/cron.deny
+chmod -f 0400 /etc/crontab
+chmod -f 0400 /etc/at.allow
+chmod -f 0400 /etc/at.deny
+chmod -f 0700 /etc/cron.daily
+chmod -f 0700 /etc/cron.weekly
+chmod -f 0700 /etc/cron.monthly
+chmod -f 0700 /etc/cron.hourly
+chmod -f 0700 /var/spool/cron
+chmod -f 0600 /var/spool/cron/*
+chmod -f 0700 /var/spool/at
+chmod -f 0600 /var/spool/at/*
+chmod -f 0400 /etc/anacrontab
+log "new permissions set on cron tables"
+echo -en "\r$OK New permissions set on cron tables\n"
+
+# Updating kernel's security parameters
+echo -en "$UNKNOWN Updating kernel's security parameters..."
+cp sysctl.conf /etc/sysctl.conf
 if sysctl -p &> /dev/null; then # Restart services using /etc/sysctl.conf
-    log "disabling magic sysrq keys : sysctl restart successful"
-    echo -en "\r$OK Disable Magic SysRq Keys     \n"
+    log "new kernel's parameters file installed in /etc/sysctl.conf"
+    echo -en "\r$OK New kernel's security parameters applied     \n"
 else
-    log "error: disabling magic sysrq keys : sysctl restart failed"
-    echo -en "\r$FAIL Disabling Magic SysRq Keys: sysctl daemon restart failed!\n"
+    log "error: new kernel's security parameters: sysctl restart failed"
+    echo -en "\r$FAIL Error applying new kernel's parameters: sysctl daemon restart failed!\n"
     retval=1
 fi
 
@@ -109,13 +142,7 @@ log "disabling bluetooth"
 package-remove bluetooth &> /dev/null
 insserv -r bluetooth &> /dev/null
 delgroup bluetooth &> /dev/null
-echo -en "\r$OK Disable useless daemons : bluetooth\n"
-
-# Securing SymLinks
-echo -en "$UNKNOWN Securing SymLinks..."
-log "securing symlinks"
-echo 1 > /proc/sys/fs/protected_symlinks
-echo -en "\r$OK Protected SymLinks enabled\n"
+echo -en "\r$OK Disable useless daemons: bluetooth\n"
 
 # Return value
 exit $retval

@@ -18,7 +18,7 @@ fi
 
 # Checking current user privileges
 echo -en "$UNKNOWN Checking current user privileges..."
-if [ $USER = "root" ]; then
+if [ $UID -eq 0 ]; then
     log "installation launched as root"
     echo -en "\r$OK Installation launched with root privileges\n"
 else
@@ -120,14 +120,14 @@ fi
 # Identifying Linux distribution
 echo -en "$UNKNOWN Identifiying Linux distribution..."
 distro=$(cat /etc/issue | head -n 1 | cut -d ' ' -f 1)
-sed -i -e 's/^LINUX_DISTR=.*/LINUX_DISTR="'"${distro,,}"'"/g' $ROOT/vars.sh
+sed -i -e 's/^\(LINUX_DISTR=.*\)$/LINUX_DISTR="'"${distro,,}"'" #old:\1/g' $ROOT/vars.sh
 . $ROOT/vars.sh || exit 1
 # extracting debian version
 if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
     if grep -qi "8" /etc/issue || grep -qi "jessie" /etc/issue; then
-        sed -i -e 's/^LINUX_DISTR_VERSION=.*/LINUX_DISTR_VERSION="jessie"/g' $ROOT/vars.sh
+        sed -i -e 's/^\(LINUX_DISTR_VERSION=.*\)$/LINUX_DISTR_VERSION="jessie" #old:\1/g' $ROOT/vars.sh
     elif grep -qi "9" /etc/issue || grep -qi "stretch" /etc/issue; then
-        sed -i -e 's/^LINUX_DISTR_VERSION=.*/LINUX_DISTR_VERSION="stretch"/g' $ROOT/vars.sh
+        sed -i -e 's/^\(LINUX_DISTR_VERSION=.*\)$/LINUX_DISTR_VERSION="stretch" #old:\1/g' $ROOT/vars.sh
     fi
 fi
 . $ROOT/vars.sh || exit 1
@@ -144,6 +144,15 @@ if [ $CHECK_LINUX_DISTR -eq 1 ]; then
 else
     log "warning: distribution check disabled in vars.sh"
     echo -en "\r$WARN Distribution check disabled in vars.sh\n"
+fi
+
+# Asking for default network interface name
+if [ ! "$1" = "--update" ]; then
+    ifaces_all=$(ip -o link | grep -vi 'loopback' | sed 's#[0-9]\+: \(.*\): .*#\1#g')
+    ifaces_up=$(ip -o link | grep -i 'state up' | grep -vi 'loopback' | sed 's#[0-9]\+: \(.*\): .*#\1#g')
+    log "network interfaces found: $(echo $ifaces_all)"
+    log "active network interfaces found: $(echo $ifaces_up)"
+    required-var IFACE_WEB "WEB network interface name [$(echo $ifaces_all | sed 's? ?/?g')]"
 fi
 
 # Return value

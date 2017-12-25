@@ -6,11 +6,16 @@ DEPENDENCIES="firewall firewall.service"
 # Load environment
 . env.sh || exit 1
 
+required-var IFACE_WEB "WEB network interface name"
+required-var IFACE_LAN "LAN network interface name"
+
 # Installing the firewall
 echo -en "$UNKNOWN Installing the firewall..."
 cp firewall /etc/init.d/firewall
 chmod 700 /etc/init.d/firewall
 chown root:root /etc/init.d/firewall
+sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/init.d/firewall
+sed -i 's?_IFACE_LAN_?'"$IFACE_LAN"'?g' /etc/init.d/firewall
 log "installing firewall script"
 # Service file for systemd
 cp firewall.service /lib/systemd/system/firewall.service

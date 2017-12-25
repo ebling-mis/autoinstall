@@ -59,8 +59,8 @@ package-remove alacarte || retval=1
 package-remove bijiben || retval=1
 # Gnome Photos & Documents, Music, and Maps
 package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-recorder gnome-maps gnome-font-viewer || retval=1
-# Vinagre (Remote desktop client for GNOME)
-package-remove vinagre || retval=1
+# Vinagre (Remote desktop client for GNOME) & VINO (VNC client for GNOME)
+package-remove vinagre vino || retval=1
 # Nettool (Network diagnostic for GNOME)
 package-remove gnome-nettool || retval=1
 # Seahorse (Passwords and Private keys)
@@ -80,6 +80,7 @@ package-install gnome-tweak-tool || retval=1
 package-install network-manager network-manager-gnome || retval=1
 package-install gedit || retval=1
 package-install file-roller || retval=1
+package-install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1
 
 # Copying script to /home/
 echo -en "$UNKNOWN Installing user gnomeconfig scripts..."

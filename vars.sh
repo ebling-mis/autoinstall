@@ -30,14 +30,22 @@ GRUB2_PASSWD=""
 # this variable to 1, otherwise set it to 0
 RESET_USER_PASSWD=0
 
-# CLIENT-INSTALL ONLY: if you do not want to install the macchanger package,
-# set this variable to 0, otherwise set it to 1
-USE_MACCHANGER=1
+# CLIENT-INSTALL ONLY: if you want to install the macchanger package, set this
+# variable to 1, otherwise set it to 0
+USE_MACCHANGER=0
 
 # CLIENT-INSTALL ONLY: if you want to install and use the latest Firefox
 # version instead of the default Firefox ESR, set this variable to 1,
 # otherwise set it to 0
 USE_LATEST_FIREFOX=0
+
+# SERVER-INSTALL & SSH-SERVER-INSTALL ONLY: network interfaces names
+# If these variables are empty, the scripts will prompt the user which
+# interface to use among the available interfaces at that point.
+# The IFACE_WEB is the interface connected to the internet, whereas the
+# IFACE_LAN is the local network interface of the server.
+IFACE_WEB=""
+IFACE_LAN=""
 
 # SERVER-INSTALL & SSH-SERVER-INSTALL ONLY: knock sequence for SSH server.
 # Example: "7000:tcp,8000:udp,9000:tcp"

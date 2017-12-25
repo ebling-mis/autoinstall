@@ -46,7 +46,6 @@ client-install: common-install
 	-@java/install.sh
 	-@firefox/install.sh
 	-@latex/install.sh
-	-@libreoffice/install.sh
 	-@spellchecker/install.sh
 	-@archives/install.sh
 	-@multimedia/install.sh
@@ -64,11 +63,11 @@ ssh-server-install: pre-install /etc/init.d/firewall
 .PHONY: server-install
 server-install: common-install
 	-@network-server/install.sh
-	-@firewall-server/install.sh
+	-@firewall-server/install.sh # must come after network-server
 	-@exim4/install.sh
 	-@logcheck/install.sh
-	-@ssh-server/install.sh # must come after firewall-server
-	-@dhcp-server/install.sh # must come after firewall-server
+	-@ssh-server/install.sh # must come after firewall-server & network-server
+	-@dhcp-server/install.sh # must come after firewall-server & network-server
 	-@dns-server/install.sh # must come after firewall-server
 	-@autolog/install.sh # post-install
 	-@./post-install.sh # post-install
@@ -78,7 +77,8 @@ analyze-install: analyze-install.sh
 	-@./analyze-install.sh
 
 .PHONY: update
-update: pre-install
+update:
+	-@./pre-install.sh --update
 	-@git/update.sh
 	-@drivers/update.sh
 	-@shell/update.sh
