@@ -7,15 +7,15 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Checking prerequisites
-check-dependancy echo
 check-dependancy bc
-check-dependancy git
+check-dependancy cat # in coreutils
 check-dependancy sed
 check-dependancy awk
 check-dependancy grep
-check-dependancy cat
+check-dependancy git
 check-dependancy ping
 check-dependancy /sbin/ip
+check-dependancy lsb_release
 
 # Checking log file
 echo -en "$UNKNOWN Checking log file..."
@@ -134,24 +134,20 @@ fi
 
 # Identifying Linux distribution
 echo -en "$UNKNOWN Identifiying Linux distribution..."
-distro=$(cat /etc/issue | head -n 1 | cut -d ' ' -f 1)
+distro=$(lsb_release -si)
 save-var LINUX_DISTR "${distro,,}"
-# extracting debian version
-if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
-    if grep -qi "8" /etc/issue || grep -qi "jessie" /etc/issue; then
-        save-var LINUX_DISTR_VERSION "jessie"
-    elif grep -qi "9" /etc/issue || grep -qi "stretch" /etc/issue; then
-        save-var LINUX_DISTR_VERSION "stretch"
-    fi
-fi
+release=$(lsb_release -sc)
+save-var LINUX_DISTR_VERSION "${release,,}"
+
+# Checking compatibility with identified Linux distribution
 if ! [ "$check_compatibility" = "false" ]; then
     # For now only Debian is supported
     if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
-        log "Linux distribution detected: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}"
-        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}\n"
+        log "Linux distribution detected: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}"
+        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}\n"
     else
-        log "error: unsupported Linux distribution: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}"
-        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}!\n"
+        log "error: unsupported Linux distribution: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}"
+        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}!\n"
         exit 1
     fi
 else
