@@ -13,7 +13,7 @@ if [ -x /usr/sbin/update-flashplugin-nonfree ]; then
         log "updated flash plugin"
         echo -en "\r$OK Update completed: flashplugin-nonfree\n"
     else
-        log "error: failed to update flash plugin"
+        log "warning: failed to update flash plugin"
         echo -en "\r$WARN Failed to update flash plugin!\n"
     fi
 else
