@@ -18,6 +18,9 @@ package-install moreutils || retval=1
 # Installing the 'tree' command
 package-install tree || retval=1
 
+# Installing lsb-release (used in games/install.sh)
+package-install lsb-release || retval=1
+
 # Return value
 exit $retval
 

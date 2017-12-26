@@ -5,8 +5,8 @@
 
 gsettings set org.gnome.system.location enabled false &> /dev/null || echo -e "WARN: $LINENO"
 
-gsettings set org.gnome.desktop.media-handling automount-open true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.media-handling automount true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.media-handling automount-open false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.media-handling automount false &> /dev/null || echo -e "WARN: $LINENO"
 
 gsettings set org.gnome.desktop.privacy remove-old-temp-files true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy old-files-age 14 &> /dev/null || echo -e "WARN: $LINENO"
@@ -26,6 +26,7 @@ gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &
 gsettings set org.gnome.nautilus.preferences confirm-trash true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences automatic-decompression false &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gtk.Settings.FileChooser sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
 # Largeur du panneau de gauche dans l'explorateur
 gsettings set org.gnome.nautilus.window-state sidebar-width 190 &> /dev/null || echo -e "WARN: $LINENO"

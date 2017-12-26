@@ -87,11 +87,14 @@ function package-cache-clean {
     apt-get -y autoclean &> /dev/null
     apt-get clean &> /dev/null
 }
+function package-update {
+    apt-get -y update &> /dev/null
+    apt-get -y autoremove &> /dev/null
+}
 function package-upgrade {
     log "packages update request"
     echo -en "$UNKNOWN Looking for package updates..."
-    apt-get -y update &> /dev/null
-    apt-get -y autoremove &> /dev/null
+    package-update
 
     # Saving and formatting the package upgrades list into the log file
     local TMP_FILE=$(mktemp)
