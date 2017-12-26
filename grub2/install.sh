@@ -13,7 +13,6 @@ package-install binutils || retval=1
 if ! [ -x /usr/sbin/update-grub ]; then
     log "warning: grub is not installed, skipping grub installation"
     echo -en "$WARN Grub is not installed, skipping\n"
-    exit 1
 fi
 
 # Display more detailed informations for each menu entry and hide an

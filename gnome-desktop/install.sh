@@ -50,7 +50,10 @@ fi
 # Games
 package-remove gnome-games aisleriot gdesklets tali gnome-chess xboard gnome-tetravex gnome-klotski gnome-nibbles hitori iagno gnome-mahjongg gnome-robots gnome-mines quadrapassel gnome-sudoku five-or-more swell-foop four-in-a-row lightsoff || retval=1
 # Cheese (webcam), Empathy (instant messaging), Hamster (calendar), Polari (IRC client)
-package-remove cheese empathy empathy-common hamster-applet polari telepathy || retval=1
+package-remove cheese || retval=1
+package-remove empathy empathy-common || retval=1
+package-remove hamster-applet || retval=1
+package-remove polari || retval=1
 # A la carte, not suited for GNOME Shell
 package-remove alacarte || retval=1
 # Note editor Bijiben
@@ -78,6 +81,15 @@ package-install meld nautilus-compare || retval=1
 package-install gedit || retval=1
 package-install file-roller || retval=1
 package-install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1
+
+# Install ATOM text editor
+echo -en "$UNKNOWN Downloading Atom..."
+if wget -O atom-amd64.deb https://atom.io/download/deb &> /dev/null && dpkg --install atom-amd64.deb &> /dev/null; then
+    echo -en "\r$OK Installation complete: Atom     \n"
+else
+    echo -en "\r$WARN Failed to install: Atom       \n"
+fi
+rm -f atom-amd64.deb
 
 # Copying script to /home/
 echo -en "$UNKNOWN Installing user gnomeconfig scripts..."

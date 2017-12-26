@@ -27,6 +27,9 @@ echo -en "\r$OK User configuration for texstudio installed    \n"
 # Installing Dia
 package-install dia || retval=1
 
+# Installing GNUPlot
+package-install gnuplot || retval=1
+
 # Installing PDF Split & Merge
 package-install pdfsam || retval=1
 
