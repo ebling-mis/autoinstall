@@ -1,10 +1,18 @@
 # /etc/apt/sources.list
 
-# Regular updates with source codes and unofficial packages
+# Regular updates
 deb http://ftp.fr.debian.org/debian/ stretch main contrib non-free
 deb-src http://ftp.fr.debian.org/debian/ stretch main
 
-# Security updates with source codes
+# Security updates
 deb http://security.debian.org/debian-security stretch/updates main contrib non-free
 deb-src http://security.debian.org/debian-security stretch/updates main
+
+# Volatile updates
+deb http://ftp.fr.debian.org/debian/ stretch-updates main contrib non-free
+deb-src http://ftp.fr.debian.org/debian/ stretch-updates main
+
+# Stretch backports
+deb http://ftp.fr.debian.org/debian stretch-backports main contrib non-free
+deb-src http://ftp.fr.debian.org/debian stretch-backports main
 

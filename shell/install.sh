@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Dependancies
-DEPENDENCIES="bash.bashrc"
+DEPENDENCIES="bash.bashrc .bashrc"
 
 # Load environment
 . env.sh || exit 1
@@ -18,8 +18,12 @@ echo -en "\r$OK Configuration completed: login message\n"
 # Configuring bash
 echo -en "$UNKNOWN Configuring bash..."
 cp bash.bashrc /etc/bash.bashrc &> /dev/null
+cp .bashrc /etc/skel/.bashrc &> /dev/null
 log "new bash configuration file installed"
 echo -en "\r$OK Configuration completed: bash\n"
+
+# Installing ruby
+package-install ruby ruby-nokogiri
 
 # Return value
 exit $retval

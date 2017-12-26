@@ -16,8 +16,6 @@ HostKey /etc/ssh/ssh_host_rsa_key       # RSA key for protocol 2
 #HostKey /etc/ssh/ssh_host_dsa_key       # DSA key for protocol 2
 #HostKey /etc/ssh/ssh_host_ecdsa_key     # ECDSA key for protocol 2
 #HostKey /etc/ssh/ssh_host_ed25519_key   # EdDSA key for protocol 2
-KeyRegenerationInterval 3600            # Lifetime of ephemeral version 1 server key
-ServerKeyBits 1024                      # Length of ephemeral version 1 server key
 # }
 
 # DAEMON {
@@ -34,13 +32,11 @@ LogLevel VERBOSE                        # Verbose log level to see authenticatio
 # }
 
 # AUTHENTICATION {
-UseLogin no                             # Don't use login(1) for interactive login sessions
 MaxAuthTries 2                          # Max number of authentication attemps per connection
 LoginGraceTime 30                       # Disconnect the user if it has not logged in immediately
 AllowGroups adm                         # Only allow users from a specific group to connect
 PermitRootLogin no                      # Disable root login
 StrictModes yes                         # Check chmod and ownership of the user’s files before accepting login
-RSAAuthentication yes                   # Pure RSA authentication (protocol 1)
 PubkeyAuthentication yes                # Authentication based on a public key
 AuthorizedKeysFile %h/.ssh/authorized_keys
 PasswordAuthentication yes              # Authentication based on a password
@@ -54,7 +50,6 @@ KerberosAuthentication no               # Authentication based on Kerberos
 GSSAPIAuthentication no                 # Authentication based on GSSAPI
 #GSSAPIKeyExchange no
 #GSSAPICleanupCredentials yes
-RhostsRSAAuthentication no              # Authentication based on rhosts (protocol 1)
 HostbasedAuthentication no              # Authentication based on rhosts (protocol 2)
 IgnoreRhosts yes                        # Don't read the user's ~/.rhosts and ~/.shosts fiiles
 #IgnoreUserKnownHosts yes                # Ignore the user's~/.ssh/known_hosts file during host-based authentication

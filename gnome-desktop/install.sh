@@ -50,7 +50,7 @@ fi
 # Games
 package-remove gnome-games aisleriot gdesklets tali gnome-chess xboard gnome-tetravex gnome-klotski gnome-nibbles hitori iagno gnome-mahjongg gnome-robots gnome-mines quadrapassel gnome-sudoku five-or-more swell-foop four-in-a-row lightsoff || retval=1
 # Cheese (webcam), Empathy (instant messaging), Hamster (calendar), Polari (IRC client)
-package-remove cheese empathy empathy-common gnome-contacts hamster-applet polari || retval=1
+package-remove cheese empathy empathy-common hamster-applet polari telepathy || retval=1
 # A la carte, not suited for GNOME Shell
 package-remove alacarte || retval=1
 # Note editor Bijiben
@@ -61,22 +61,17 @@ package-remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-
 package-remove vinagre vino || retval=1
 # Nettool (Network diagnostic for GNOME)
 package-remove gnome-nettool || retval=1
-# Seahorse (Passwords and Private keys)
-package-remove seahorse || retval=1
 # Logs viewers
 package-remove gnome-system-log gnome-logs || retval=1
 # Package manager (graphical)
 package-remove synaptic || retval=1
 # Transmission (Bittorrent client)
 package-remove transmission transmission-common transmission-gtk || retval=1
-# Evolution
-package-remove evolution evolution-common evolution-plugins || retval=1
 
 # Completing GNOME desktop installation
+package-install libnotify-bin || retval=1
 package-install gnome-control-center || retval=1
 package-install gnome-tweak-tool || retval=1
-package-install gnome-themes || retval=1
-package-install gnome-search-tool || retval=1
 package-install network-manager network-manager-gnome || retval=1
 package-install nautilus || retval=1
 package-install meld nautilus-compare || retval=1

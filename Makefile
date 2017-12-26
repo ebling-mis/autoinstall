@@ -44,17 +44,17 @@ common-install: security-install
 
 .PHONY: client-install
 client-install: common-install
-	@gnome-desktop/install.sh # critical
+	-@gnome-desktop/install.sh
 	-@java/install.sh
 	-@firefox/install.sh
 	-@latex/install.sh
 	-@spellchecker/install.sh
 	-@archives/install.sh
 	-@multimedia/install.sh
+	-@games/install.sh
 	-@git/install.sh
 	-@network-client/install.sh
 	-@firewall-client/install.sh
-	-@autolog/install.sh # post-install
 	-@./post-install.sh # post-install
 
 .PHONY: ssh-server-install
@@ -71,7 +71,6 @@ server-install: common-install
 	-@ssh-server/install.sh # must come after firewall-server & network-server
 	-@dhcp-server/install.sh # must come after firewall-server & network-server
 	-@dns-server/install.sh # must come after firewall-server
-	-@autolog/install.sh # post-install
 	-@./post-install.sh # post-install
 
 .PHONY: analyze-install

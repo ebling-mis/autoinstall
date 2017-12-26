@@ -76,6 +76,12 @@ function required-var {
 ###########################################################################
 # PACKAGE MANAGER INTERFACE
 
+function check-dependancy {
+    if ! which $1 &> /dev/null; then
+        echo -en "$FAIL Missing dependancy: $1\n"
+        exit 1
+    fi
+}
 function package-cache-clean {
     # Empty the package manager cache, to avoid errors with large downloads
     apt-get -y autoclean &> /dev/null
@@ -151,11 +157,13 @@ function package-install {
     echo -en "$UNKNOWN Downloading $1..."
 
     # Check if the required packages are know to apt
-    if ! apt-cache show $* &> /dev/null; then
-        log "error: no package with the name: $*"
-        echo -en "\r$FAIL No package with the name: $1\n"
-        return 1
-    fi
+    for package in "$@"; do
+        if ! apt-cache show $package &> /dev/null; then
+            log "error: no package with the name: $package"
+            echo -en "\r$FAIL No package with the name: $package (required by $1)\n"
+            return 1
+        fi
+    done
 
     package-cache-clean
 
@@ -209,11 +217,12 @@ function package-remove {
     echo -en "$UNKNOWN Removing $1..."
 
     # Check if the required packages are know to apt
-    if ! apt-cache show $* &> /dev/null; then
-        log "error: no package with the name: $*"
-        echo -en "\r$FAIL No package with the name: $1\n"
-        return 1
-    fi
+    for package in "$@"; do
+        if ! apt-cache show $package &> /dev/null; then
+            log "warning: no package with the name: $package"
+            echo -en "\r$WARN No package with the name: $package\n"
+        fi
+    done
 
     # Proceed with uninstallation
     if apt-get -y -q purge $* &> /dev/null; then

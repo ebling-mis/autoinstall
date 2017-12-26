@@ -6,6 +6,17 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
+# Checking prerequisites
+check-dependancy echo
+check-dependancy bc
+check-dependancy git
+check-dependancy sed
+check-dependancy awk
+check-dependancy grep
+check-dependancy cat
+check-dependancy ping
+check-dependancy /sbin/ip
+
 # Checking log file
 echo -en "$UNKNOWN Checking log file..."
 if ! [ -z $logfile ] && echo "" >> "$logfile" &> /dev/null; then
@@ -136,11 +147,11 @@ fi
 if ! [ "$check_compatibility" = "false" ]; then
     # For now only Debian is supported
     if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
-        log "Linux distribution detected: ${LINUX_DISTR}"
-        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR}\n"
+        log "Linux distribution detected: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}"
+        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}\n"
     else
-        log "error: unsupported Linux distribution: ${LINUX_DISTR}"
-        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR}!\n"
+        log "error: unsupported Linux distribution: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}"
+        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR} ${LINUX_DISTR_VERSION}!\n"
         exit 1
     fi
 else

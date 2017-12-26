@@ -25,7 +25,7 @@ gsettings set org.gnome.nautilus.preferences always-use-location-entry true &> /
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences confirm-trash true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gtk.Settings.FileChooser sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
 # Largeur du panneau de gauche dans l'explorateur
 gsettings set org.gnome.nautilus.window-state sidebar-width 190 &> /dev/null || echo -e "WARN: $LINENO"
@@ -80,7 +80,6 @@ gsettings set org.gnome.gedit.preferences.print print-syntax-highlighting false 
 # Configuring EOG (Photo Browser)
 gsettings set org.gnome.eog.view transparency 'background' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.eog.view background-color 'rgb(0,0,0)' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.eog.ui toolbar false &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.eog.ui sidebar false &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.eog.ui statusbar false &> /dev/null || echo -e "WARN: $LINENO"
 

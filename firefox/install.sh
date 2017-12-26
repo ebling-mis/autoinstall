@@ -21,8 +21,7 @@ if package-install flashplugin-nonfree; then
         echo -en "\r$OK Update completed: flashplugin-nonfree\n"
     else
         log "error: failed to update flash plugin"
-        echo -en "\r$FAIL Failed to update flash plugin!\n"
-        retval=1
+        echo -en "\r$WARN Failed to update flash plugin!\n"
     fi
 else
     retval=1

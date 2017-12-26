@@ -6,18 +6,6 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
-# Reconfiguring the system clock
-if [ -f /etc/adjtime ]; then
-    echo -en "$UNKNOWN Reconfiguring the system clock..."
-    sed -i 's?UTC?LOCAL?g' /etc/adjtime
-    log "system time ajusted to local"
-    echo -en "\r$OK System time adjusted to LOCAL      \n"
-else
-    log "warning: no /etc/adjtime file, system default configuration kept"
-    echo -en "\r$WARN system clock default configuration kept\n"
-    retval=1
-fi
-
 # Installing ntp-client
 if package-install ntp; then
     # NTP default configuration is only a client one

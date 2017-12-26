@@ -1,0 +1,11 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=Minecraft
+Comment=Play Minecraft
+X-GNOME-FullName=Minecraft
+Exec=java -jar /opt/minecraft/Minecraft.jar
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=/opt/minecraft/minecraft256.png
+Categories=Games;
