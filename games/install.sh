@@ -36,10 +36,8 @@ if [ "$install_games" = "true" ]; then
 
     # Install MCedit prerequisites
     package-install python-pygame python-opengl python-yaml python-numpy python-xlib || retval=1
-    umask 0022 # temporarily set umask to 022
     easy_install ftputil &> /dev/null
     log "installed ftputil"
-    umask 0027
 
     echo -en "$UNKNOWN Installing package mcedit-unified..."
     mkdir -p /opt/mcedit-unified

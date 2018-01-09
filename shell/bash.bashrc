@@ -52,6 +52,14 @@ i_white="\033[0;97m"
 b_white="\033[1;37m"
 c_reset="\033[0m"
 
+function is_root {
+    if [ `id -u` -eq 0 ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
 # Convert CRLF to LF in a file (for Git purpose mainly, if dos2unix is not installed)
 function crlf2lf {
     if [ $# -ne 1 ]; then
@@ -113,7 +121,7 @@ function parse_git_branch {
 function prompt_func() {
     local previous_return_value=$?
     # Use a different color for root
-    if [ "`id -u`" -eq 0 ]; then
+    if is_root; then
         local username="\[${b_blue}\]\u"
         # Disable commands history, may be usefull for hackers
         export HISTFILE=/dev/null
@@ -140,8 +148,13 @@ PROMPT_COMMAND=prompt_func
 # Colored GCC warnings and errors (see /etc/skel/.bashrc)
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
-# Prevent other users to read new files
-umask 027
+# Set umask and remove root history file
+if is_root; then
+    umask 022
+    rm -f /root/.bash_history
+else
+    umask 027
+fi
 
 # Enable bash completion in interactive shells
 if ! shopt -oq posix; then
@@ -169,7 +182,3 @@ if [ -x /usr/lib/command-not-found -o -x /usr/share/command-not-found/command-no
     }
 fi
 
-# Remove root bash history file
-if [ "`id -u`" -eq 0 ]; then
-    rm -f /root/.bash_history
-fi
