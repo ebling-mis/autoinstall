@@ -14,7 +14,7 @@ package-install vlc || retval=1
 if [ $(grep -ic videolan /etc/apt/sources.list) -eq 0 ]; then
     log "updating APT sources.list with VideoLAN repository"
     echo -en "# VideoLAN repository, required to read DVD\ndeb http://download.videolan.org/pub/debian/stable/ /\n\n" >> /etc/apt/sources.list
-    wget --max-redirect=0 -O /etc/apt/trusted.gpg.d/videolan.gpg http://download.videolan.org/pub/debian/videolan-apt.asc &> /dev/null
+    wget --max-redirect=0 -O /etc/apt/trusted.gpg.d/videolan.asc http://download.videolan.org/pub/debian/videolan-apt.asc &> /dev/null
     package-update
 fi
 package-install libdvdcss2
