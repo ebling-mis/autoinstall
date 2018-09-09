@@ -20,7 +20,7 @@ else
 fi
 
 # Installing the french version of manpages
-package-install manpages-fr manpages-fr-extra manpages-fr-dev || retval=1
+package-install manpages-fr manpages-fr-dev || retval=1
 
 # Return value
 exit $retval
