@@ -30,9 +30,6 @@ package-install dia || retval=1
 # Installing GNUPlot
 package-install gnuplot || retval=1
 
-# Installing PDF Split & Merge
-package-install pdfsam || retval=1
-
 # Installing Poppler utils
 package-install poppler-utils || retval=1
 
