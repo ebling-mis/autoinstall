@@ -3,37 +3,23 @@
 # Configuration script for GNOME
 # Use 'gsettings list-recursively' to show a list of commands
 
-gsettings set org.gnome.system.location enabled false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.background show-desktop-icons false &> /dev/null || echo -e "WARN: $LINENO"
+
+gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'fr+latin9')]" &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.interface clock-format '24h' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.interface clock-show-date true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.interface clock-show-seconds false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.interface enable-animations true &> /dev/null || echo -e "WARN: $LINENO"
 
 gsettings set org.gnome.desktop.media-handling automount-open false &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.media-handling automount false &> /dev/null || echo -e "WARN: $LINENO"
-
+gsettings set org.gnome.desktop.notifications show-banners false &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy remove-old-temp-files true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy old-files-age 14 &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy remove-old-trash-files true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy recent-files-max-age 14 &> /dev/null || echo -e "WARN: $LINENO"
-
-gsettings set org.gnome.desktop.background show-desktop-icons false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop home-icon-name 'Dossier personnel' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop home-icon-visible true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop trash-icon-name 'Corbeille' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop trash-icon-visible true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop network-icon-name 'Réseau' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop network-icon-visible false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.desktop volumes-visible true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences always-use-location-entry true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences confirm-trash true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences automatic-decompression false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gtk.Settings.FileChooser sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
-# Largeur du panneau de gauche dans l'explorateur
-gsettings set org.gnome.nautilus.window-state sidebar-width 190 &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.window-state start-with-location-bar true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.nautilus.window-state start-with-sidebar true &> /dev/null || echo -e "WARN: $LINENO"
-
-gsettings set org.gnome.desktop.notifications show-banners false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.desktop.session idle-delay 300 &> /dev/null || echo -e "WARN: $LINENO"
 
 gsettings set org.gnome.desktop.wm.preferences action-double-click-titlebar 'toggle-maximize' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.wm.preferences action-right-click-titlebar 'menu' &> /dev/null || echo -e "WARN: $LINENO"
@@ -41,28 +27,12 @@ gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize
 gsettings set org.gnome.desktop.wm.preferences theme 'Adwaita' &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.wm.preferences titlebar-uses-system-font false &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Cantarell Bold 11' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.session idle-delay 300 &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.interface clock-format '24h' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.interface clock-show-date true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.interface clock-show-seconds false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.interface enable-animations true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'fr+latin9')]" &> /dev/null || echo -e "WARN: $LINENO"
 
-gsettings set org.gnome.settings-daemon.peripherals.touchpad touchpad-enabled true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.touchpad tap-to-click true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.touchpad natural-scroll false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.touchpad horiz-scroll-enabled true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.touchpad disable-while-typing false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.keyboard remember-numlock-state true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.keyboard numlock-state 'on' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.plugins.power critical-battery-action 'hibernate' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.plugins.power button-power 'nothing' &> /dev/null || echo -e "WARN: $LINENO"
-
-gsettings set org.gnome.login-screen disable-user-list true &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.login-screen enable-smartcard-authentication false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.login-screen enable-fingerprint-authentication false &> /dev/null || echo -e "WARN: $LINENO"
+# Configuring EOG (Photo Browser)
+gsettings set org.gnome.eog.view transparency 'background' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.eog.view background-color 'rgb(0,0,0)' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.eog.ui sidebar false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.eog.ui statusbar false &> /dev/null || echo -e "WARN: $LINENO"
 
 gsettings set org.gnome.gedit.preferences.editor auto-indent true &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.editor auto-save false &> /dev/null || echo -e "WARN: $LINENO"
@@ -78,11 +48,45 @@ gsettings set org.gnome.gedit.preferences.editor display-right-margin true &> /d
 gsettings set org.gnome.gedit.preferences.print print-line-numbers 1 &> /dev/null || echo -e "WARN: $LINENO"
 gsettings set org.gnome.gedit.preferences.print print-syntax-highlighting false &> /dev/null || echo -e "WARN: $LINENO"
 
-# Configuring EOG (Photo Browser)
-gsettings set org.gnome.eog.view transparency 'background' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.eog.view background-color 'rgb(0,0,0)' &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.eog.ui sidebar false &> /dev/null || echo -e "WARN: $LINENO"
-gsettings set org.gnome.eog.ui statusbar false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.login-screen disable-user-list true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.login-screen enable-smartcard-authentication false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.login-screen enable-fingerprint-authentication false &> /dev/null || echo -e "WARN: $LINENO"
+
+gsettings set org.gnome.nautilus.desktop home-icon-name 'Dossier personnel' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.desktop home-icon-visible true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.desktop trash-icon-name 'Corbeille' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.desktop trash-icon-visible true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.desktop network-icon-name 'Réseau' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.desktop network-icon-visible false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.desktop volumes-visible true &> /dev/null || echo -e "WARN: $LINENO"
+
+gsettings set org.gnome.nautilus.preferences always-use-location-entry true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences confirm-trash true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences automatic-decompression false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gtk.Settings.FileChooser sort-directories-first true &> /dev/null || echo -e "WARN: $LINENO"
+# Largeur du panneau de gauche dans l'explorateur
+gsettings set org.gnome.nautilus.window-state sidebar-width 190 &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.window-state start-with-location-bar true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.nautilus.window-state start-with-sidebar true &> /dev/null || echo -e "WARN: $LINENO"
+
+gsettings set org.gnome.settings-daemon.peripherals.touchpad touchpad-enabled true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.peripherals.touchpad tap-to-click true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.peripherals.touchpad natural-scroll false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.peripherals.touchpad horiz-scroll-enabled true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.peripherals.touchpad disable-while-typing false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.peripherals.keyboard remember-numlock-state true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.peripherals.keyboard numlock-state 'on' &> /dev/null || echo -e "WARN: $LINENO"
+xrandr -o normal # fix screen orientation
+gsettings set org.gnome.settings-daemon.peripherals.touchscreen orientation-lock true &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.plugins.orientation active false &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.plugins.power critical-battery-action 'hibernate' &> /dev/null || echo -e "WARN: $LINENO"
+gsettings set org.gnome.settings-daemon.plugins.power button-power 'nothing' &> /dev/null || echo -e "WARN: $LINENO"
+
+gsettings set org.gnome.system.location enabled false &> /dev/null || echo -e "WARN: $LINENO"
 
 # Colors for the Terminal
 gsettings set org.gtk.Settings.ColorChooser selected-color "(true, 0.93333333333333335, 0.93333333333333335, 0.92549019607843142, 1.0)" &> /dev/null || echo -e "WARN: $LINENO"
