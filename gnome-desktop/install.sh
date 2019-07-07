@@ -71,6 +71,8 @@ package-remove synaptic || retval=1
 package-remove transmission transmission-common transmission-gtk || retval=1
 # Gnome Weather
 package-remove gnome-weather || retval=1
+# Gnome TODO
+package-remove gnome-todo || retval=1
 
 # Completing GNOME desktop installation
 package-install libnotify-bin || retval=1
