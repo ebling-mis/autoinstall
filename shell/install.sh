@@ -23,7 +23,7 @@ log "new bash configuration file installed"
 echo -en "\r$OK Configuration completed: bash\n"
 
 # Installing ruby & dependancies
-libstd=$(apt-cache search libstdc++ | grep 'libstdc++-.*-dev ' | sort | tail -n 1 | awk '{print $1}')
+libstd=$(apt-cache search -n ^libstdc\\+\\+-.*-dev$ | sort -V | tail -n 1 | awk '{print $1}')
 package-install ruby ruby-dev ruby-bundler gcc g++ $libstd zlib1g-dev
 
 # Return value
