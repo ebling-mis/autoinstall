@@ -26,10 +26,16 @@ if [ "$install_games" = "true" ]; then
 
     # Install Minecraft Mapcrafter
     if [ $(grep -ic mapcrafter /etc/apt/sources.list) -eq 0 ]; then
-        log "updating APT sources.list with mapcrafter repository"
+        echo -en "$UNKNOWN Adding Mapcrafter repository to sources.list..."
+        log "updating APT sources.list with Mapcrafter repository"
         echo -en "# Minecraft Mapcrafter\ndeb http://packages.mapcrafter.org/debian $(lsb_release -sc) main\n\n" >> /etc/apt/sources.list
-        wget --max-redirect=0 -O /etc/apt/trusted.gpg.d/mapcrafter.gpg https://packages.mapcrafter.org/debian/keyring.gpg &> /dev/null
-        package-update
+        if ! wget --max-redirect=0 -O - https://packages.mapcrafter.org/debian/keyring.gpg 2> /dev/null | apt-key add - &> /dev/null; then
+            log "error: cannot add Mapcrafter key to APT"
+            echo -en "\r$FAIL Failed to add Mapcrafter repository to sources.list!\n"
+        else
+            package-update
+            echo -en "\r$OK Mapcrafter repository now part of APT sources.list     \n"
+        fi
     fi
     package-install mapcrafter
 

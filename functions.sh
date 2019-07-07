@@ -109,7 +109,7 @@ function package-upgrade {
         if apt-get -y -q upgrade --download-only &> /dev/null; then
             log "package updates download completed"
         else
-            echo -en "\r$ERROR Failed to download $nb_update package updates!            \n"
+            echo -en "\r$FAIL Failed to download $nb_update package updates!            \n"
             log "error: package updates download failed"
             return 1
         fi
