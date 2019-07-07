@@ -45,6 +45,9 @@ package-remove shotwell shotwell-common || retval=1
 package-install gimp || retval=1
 package-install feh || retval=1
 
+# Install Hugin (to build panoramas)
+package-install hugin || retval=1
+
 # Return value
 exit $retval
 
