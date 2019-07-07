@@ -9,9 +9,6 @@ DEPENDENCIES=""
 # Update Firefox ESR installation
 package-install firefox-esr firefox-esr-l10n-fr || retval=1
 
-# Installing Java plugin
-package-install icedtea-plugin || retval=1
-
 # Return value
 exit $retval
 
