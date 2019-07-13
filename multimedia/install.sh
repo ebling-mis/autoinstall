@@ -45,6 +45,21 @@ package-remove shotwell shotwell-common || retval=1
 package-install gimp || retval=1
 package-install feh || retval=1
 
+# Install & configure ImageMagick
+if package-install imagemagick; then
+    echo -en "$UNKNOWN Configuring imagemagick..."
+    POLICY_FILE="/etc/ImageMagick-6/policy.xml"
+    sed -i 's/\(.*policy domain="resource" name="memory" value="\).*\(".*\)/\11GiB\2/g' $POLICY_FILE
+    sed -i 's/\(.*policy domain="resource" name="map" value="\).*\(".*\)/\12GiB\2/g' $POLICY_FILE
+    sed -i 's/\(.*policy domain="resource" name="width" value="\).*\(".*\)/\164KP\2/g' $POLICY_FILE
+    sed -i 's/\(.*policy domain="resource" name="height" value="\).*\(".*\)/\164KP\2/g' $POLICY_FILE
+    sed -i 's/\(.*policy domain="resource" name="area" value="\).*\(".*\)/\1512MP\2/g' $POLICY_FILE
+    sed -i 's/\(.*policy domain="resource" name="disk" value="\).*\(".*\)/\14GiB\2/g' $POLICY_FILE
+    echo -en "\r$OK Package configuration completed: imagemagick\n"
+else
+    retval=1
+fi
+
 # Install Hugin (to build panoramas)
 package-install hugin || retval=1
 
