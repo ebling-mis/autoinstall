@@ -13,8 +13,6 @@ alias ls='ls --classify --tabsize=0 --literal --color=auto --show-control-chars 
 alias ll='ls -l'
 alias grep='grep --color=auto'
 alias less='less -R'
-alias halt='poweroff'
-alias search='find . -type f -exec grep -il "$1" {} \;'
 alias cleantmp='find . -name '*~' -delete'
 
 # Configure most as man-pager if it is installed
@@ -123,8 +121,8 @@ function prompt_func() {
     # Use a different color for root
     if is_root; then
         local username="\[${b_blue}\]\u"
-        # Disable commands history, may be usefull for hackers
-        export HISTFILE=/dev/null
+        # Don't store command history to disk, may be usefull for hackers
+        export HISTFILESIZE=0
     else
         local username="\[${b_red}\]\u"
     fi
@@ -148,10 +146,15 @@ PROMPT_COMMAND=prompt_func
 # Colored GCC warnings and errors (see /etc/skel/.bashrc)
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
-# Set umask and remove root history file
+# Commands history
+HISTCONTROL=ignoreboth
+shopt -s histappend
+HISTSIZE=1000
+HISTFILESIZE=1000
+
+# Set umask
 if is_root; then
     umask 022
-    rm -f /root/.bash_history
 else
     umask 027
 fi

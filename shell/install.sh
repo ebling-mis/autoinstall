@@ -19,6 +19,12 @@ echo -en "\r$OK Configuration completed: login message\n"
 echo -en "$UNKNOWN Configuring bash..."
 cp bash.bashrc /etc/bash.bashrc &> /dev/null
 cp .bashrc /etc/skel/.bashrc &> /dev/null
+for user in `ls /home`; do
+    if [ -f "/home/$user/.bashrc" ]; then
+        cp .bashrc /home/$user/.bashrc
+    fi
+done
+cp .bashrc /root/.bashrc
 log "new bash configuration file installed"
 echo -en "\r$OK Configuration completed: bash\n"
 
