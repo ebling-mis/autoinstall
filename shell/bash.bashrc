@@ -8,6 +8,9 @@
 # update the values of LINES and COLUMNS.
 shopt -s checkwinsize
 
+# Path
+export PATH=/sbin:/usr/sbin:/usr/local/sbin:$PATH
+
 # Aliases
 alias ls='ls --classify --tabsize=0 --literal --color=auto --show-control-chars --human-readable --group-directories-first'
 alias ll='ls -l'
