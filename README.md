@@ -9,8 +9,8 @@ the software setup.
 
 Currently supported versions include:
 
-  * Debian 8 _(Jessie)_
   * Debian 9 _(Stretch)_
+  * Debian 10 _(Buster)_
   * Raspbian (partially)
 
 
