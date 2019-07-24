@@ -26,6 +26,7 @@ INFO="[\033[0;36mINFO\033[0m]"
 # Return value
 retval=0
 
+export PATH=/sbin:/usr/sbin:/usr/local/sbin:$PATH
 
 # We change directory
 ROOT=$PWD
