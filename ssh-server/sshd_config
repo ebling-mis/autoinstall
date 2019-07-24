@@ -19,7 +19,6 @@ HostKey /etc/ssh/ssh_host_rsa_key       # RSA key for protocol 2
 # }
 
 # DAEMON {
-UsePrivilegeSeparation sandbox          # Try to do as much as possible as sshd user, not root
 MaxStartups 2:30:10                     # Max number of concurrent unauthenticated connections
 TCPKeepAlive yes                        # Send keepalive messages to limit ressource consumption
 ClientAliveInterval 300                 # Automatically disconnect pending connections

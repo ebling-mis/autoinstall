@@ -9,8 +9,8 @@ the software setup.
 
 Currently supported versions include:
 
-  * Debian 8 _(Jessie)_
   * Debian 9 _(Stretch)_
+  * Debian 10 _(Buster)_
   * Raspbian (partially)
 
 
@@ -30,9 +30,11 @@ After the installation of the base system using official images, one need to
 install a few depedancies by hand before downloading the AutoInstall itself:
 
  * _git_ to clone this repository and manage AutoInstall automatic updates,
+ * _lsb_release_ to allow the AutoInstall to identify the Linux distribution
+   installed,
  * _make_ to launch the AutoInstall.
 
-> apt-get -y install git make
+> apt-get -y install git lsb-release make
 >
 > git clone https://bitbucket.org/linuxtools/autoinstall.git
 
