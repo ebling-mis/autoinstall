@@ -86,7 +86,8 @@ fi
 # Ex: execute as a normal user the bash command `:(){ :|:&};:`
 # If no limit in the number of processes is set, the system freezes!
 echo -en "$UNKNOWN Defining some resource limits to users..."
-cp limits.conf /etc/security/limits.conf &> /dev/null
+export MAX_USABLE_RAM=$(cat /proc/meminfo | grep MemTotal | awk '{printf "%d\n", $2*0.75}')
+envsubst < limits.conf > /etc/security/limits.conf
 log "new limits.conf file copied to /etc/security/limits.conf"
 if sed -i 's?^# \(.*pam_limits.so\)$?\1?1' /etc/pam.d/login; then
     log "limits.conf file activated in /etc/pam.d/login"
