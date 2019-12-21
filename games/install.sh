@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Dependancies
-DEPENDENCIES="minecraft.desktop Minecraft.jar minecraft256.png mcedit-unified.desktop mcedit-unified256.png"
+DEPENDENCIES="minecraft.desktop launcher.jar minecraft256.png mcedit-unified.desktop mcedit-unified256.png"
 
 # Load environment
 . env.sh || exit 1
@@ -13,7 +13,7 @@ if [ "$install_games" = "true" ]; then
     chown root:root /opt/minecraft
     chmod a+rx /opt/minecraft
 
-    cp Minecraft.jar /opt/minecraft/
+    cp launcher.jar /opt/minecraft/
     cp minecraft256.png /opt/minecraft/
     chown root:root /opt/minecraft/*
     chmod a+r /opt/minecraft/*
