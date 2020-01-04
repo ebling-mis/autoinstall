@@ -1,8 +1,9 @@
 # /etc/ssh/sshd_config
 # Configuration file for the OpenSSH server. See the sshd_config(5) manpage
 # for details.
-# Some security advices are given in this tutorial:
-# http://www.cyberciti.biz/tips/linux-unix-bsd-openssh-server-best-practices.html
+# Some security advices are given in the following tutorials:
+#  * https://debian-administration.org/article/455/Secure_SSH
+#  * http://www.cyberciti.biz/tips/linux-unix-bsd-openssh-server-best-practices.html
 
 # NETWORK {
 Port 22                                 # What port we listen for
@@ -38,7 +39,7 @@ PermitRootLogin no                      # Disable root login
 StrictModes yes                         # Check chmod and ownership of the user’s files before accepting login
 PubkeyAuthentication yes                # Authentication based on a public key
 AuthorizedKeysFile %h/.ssh/authorized_keys
-PasswordAuthentication yes              # Authentication based on a password
+PasswordAuthentication no               # Authentication based on a password
 PermitEmptyPasswords no
 ChallengeResponseAuthentication no      # Authentication based on challenge-response, disabled because of issues with PAM modules
 KbdInteractiveAuthentication no         # Keybord-interactive authentication, same value as ChallengeResponseAuthentication
