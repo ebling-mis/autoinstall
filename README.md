@@ -62,6 +62,7 @@ targets (run _make_ to see a list of all of them):
 
  * _make client-install_ will install a client as described above
  * _make server-install_ will install a rooter/server as described above
+   (deprecated, will be removed in the next major release)
  * _make pre-install_ will update the autoinstall scripts and check that your
    computer is ready to proceed with the automatic installation, without actually
    launching it
