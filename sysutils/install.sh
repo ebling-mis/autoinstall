@@ -6,6 +6,9 @@ DEPENDENCIES=""
 # Load environment
 . env.sh || exit 1
 
+# Installing curl
+package-install curl || retval=1
+
 # Installing htop
 package-install htop || retval=1
 

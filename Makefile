@@ -71,6 +71,7 @@ server-install: common-install
 	-@ssh-server/install.sh # must come after firewall-server & network-server
 	-@dhcp-server/install.sh # must come after firewall-server & network-server
 	-@dns-server/install.sh # must come after firewall-server
+	-@./deprecated.sh "the server-install"
 	-@./post-install.sh # post-install
 
 .PHONY: analyze-install
