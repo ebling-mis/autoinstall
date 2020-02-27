@@ -41,7 +41,7 @@ if [ -f /etc/init.d/firewall ]; then
         retval=1
     fi
 else
-    log "error: firewall is not configured, you must run this script *after* firewall-server or firewall-client!"
+    log "error: firewall is not configured, you must run this script *after* firewall-client!"
     echo -en "\r$FAIL Error: firewall is not configured!\n"
     retval=1
 fi

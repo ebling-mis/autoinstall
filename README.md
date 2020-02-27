@@ -61,8 +61,6 @@ The AutoInstall is invoked through a Makefile providing at least the following
 targets (run _make_ to see a list of all of them):
 
  * _make client-install_ will install a client as described above
- * _make server-install_ will install a rooter/server as described above
-   (deprecated, will be removed in the next major release)
  * _make pre-install_ will update the autoinstall scripts and check that your
    computer is ready to proceed with the automatic installation, without actually
    launching it
@@ -73,11 +71,9 @@ targets (run _make_ to see a list of all of them):
    after having installed and configured the common pieces of software (_vim_
    for example)
  * _make ssh-server-install_ will install and configure an SSH server on your
-   machine, assuming you have already proceeded with either a _client_
-   installation or a _server_ one before (otherwise it will fail)
+   machine, assuming you have already proceeded with a _client_ installation
  * _make analyze-install_ will check several parameters related to your kernel
-   and the daemons running after the installation process, this could be usefull
-   after having installed a _server_
+   and the daemons running after the installation process
  * _make update_ will look for system updates and new versions of configuration
    files and install them
  * _make firewall-update_ will allow the user to install a new version of the

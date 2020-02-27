@@ -13,7 +13,6 @@ default:
 	@echo "  - common-install    : to install basic software"
 	@echo "  - client-install    : to install and configure a client with GNOME Desktop"
 	@echo "  - ssh-server-install: to install an SSH server"
-	@echo "  - server-install    : to install a rooter with DHCP, DNS & SSH servers"
 	@echo "  - analyze-install   : to check running daemons and the kernel version"
 	@echo "  - update            : to look for and install system and config updates"
 	@echo "  - firewall-update   : to update the firewall (interactive)"
@@ -62,18 +61,6 @@ ssh-server-install: pre-install /etc/init.d/firewall
 	-@ssh-server/install.sh
 	-@./post-install.sh # post-install
 
-.PHONY: server-install
-server-install: common-install
-	-@network-server/install.sh
-	-@firewall-server/install.sh # must come after network-server
-	-@exim4/install.sh
-	-@logcheck/install.sh
-	-@ssh-server/install.sh # must come after firewall-server & network-server
-	-@dhcp-server/install.sh # must come after firewall-server & network-server
-	-@dns-server/install.sh # must come after firewall-server
-	-@./deprecated.sh "the server-install"
-	-@./post-install.sh # post-install
-
 .PHONY: analyze-install
 analyze-install: analyze-install.sh
 	-@./analyze-install.sh
@@ -92,7 +79,7 @@ update: $(CONFIGURATION)
 
 .PHONY: firewall-update
 firewall-update: /etc/init.d/firewall /usr/bin/vimdiff
-	@grep -q "FIREWALL_VERSION=client" /etc/init.d/firewall && firewall-client/update.sh || firewall-server/update.sh
+	@grep -q "FIREWALL_VERSION=client" /etc/init.d/firewall && firewall-client/update.sh || echo "Unsupported firewall version"
 
 $(CONFIGURATION): generate-conf.sh
 	@./generate-conf.sh "$(CONFIGURATION)"
