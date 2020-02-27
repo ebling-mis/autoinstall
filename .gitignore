@@ -2,5 +2,5 @@
 *.swp
 *.old
 *.log
-*.conf
 *.lock
+autoinstall.conf

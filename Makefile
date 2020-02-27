@@ -15,7 +15,6 @@ default:
 	@echo "  - ssh-server-install: to install an SSH server"
 	@echo "  - analyze-install   : to check running daemons and the kernel version"
 	@echo "  - update            : to look for and install system and config updates"
-	@echo "  - firewall-update   : to update the firewall (interactive)"
 	@echo "  - $(CONFIGURATION)  : to generate a default configuration file"
 
 .PHONY: pre-install
@@ -76,10 +75,6 @@ update: $(CONFIGURATION)
 	-@apt/update.sh
 	-@firefox/update.sh
 	-@./post-install.sh --update # post-install
-
-.PHONY: firewall-update
-firewall-update: /etc/init.d/firewall /usr/bin/vimdiff
-	@grep -q "FIREWALL_VERSION=client" /etc/init.d/firewall && firewall-client/update.sh || echo "Unsupported firewall version"
 
 $(CONFIGURATION): generate-conf.sh
 	@./generate-conf.sh "$(CONFIGURATION)"

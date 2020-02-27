@@ -24,27 +24,7 @@ else
     retval=1
 fi
 
-# Open ports in firewall
-# This is target-independant, since the ssh lines are present both
-# in firewall-server and firewall-client (no need to install a rooter
-# to have an SSH-server)
-echo -en "$UNKNOWN Reconfiguring firewall..."
-if [ -f /etc/init.d/firewall ]; then
-    # Uncomment the lines related to ssh in /etc/init.d/firewall
-    sed -i -e 's/\(.*\)#\(.* --dport ssh .*\)/\1\2/g' /etc/init.d/firewall
-    if systemctl restart firewall.service &> /dev/null; then
-        log "firewall configuration successfully updated"
-        echo -en "\r$OK Successfully reconfigured firewall\n"
-    else
-        log "error: failed to reload firewall"
-        echo -en "\r$FAIL Failed to reload firewall!\n"
-        retval=1
-    fi
-else
-    log "error: firewall is not configured, you must run this script *after* firewall-client!"
-    echo -en "\r$FAIL Error: firewall is not configured!\n"
-    retval=1
-fi
+# Port 22 is already open in firewall (see nftables configuration)
 
 # Installing knockd
 package-install knockd || exit 1

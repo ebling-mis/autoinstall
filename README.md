@@ -76,10 +76,6 @@ targets (run _make_ to see a list of all of them):
    and the daemons running after the installation process
  * _make update_ will look for system updates and new versions of configuration
    files and install them
- * _make firewall-update_ will allow the user to install a new version of the
-   firewall ; this target has to be launched after the _make update_ command
-   since it uses it to get the latest version of the firewall scripts (because
-   of the variability of the firewall, a non-interactive update is not possible)
  * _make autoinstall.conf_ will generate a default configuration file for the
    AutoInstall
 
