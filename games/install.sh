@@ -8,7 +8,7 @@ DEPENDENCIES="minecraft.desktop launcher.jar minecraft256.png mcedit-unified.des
 
 if [ "$install_games" = "true" ]; then
     # Install Minecraft
-    echo -en "$UNKNOWN Installing package minecraft..."
+    start_doing "Installing package minecraft"
     mkdir -p /opt/minecraft
     chown root:root /opt/minecraft
     chmod a+rx /opt/minecraft
@@ -21,20 +21,20 @@ if [ "$install_games" = "true" ]; then
     cp minecraft.desktop /usr/share/applications/
     chown root:root /usr/share/applications/minecraft.desktop
     chmod a+r /usr/share/applications/minecraft.desktop
-    echo -en "\r$OK Package installation completed: minecraft\n"
+    finished_doing "$OK" "Package installation completed: minecraft"
 
 
     # Install Minecraft Mapcrafter
     if [ $(grep -ic mapcrafter /etc/apt/sources.list) -eq 0 ]; then
-        echo -en "$UNKNOWN Adding Mapcrafter repository to sources.list..."
+        start_doing "Adding Mapcrafter repository to sources.list"
         log "updating APT sources.list with Mapcrafter repository"
         echo -en "# Minecraft Mapcrafter\ndeb http://packages.mapcrafter.org/debian $(lsb_release -sc) main\n\n" >> /etc/apt/sources.list
         if ! wget --max-redirect=0 -O - https://packages.mapcrafter.org/debian/keyring.gpg 2> /dev/null | apt-key add - &> /dev/null; then
             log "error: cannot add Mapcrafter key to APT"
-            echo -en "\r$FAIL Failed to add Mapcrafter repository to sources.list!\n"
+            finished_doing "$FAIL" "Failed to add Mapcrafter repository to sources.list!"
         else
             package-update
-            echo -en "\r$OK Mapcrafter repository now part of APT sources.list     \n"
+            finished_doing "$OK" "Mapcrafter repository now part of APT sources.list"
         fi
     fi
     package-install mapcrafter
@@ -45,7 +45,7 @@ if [ "$install_games" = "true" ]; then
     easy_install ftputil &> /dev/null
     log "installed ftputil"
 
-    echo -en "$UNKNOWN Installing package mcedit-unified..."
+    start_doing "Installing package mcedit-unified"
     mkdir -p /opt/mcedit-unified
     git clone https://github.com/Khroki/MCEdit-Unified /opt/mcedit-unified &> /dev/null
     cp mcedit-unified256.png /opt/mcedit-unified/
@@ -55,7 +55,7 @@ if [ "$install_games" = "true" ]; then
     cp mcedit-unified.desktop /usr/share/applications/
     chown root:root /usr/share/applications/mcedit-unified.desktop
     chmod a+r /usr/share/applications/mcedit-unified.desktop
-    echo -en "\r$OK Package installation completed: mcedit-unified\n"
+    finished_doing "$OK" "Package installation completed: mcedit-unified"
 fi
 
 # Return value

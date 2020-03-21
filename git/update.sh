@@ -7,14 +7,14 @@ DEPENDENCIES="gitconfig"
 . env.sh || exit 1
 
 # Reconfiguring git
-echo -en "$UNKNOWN Updating git configuration..."
+start_doing "Updating git configuration"
 if ! diff gitconfig /etc/gitconfig &> /dev/null; then
     cp gitconfig /etc/gitconfig
     log "git configuration updated"
-    echo -en "\r$OK Configuration updated: git   \n"
+    finished_doing "$OK" "Configuration updated: git"
 else
     log "git configuration up-to-date, nothing to do"
-    echo -en "\r$OK Nothing to do for: git       \n"
+    finished_doing "$OK" "Nothing to do for: git"
 fi
 
 # Return value

@@ -7,15 +7,15 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Checking locales parameters (language, encoding)
-echo -en "$UNKNOWN Reconfiguring locales..."
+start_doing "Reconfiguring locales"
 echo "locales locales/locales_to_be_generated multiselect fr_FR.UTF-8 UTF-8" | debconf-set-selections &> /dev/null
 echo "locales locales/default_environment_locale select fr_FR.UTF-8" | debconf-set-selections &> /dev/null
 if dpkg-reconfigure locales -f noninteractive &> /dev/null; then
     log "successfully reconfigured locales to fr_FR.UTF-8"
-    echo -en "\r$OK Successfully reconfigured locales to fr_FR.UTF-8\n"
+    finished_doing "$OK" "Successfully reconfigured locales to fr_FR.UTF-8"
 else
     log "error: failed to reconfigure locales, you will need to run 'dpkg-reconfigure locales' manually"
-    echo "\r$FAIL Failed to reconfigure locales, see log file for details!\n"
+    finished_doing "$FAIL" "Failed to reconfigure locales, see log file for details!"
     retval=1
 fi
 

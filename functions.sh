@@ -38,6 +38,18 @@ function logtmpfile {
     fi
 }
 
+# Display lines to the terminal
+# http://ascii-table.com/ansi-escape-sequences.php
+function start_doing {
+    printf "\033[s${UNKNOWN} ${1}..."
+}
+function continue_doing {
+    printf "\033[u\033[K${UNKNOWN} ${1}..."
+}
+function finished_doing {
+    printf "\033[u\033[K${1} ${2}\n"
+}
+
 ###########################################################################
 # INTER-SCRIPTS COMMUNICATION through .autoinstall.lock file
 
@@ -78,7 +90,7 @@ function required-var {
 
 function check-dependancy {
     if ! which $1 &> /dev/null; then
-        echo -en "$FAIL Missing dependancy: $1\n"
+        finished_doing "$FAIL" "Missing dependancy: $1"
         exit 1
     fi
 }
@@ -93,7 +105,7 @@ function package-update {
 }
 function package-upgrade {
     log "packages update request"
-    echo -en "$UNKNOWN Looking for package updates..."
+    start_doing "Looking for package updates"
     package-update
 
     # Saving and formatting the package upgrades list into the log file
@@ -103,30 +115,30 @@ function package-upgrade {
     if [ $nb_update -gt 0 ]; then
         log "system updates available ($nb_update):"
         logtmpfile $TMP_FILE
-        echo -en "\r$UNKNOWN Downloading $nb_update package updates..."
+        continue_doing "Downloading $nb_update package updates"
 
         # Download upgrades
         if apt-get -y -q upgrade --download-only &> /dev/null; then
             log "package updates download completed"
         else
-            echo -en "\r$FAIL Failed to download $nb_update package updates!            \n"
+            finished_doing "$FAIL" "Failed to download $nb_update package updates!"
             log "error: package updates download failed"
             return 1
         fi
 
         # Perform the upgrade
-        echo -en "\r$UNKNOWN Installing $nb_update package updates... "
+        continue_doing "Installing $nb_update package updates"
         if apt-get -y -V upgrade &> /dev/null; then
             log "system update successful"
-            echo -en "\r$OK System update complete                                       \n"
+            finished_doing "$OK" "System update complete"
         else
             log "error: apt-get upgrade failed for at least one update"
-            echo -en "\r$FAIL System update failed!                                      \n"
+            finished_doing "$FAIL" "System update failed!"
             return 1
         fi
     else
         log "no package updates available"
-        echo -en "\r$OK No package update available, system is already up-to-date        \n"
+        finished_doing "$OK" "No package update available, system is already up-to-date"
     fi
     rm $TMP_FILE
 
@@ -135,13 +147,13 @@ function package-upgrade {
 function package-install {
     [ $# -gt 0 ] || return 1
     log "package installation request: $*"
-    echo -en "$UNKNOWN Downloading $1..."
+    start_doing "Downloading $1"
 
     # Check if the required packages are know to apt
     for package in "$@"; do
         if ! apt-cache show $package &> /dev/null; then
             log "error: no package with the name: $package"
-            echo -en "\r$FAIL No package with the name: $package (required by $1)\n"
+            finished_doing "$FAIL" "No package with the name: $package (required by $1)"
             return 1
         fi
     done
@@ -155,12 +167,12 @@ function package-install {
     local apt_cache_free_kb=$(df /var/cache/apt | grep '/' | awk '{ print $4 }')
     if [ $reserved_download_size_kb -gt $apt_cache_free_kb ]; then
         log "error: download of package $1 and dependancies require $reserved_download_size_kb kB, only $apt_cache_free_kb kB available in apt cache"
-        echo -en "\r$FAIL Not enough disk space to download package $1\n"
+        finished_doing "$FAIL" "Not enough disk space to download package $1"
         return 1
     fi
 
     # Proceed with download
-    echo -en "\r$UNKNOWN Downloading $1 ($download_size)..."
+    continue_doing "Downloading $1 ($download_size)"
     if apt-get -y -q install $* --download-only &> /dev/null; then
         log "package download completed: $* ($download_size)"
     else
@@ -175,18 +187,18 @@ function package-install {
     local partition_free_kb=$(df /bin /usr /etc /lib | grep '/' | uniq | awk '{print $4 }' | sort | head -n 1)
     if [ $reserved_install_size_kb -gt $partition_free_kb ]; then
         log "error: installation of package $1 and dependancies require $reserved_install_size_kb kB, only $partition_free_kb kB safely available"
-        echo -en "\r$FAIL Not enough disk space to install package $1\n"
+        finished_doing "$FAIL" "Not enough disk space to install package $1"
         return 1
     fi
 
     # Proceed with installation
-    echo -en "\r$UNKNOWN Installing package $1 ($install_size)..."
+    continue_doing "Installing package $1 ($install_size)"
     if apt-get -y -q install $* &> /dev/null; then
         log "package installation completed: $*"
-        echo -en "\r$OK Package installation completed: $1\n"
+        finished_doing "$OK" "Package installation completed: $1"
     else
         log "error: failed to install: $*"
-        echo -en "\r$FAIL Package installation failed: $1\n"
+        finished_doing "$FAIL" "Package installation failed: $1"
         return 1
     fi
 
@@ -195,13 +207,13 @@ function package-install {
 function package-remove {
     [ $# -eq 0 ] && return 0 # exit immediately if nothing to purge
     log "package removal request: $*"
-    echo -en "$UNKNOWN Removing $1..."
+    start_doing "Removing $1"
 
     # Check if the required packages are know to apt
     for package in "$@"; do
         if ! apt-cache show $package &> /dev/null; then
             log "warning: no package with the name: $package"
-            echo -en "\r$WARN No package with the name: $package\n"
+            finished_doing "$WARN" "No package with the name: $package"
         fi
     done
 
@@ -209,11 +221,11 @@ function package-remove {
     if apt-get -y -q purge $* &> /dev/null; then
         apt-get -y autoremove &> /dev/null # Purge dependancies
         log "package removal completed: $*"
-        echo -en "\r$OK Package removal completed: $1\n"
+        finished_doing "$OK" "Package removal completed: $1"
         return 0
     else
         log "error: failed to remove: $*"
-        echo -en "\r$FAIL Package removal failed: $1\n"
+        finished_doing "$FAIL" "Package removal failed: $1"
         return 1
     fi
 }

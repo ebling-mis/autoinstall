@@ -18,61 +18,61 @@ check-dependancy /sbin/ip
 check-dependancy lsb_release
 
 # Checking log file
-echo -en "$UNKNOWN Checking log file..."
+start_doing "Checking log file"
 if ! [ -z $logfile ] && echo "" >> "$logfile" &> /dev/null; then
     log "starting new installation (timestamp: $(date +"%s"))"
-    echo -en "\r$OK Log file checked      \n"
+    finished_doing "$OK" "Log file checked"
 else
-    echo -en "\r$FAIL Log file is not defined or you haven't enough permissions on it!\n"
+    finished_doing "$FAIL" "Log file is not defined or you haven't enough permissions on it!"
     exit 1
 fi
 
 # Checking current user privileges
-echo -en "$UNKNOWN Checking current user privileges..."
+start_doing "Checking current user privileges"
 if [ $UID -eq 0 ]; then
     log "installation launched as root"
-    echo -en "\r$OK Installation launched with root privileges\n"
+    finished_doing "$OK" "Installation launched with root privileges"
 else
     log "error: user $USER is not allowed to launch installation, aborting"
-    echo -en "\r$FAIL User $USER is not allowed to launch installation!\n"
+    finished_doing "$FAIL" "User $USER is not allowed to launch installation!"
     exit 1
 fi
 
 # Checking current directory
-echo -en "$UNKNOWN Checking current directory..."
+start_doing "Checking current directory"
 if [ ${PWD:0:5} = "/root" ]; then
     log "installation launched in $PWD"
-    echo -en "\r$OK Installation launched in /root directory\n"
+    finished_doing "$OK" "Installation launched in /root directory"
 else
     log "error: installation cannot be launched from $PWD, aborting"
-    echo -en "\r$FAIL Installation cannot be launched from $PWD, please use /root directory!\n"
+    finished_doing "$FAIL" "Installation cannot be launched from $PWD, please use /root directory!"
     exit 1
 fi
 
 # Testing network connectivity (try to contact the default gateway)
-echo -en "$UNKNOWN Testing network connectivity..."
+start_doing "Testing network connectivity"
 if ping -q -c 2 -w 2 `/sbin/ip r | grep default | head -n 1 | cut -d ' ' -f 3` &> /dev/null; then
     log "network is up"
-    echo -en "\r$OK Network is up                     \n"
+    finished_doing "$OK" "Network is up"
 else
     log "error: network is down, aborting installation"
-    echo -en "\r$FAIL Network is down, aborting installation!\n"
+    finished_doing "$FAIL" "Network is down, aborting installation!"
     exit 1
 fi
 
 # Testing internet connectivity
-echo -en "$UNKNOWN Testing internet connectivity..."
+start_doing "Testing internet connectivity"
 if ping -q -c 2 -w 2 8.8.8.8 &> /dev/null; then
     log "internet is up"
-    echo -en "\r$OK Internet is up                     \n"
+    finished_doing "$OK" "Internet is up"
 else
     log "warning: no ping response from 8.8.8.8"
     if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
         log "internet is up"
-        echo -en "\r$OK Internet is up                     \n"
+        finished_doing "$OK" "Internet is up"
     else
         log "warning: no ping response from www.google.fr"
-        echo -en "\r$WARN Could not connect to the internet! Maybe you are behind a proxy?\n"
+        finished_doing "$WARN" "Could not connect to the internet! Maybe you are behind a proxy?"
         # Let the user define an HTTP proxy server
         PROXY=""
         max_retries=3
@@ -82,10 +82,10 @@ else
             read PROXY
             log "user-defined proxy server: $PROXY"
             ip=$(echo $PROXY | sed -n 's#^http://\(.*@\)\?\([0-9]\{1,3\}\.[0-9]\{1,3\}.[0-9]\{1,3\}.[0-9]\{1,3\}\):[0-9]\{2,4\}$#\2#p')
-            echo -en "$UNKNOWN Trying to contact ${ip}..."
+            start_doing "Trying to contact ${ip}"
             if ping -q -c 2 -w 2 ${ip} &> /dev/null; then
                 log "warning: proxy not responding, aborting"
-                echo -en "\r$WARN Proxy server ${ip} not responding!\n"
+                finished_doing "$WARN" "Proxy server ${ip} not responding!"
                 max_retries=$(( $max_retries - 1 ))
                 last_status=1
                 continue
@@ -93,47 +93,47 @@ else
             export http_proxy=$PROXY
             if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
                 log "warning: proxy is responding, but no internet connection has been detected, aborting"
-                echo -en "\r$WARN Proxy server ${ip} responding, but no internet connection has been detected!\n"
+                finished_doing "$WARN" "Proxy server ${ip} responding, but no internet connection has been detected!"
                 max_retries=$(( $max_retries - 1 ))
                 last_status=1
                 continue
             fi
             # At this point, we have an internet connection available
             log "proxy responding and internet connection successfully detected"
-            echo -en "$OK Internet is up\n"
+            finished_doing "$OK" "Internet is up"
             last_status=0
             break;
         done
         # Read last status
         if [ $last_status -ne 0 ]; then
             log "max_retries reached, aborting installation"
-            echo -en "$FAIL Aborting installation!\n"
+            finished_doing "$FAIL" "Aborting installation!"
             exit 1
         fi
     fi
 fi
 
 # Look for autoinstall updates
-echo -en "$UNKNOWN Looking for autoinstall updates..."
+start_doing "Looking for autoinstall updates"
 OLD_HEAD=$(git rev-parse HEAD)
 if git pull &> /dev/null; then
     NEW_HEAD=$(git rev-parse HEAD)
     if [ "$OLD_HEAD" = "$NEW_HEAD" ]; then
         log "git repository already up-to-date"
-        echo -en "\r$OK No autoinstall update available       \n"
+        finished_doing "$OK" "No autoinstall update available"
     else
         log "git repository updated, exiting and prompting the user to relaunch autoinstall"
-        echo -en "\r$REQ I just upgraded to a new version, please relaunch me :)\n"
+        finished_doing "$REQ" "I just upgraded to a new version, please relaunch me :)"
         exit 1
     fi
 else
     log "error: failed to update git repository (unstaged local changes)"
-    echo -en "\r$FAIL Failed to update git repository ! \n"
+    finished_doing "$FAIL" "Failed to update git repository!"
     exit 1
 fi
 
 # Identifying Linux distribution
-echo -en "$UNKNOWN Identifiying Linux distribution..."
+start_doing "Identifiying Linux distribution"
 distro=$(lsb_release -si)
 save-var LINUX_DISTR "${distro,,}"
 release=$(lsb_release -sc)
@@ -144,15 +144,15 @@ if ! [ "$check_compatibility" = "false" ]; then
     # For now only Debian is supported
     if [ $LINUX_DISTR = "debian" ] || [ $LINUX_DISTR = "raspbian" ]; then
         log "Linux distribution detected: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}"
-        echo -en "\r$OK Linux distribution detected: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}\n"
+        finished_doing "$OK" "Linux distribution detected: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}"
     else
         log "error: unsupported Linux distribution: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}"
-        echo -en "\r$FAIL Unsupported Linux distribution: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}!\n"
+        finished_doing "$FAIL" "Unsupported Linux distribution: ${LINUX_DISTR}/${LINUX_DISTR_VERSION}"
         exit 1
     fi
 else
     log "warning: distribution check disabled in configuration file"
-    echo -en "\r$WARN Distribution check disabled in configuration file\n"
+    finished_doing "$WARN" "Distribution check disabled in configuration file"
 fi
 
 # Asking for default network interface name

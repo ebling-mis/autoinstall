@@ -10,14 +10,15 @@ required-var IFACE_WEB "WEB network interface name"
 
 # Installing openssh-server
 if package-install openssh-server; then
+    start_doing "Configuring openssh-server"
     cp sshd_config /etc/ssh/sshd_config
     # Check the config file and restarting daemon
     if /usr/sbin/sshd -t && systemctl restart ssh.service; then
         log "openssh-server configuration completed successfully"
-        echo -en "$OK Package configuration completed: openssh-server\n"
+        finished_doing "$OK" "Package configuration completed: openssh-server"
     else
         log "error: failed to load openssh-server new configuration file"
-        echo -en "$FAIL Failed to load openssh-server configuration file!\n"
+        finished_doing "$FAIL" "Failed to load openssh-server configuration file!"
         retval=1
     fi
 else
@@ -31,7 +32,7 @@ package-install knockd || exit 1
 # Ask for the knock sequence
 required-var KNOCKD_SEQUENCE " knockd port sequence (ex.: 7000:tcp,8000:udp,9000:tcp)"
 # Configuring knockd
-echo -en "$UNKNOWN Configuring knockd..."
+start_doing "Configuring knockd"
 cp knockd.conf /etc/knockd.conf
 sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/knockd.conf
 sed -i 's?^\( *sequence *=\).*?\1 '"$KNOCKD_SEQUENCE"'?g' /etc/knockd.conf
@@ -42,10 +43,10 @@ sed -i 's?^#KNOCKD_OPTS=".*"?KNOCKD_OPTS="-i '"$IFACE_WEB"'"?g' /etc/default/kno
 if systemctl restart knockd.service &> /dev/null; then
     log "knockd configuration completed successfully"
     log "use 'knock <server> `echo $KNOCKD_SEQUENCE | sed 's?,? ?g'`' to connect"
-    echo -en "\r$OK Package configuration completed: knockd\n"
+    finished_doing "$OK" "Package configuration completed: knockd"
 else
     log "error: failed to reload knockd daemon"
-    echo -en "\r$FAIL Failed to reload knockd daemon\n"
+    finished_doing "$FAIL" "Failed to reload knockd daemon"
     retval=1
 fi
 

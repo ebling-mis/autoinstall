@@ -13,7 +13,7 @@ package-install texlive-full texlive-extra-utils || retval=1
 # Installing TeXStudio
 package-install texstudio || retval=1
 # Copying configuration to /home/
-echo -en "$UNKNOWN Configuring texstudio for users..."
+start_doing "Configuring texstudio for users"
 rm -Rf /home/lost+found/ &> /dev/null
 for user in `ls /home`; do
     mkdir -p /home/$user/.config/texstudio
@@ -22,7 +22,7 @@ for user in `ls /home`; do
     chmod 750 /home/$user/.config/texstudio/texstudio.ini
     log "copied texstudio.ini to /home/$user/.config/texstudio/"
 done
-echo -en "\r$OK User configuration for texstudio installed    \n"
+finished_doing "$OK" "User configuration for texstudio installed"
 
 # Installing Dia
 package-install dia || retval=1

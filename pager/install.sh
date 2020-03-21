@@ -8,12 +8,13 @@ DEPENDENCIES=""
 
 # Installing and configuring less as default pager
 if package-install less; then
+    start_doing "Configuring less"
     if update-alternatives --set pager /bin/less &> /dev/null; then
         log "less set as default pager"
-        echo -en "$OK Package configuration completed: less\n"
+        finished_doing "$OK" "Package configuration completed: less"
     else
         log "error: less is not the default pager, update-alternatives failed"
-        echo -en "$WARN Failed to configure less!\n"
+        finished_doing "$WARN" "Failed to configure less!"
         retval=1
     fi
 else

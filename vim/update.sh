@@ -7,7 +7,7 @@ DEPENDENCIES="vimrc lustre.vim"
 . env.sh || exit 1
 
 # Reconfiguring vim
-echo -en "$UNKNOWN Updating vim configuration..."
+start_doing "Updating vim configuration"
 if [ -x /usr/bin/vim ]; then
     # Export vim $VIM and $VIMRUNTIME variables
     # http://vim.wikia.com/wiki/Find_VIMRUNTIME_in_a_bash_script
@@ -30,14 +30,14 @@ if [ -x /usr/bin/vim ]; then
         else
             log "warning: missing lustre syntax file for vim"
         fi
-        echo -en "\r$OK Configuration updated: vim   \n"
+        finished_doing "$OK" "Configuration updated: vim"
     else
         log "vim configuration up-to-date, nothing to do"
-        echo -en "\r$OK Nothing to do for: vim       \n"
+        finished_doing "$OK" "Nothing to do for: vim"
     fi
 else
     log "error: vim is not installed on this system"
-    echo -en "$FAIL vim is not installed on this system!\n"
+    finished_doing "$FAIL" "vim is not installed on this system!"
     retval=1
 fi
 

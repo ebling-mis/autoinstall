@@ -8,7 +8,7 @@ DEPENDENCIES="vimrc lustre.vim"
 
 # Installing and configuring vim
 if package-install vim; then
-    echo -en "$UNKNOWN Configuring vim..."
+    start_doing "Configuring vim"
     # Export vim $VIM and $VIMRUNTIME variables
     # http://vim.wikia.com/wiki/Find_VIMRUNTIME_in_a_bash_script
     VIM=`vim -e -T dumb --cmd 'exe "set t_cm=\<C-M>"|echo $VIM|quit' | tr -d '\015' `
@@ -29,7 +29,7 @@ if package-install vim; then
     else
         log "warning: missing lustre syntax file for vim"
     fi
-    echo -en "\r$OK Package configuration completed: vim\n"
+    finished_doing "$OK" "Package configuration completed: vim"
 else
     retval=1
 fi

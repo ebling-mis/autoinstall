@@ -12,15 +12,15 @@ package-install vlc || retval=1
 
 # Add packages required to read a DVD
 if [ $(grep -ic videolan /etc/apt/sources.list) -eq 0 ]; then
-    echo -en "$UNKNOWN Adding VideoLAN repository to sources.list..."
+    start_doing "Adding VideoLAN repository to sources.list"
     log "updating APT sources.list with VideoLAN repository"
     echo -en "# VideoLAN repository, required to read DVD\ndeb http://download.videolan.org/pub/debian/stable/ /\n\n" >> /etc/apt/sources.list
     if ! wget --max-redirect=0 -O - http://download.videolan.org/pub/debian/videolan-apt.asc 2> /dev/null | apt-key add - &> /dev/null; then
         log "error: cannot add VideoLAN key to APT"
-        echo -en "\r$FAIL Failed to add VideoLAN repository to sources.list!\n"
+        finished_doing "$FAIL" "Failed to add VideoLAN repository to sources.list!"
     else
         package-update
-        echo -en "\r$OK VideoLAN repository now part of APT sources.list     \n"
+        finished_doing "$OK" "VideoLAN repository now part of APT sources.list"
     fi
 fi
 package-install libdvdcss2
@@ -47,7 +47,7 @@ package-install feh || retval=1
 
 # Install & configure ImageMagick
 if package-install imagemagick; then
-    echo -en "$UNKNOWN Configuring imagemagick..."
+    start_doing "Configuring imagemagick"
     POLICY_FILE="/etc/ImageMagick-6/policy.xml"
     sed -i 's/\(.*policy domain="resource" name="memory" value="\).*\(".*\)/\11GiB\2/g' $POLICY_FILE
     sed -i 's/\(.*policy domain="resource" name="map" value="\).*\(".*\)/\12GiB\2/g' $POLICY_FILE
@@ -55,7 +55,7 @@ if package-install imagemagick; then
     sed -i 's/\(.*policy domain="resource" name="height" value="\).*\(".*\)/\164KP\2/g' $POLICY_FILE
     sed -i 's/\(.*policy domain="resource" name="area" value="\).*\(".*\)/\1512MP\2/g' $POLICY_FILE
     sed -i 's/\(.*policy domain="resource" name="disk" value="\).*\(".*\)/\14GiB\2/g' $POLICY_FILE
-    echo -en "\r$OK Package configuration completed: imagemagick\n"
+    finished_doing "$OK" "Package configuration completed: imagemagick"
 else
     retval=1
 fi

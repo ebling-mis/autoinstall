@@ -7,16 +7,16 @@ DEPENDENCIES="bash.bashrc .bashrc"
 . env.sh || exit 1
 
 # Configuring login message
-echo -en "$UNKNOWN Configuring login message..."
+start_doing "Configuring login message"
 echo "" > /etc/motd
 echo "" > /etc/issue.net
 chown -f root:root /etc/motd /etc/issue*
 chmod -f 0444 /etc/motd /etc/issue*
 log "new empty login message set in /etc/motd"
-echo -en "\r$OK Configuration completed: login message\n"
+finished_doing "$OK" "Configuration completed: login message"
 
 # Configuring bash
-echo -en "$UNKNOWN Configuring bash..."
+start_doing "Configuring bash"
 cp bash.bashrc /etc/bash.bashrc &> /dev/null
 cp .bashrc /etc/skel/.bashrc &> /dev/null
 for user in `ls /home`; do
@@ -26,7 +26,7 @@ for user in `ls /home`; do
 done
 cp .bashrc /root/.bashrc
 log "new bash configuration file installed"
-echo -en "\r$OK Configuration completed: bash\n"
+finished_doing "$OK" "Configuration completed: bash"
 
 # Installing ruby & dependancies
 libstd=$(apt-cache search -n ^libstdc\\+\\+-.*-dev$ | sort -V | tail -n 1 | awk '{print $1}')

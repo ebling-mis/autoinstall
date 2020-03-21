@@ -7,13 +7,13 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Updating databse
-echo -en "$UNKNOWN Updating database..."
+start_doing "Updating database"
 if updatedb &> /dev/null; then
     log "successfully updated database"
-    echo -en "\r$OK Successfully updated database\n"
+    finished_doing "$OK" "Successfully updated database"
 else
     log "warning: failed to update database"
-    echo -en "\r$WARN Failed to update database!\n"
+    finished_doing "$WARN" "Failed to update database!"
     retval=1
 fi
 
@@ -27,12 +27,12 @@ CURRENT_TIMESTAMP=$(date +"%s")
 INSTALLATION_DURATION=$(( ($CURRENT_TIMESTAMP - $START_TIMESTAMP) / 60 + 1 ))
 log "installation process completed (timestamp: $CURRENT_TIMESTAMP)"
 if [ "$1" = "--update" ]; then
-    echo -en "$INFO Update completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)\n"
-    echo -en "$INFO See log file ($logfile) for details\n"
+    finished_doing "$INFO" "Update completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)"
+    finished_doing "$INFO" "See log file ($logfile) for details"
 else
-    echo -en "$INFO Installation completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)\n"
-    echo -en "$INFO See log file ($logfile) for details\n"
-    echo -en "$INFO It is recommanded to run 'make analyze-install' to check the installation\n"
+    finished_doing "$INFO" "Installation completed in $INSTALLATION_DURATION minutes with $NB_ERROR error(s) and $NB_WARNING warning(s)"
+    finished_doing "$INFO" "See log file ($logfile) for details"
+    finished_doing "$INFO" "It is recommanded to run 'make analyze-install' to check the installation"
 fi
 
 # Send notifications if asked

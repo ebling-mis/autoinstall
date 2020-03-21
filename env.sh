@@ -36,7 +36,7 @@ cd "$(dirname "$0")" || exit 1
 for file in $DEPENDENCIES; do
     if ! [ -f $file ]; then
         log "error: missing file $file"
-        echo -en "$FAIL Missing file $file!\n"
+        finished_doing "$FAIL" "Missing file $file!"
         exit 1
     fi
 done

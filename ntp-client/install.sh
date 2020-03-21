@@ -9,14 +9,14 @@ DEPENDENCIES=""
 # Installing ntp-client
 if package-install ntp; then
     # NTP default configuration is only a client one
-    echo -en "$UNKNOWN Synchronizing the system clock..."
+    start_doing "Synchronizing the system clock"
     systemctl stop ntp.service
     if ntpd -g &> /dev/null; then
         log "ntp time synchronization successful"
-        echo -en "\r$OK System clock synchronized via NTP\n"
+        finished_doing "$OK" "System clock synchronized via NTP"
     else
         log "error: failed to synchronize the system clock"
-        echo -en "\r$WARN Failed to synchronize the system clock!\n"
+        finished_doing "$WARN" "Failed to synchronize the system clock!"
         retval=1
     fi
     systemctl start ntp.service

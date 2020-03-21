@@ -11,12 +11,12 @@ package-install rsync || retval=1
 package-install git git-doc || retval=1
 
 # Configuring git
-echo -en "$UNKNOWN Configuring git..."
+start_doing "Configuring git"
 cp gitconfig /etc/gitconfig || log "error: failed to copy git system wide configuration file"
 chown root:root /etc/gitconfig
 chmod 644 /etc/gitconfig
 log "git configuration completed"
-echo -en "\r$OK Package configuration completed: git\n"
+finished_doing "$OK" "Package configuration completed: git"
 
 # Return value
 exit $retval

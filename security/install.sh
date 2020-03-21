@@ -7,7 +7,7 @@ DEPENDENCIES="sysctl.conf"
 . env.sh || exit 1
 
 # Securing permissions on system files
-echo -en "$UNKNOWN Securing permissions on system files..."
+start_doing "Securing permissions on system files"
 chown -f root:root /root
 chmod -f 0700 /root
 chmod -f 0640 /etc/login.defs
@@ -19,10 +19,10 @@ chmod -f 1777 /tmp
 #chattr +i /etc/group
 #chattr +i /etc/gshadow
 log "new permissions set on system files and directories"
-echo -en "\r$OK New permissions set on system files and directories\n"
+finished_doing "$OK" "New permissions set on system files and directories"
 
 # Securing cron tables
-echo -en "$UNKNOWN Securing cron tables..."
+start_doing "Securing cron tables"
 chmod -f 0700 /etc/cron.monthly/*
 chmod -f 0700 /etc/cron.weekly/*
 chmod -f 0700 /etc/cron.daily/*
@@ -43,41 +43,41 @@ chmod -f 0700 /var/spool/at
 chmod -f 0600 /var/spool/at/*
 chmod -f 0400 /etc/anacrontab
 log "new permissions set on cron tables"
-echo -en "\r$OK New permissions set on cron tables\n"
+finished_doing "$OK" "New permissions set on cron tables"
 
 # Updating kernel's security parameters
-echo -en "$UNKNOWN Updating kernel's security parameters..."
+start_doing "Updating kernel's security parameters"
 cp sysctl.conf /etc/sysctl.conf
 if sysctl -p &> /dev/null; then # Restart services using /etc/sysctl.conf
     log "new kernel's parameters file installed in /etc/sysctl.conf"
-    echo -en "\r$OK New kernel's security parameters applied     \n"
+    finished_doing "$OK" "New kernel's security parameters applied"
 else
     log "error: new kernel's security parameters: sysctl restart failed"
-    echo -en "\r$FAIL Error applying new kernel's parameters: sysctl daemon restart failed!\n"
+    finished_doing "$FAIL" "Error applying new kernel's parameters: sysctl daemon restart failed!"
     retval=1
 fi
 
 # Disabling reboot with Ctrl+Alt+Del
-echo -en "$UNKNOWN Disabling reboot with Ctrl+Alt+Del..."
+start_doing "Disabling reboot with Ctrl+Alt+Del"
 if ln -sf /bin/true /etc/systemd/system/ctrl-alt-del.target &> /dev/null; then
     log "disabling Ctrl+Alt+Del sequence : symlink creation successful"
     if systemctl daemon-reload; then # Restart systemd services
         log "systemctl daemon reload successful"
-        echo -en "\r$OK Disable reboot by pressing Ctrl+Alt+Del\n"
+        finished_doing "$OK" "Disable reboot by pressing Ctrl+Alt+Del"
     else
         log "error: systemctl daemon reload failed"
-        echo -en "\r$WARN Disabling Ctrl+Alt+Del sequence: systemctl daemon reload failed!\n"
+        finished_doing "$WARN" "Disabling Ctrl+Alt+Del sequence: systemctl daemon reload failed!"
         retval=1
     fi
 else
     log "error: disabling Ctrl+Alt+Del sequence : unable to create symlink"
-    echo -en "\r$FAIL Disabling Ctrl+Alt+Del sequence: unable to create symlink!\n"
+    finished_doing "$FAIL" "Disabling Ctrl+Alt+Del sequence: unable to create symlink!"
     retval=1
 fi
 
 # Preventing root login from all tty by emptying /etc/securetty
 # /etc/securetty contains a list of all tty where root can log in
-echo -en "$UNKNOWN Configuring root login..."
+start_doing "Configuring root login"
 if [ $(wc "/etc/securetty" -c | cut -f 1 -d ' ') -ne 0 ]; then
     mv /etc/securetty /etc/securetty.old &> /dev/null
     touch /etc/securetty &> /dev/null
@@ -85,12 +85,12 @@ if [ $(wc "/etc/securetty" -c | cut -f 1 -d ' ') -ne 0 ]; then
 else
     log "/etc/securetty is already empty, skipping"
 fi
-echo -en "\r$OK Disable direct root login from any tty\n"
+finished_doing "$OK" "Disable direct root login from any tty"
 
 # Adding existing users to adm group
-echo -en "$UNKNOWN Creating adm group..."
+start_doing "Creating adm group"
 addgroup adm &> /dev/null
-echo -en "\r$UNKNOWN Populating adm group..."
+continue_doing "Populating adm group"
 rm -Rf /home/lost+found/ &> /dev/null
 for user in `ls /home`
 do
@@ -103,37 +103,37 @@ if [ -z "$adm_users" ]; then
     adm_users="<none>"
 fi
 log "group adm contains the following users: $adm_users"
-echo -en "\r$OK Group adm contains the following users: $adm_users\n"
+finished_doing "$OK" "Group adm contains the following users: $adm_users"
 
 # Updating default UMASK
-echo -en "$UNKNOWN Updating default UMASK..."
+start_doing "Updating default UMASK"
 if sed -i 's?^UMASK.*?UMASK 027?' /etc/login.defs && sed -i 's?^DIR_MODE=[0-9]*?DIR_MODE=0750?g' /etc/adduser.conf; then
     log "updated default UMASK to 027 for new users"
-    echo -en "\r$OK Default UMASK updated to 027\n"
+    finished_doing "$OK" "Default UMASK updated to 027"
 else
     log "error: failed to update default UMASK"
-    echo -en "\r$FAIL Failed to update default UMASK to 027!\n"
+    finished_doing "$FAIL" "Failed to update default UMASK to 027!"
     retval=1
 fi
 
 # Securing existing files in /home/
-echo -en "$UNKNOWN Applying permission restrictions in /home..."
+start_doing "Applying permission restrictions in /home"
 if chmod -R o-rwx,g-w /home/*; then
     log "successfully resetted permissions to system defaults in /home"
-    echo -en "\r$OK Permissions in /home resetted to system defaults     \n"
+    finished_doing "$OK" "Permissions in /home resetted to system defaults"
 else
     log "warning: an error occurred during permissions reset in /home"
-    echo -en "\r$WARN Failed to reset permissions to system defaults in /home!\n"
+    finished_doing "$WARN" "Failed to reset permissions to system defaults in /home!"
     retval=1
 fi
 
 # Disabling useless daemons
-echo -en "$UNKNOWN Disabling useless daemons..."
+start_doing "Disabling useless daemons"
 log "disabling bluetooth"
 package-remove bluetooth &> /dev/null
 insserv -r bluetooth &> /dev/null
 delgroup bluetooth &> /dev/null
-echo -en "\r$OK Disable useless daemons: bluetooth\n"
+finished_doing "$OK" "Disable useless daemons: bluetooth"
 
 # Return value
 exit $retval

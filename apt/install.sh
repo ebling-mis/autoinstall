@@ -7,24 +7,24 @@ DEPENDENCIES=""
 . env.sh || exit 1
 
 # Configuring apt sources
-echo -en "$UNKNOWN Configuring package manager..."
+start_doing "Configuring package manager"
 if [ -f "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" ]; then
     cp "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" /etc/apt/sources.list &> /dev/null
     log "new apt sources.list file installed for $LINUX_DISTR/$LINUX_DISTR_VERSION"
 else
     log "no suitable sources.list found for $LINUX_DISTR/$LINUX_DISTR_VERSION, ignoring"
 fi
-echo -en "\r$OK Configuration completed: package manager\n"
+finished_doing "$OK" "Configuration completed: package manager"
 
 # Cleaning system
-echo -en "$UNKNOWN Cleaning system..."
+start_doing "Cleaning system"
 package-cache-clean
 if package-remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') &> /dev/null; then
     log "useless apt packages cleaned"
-    echo -en "\r$OK Apt cache and useless packages cleaned\n"
+    finished_doing "$OK" "Apt cache and useless packages cleaned"
 else
     log "error: apt-get purge ~c failed"
-    echo -en "\r$WARN Failed to clean apt cache and useless packages!\n"
+    finished_doing "$WARN" "Failed to clean apt cache and useless packages!"
     retval=1
 fi
 

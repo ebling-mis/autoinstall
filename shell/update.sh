@@ -7,14 +7,14 @@ DEPENDENCIES="bash.bashrc"
 . env.sh || exit 1
 
 # Reconfiguring bash
-echo -en "$UNKNOWN Updating bash configuration..."
+start_doing "Updating bash configuration"
 if ! diff bash.bashrc /etc/bash.bashrc &> /dev/null; then
     cp bash.bashrc /etc/bash.bashrc
     log "bash configuration updated"
-    echo -en "\r$OK Configuration updated: bash   \n"
+    finished_doing "$OK" "Configuration updated: bash"
 else
     log "bash configuration up-to-date, nothing to do"
-    echo -en "\r$OK Nothing to do for: bash       \n"
+    finished_doing "$OK" "Nothing to do for: bash"
 fi
 
 # Return value
