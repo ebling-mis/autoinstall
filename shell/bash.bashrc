@@ -61,18 +61,6 @@ function is_root {
     fi
 }
 
-# Convert CRLF to LF in a file (for Git purpose mainly, if dos2unix is not installed)
-function crlf2lf {
-    if [ $# -ne 1 ]; then
-        echo -en "Utility that converts Windows line breaks (CRLF) to Unix (LF).\n"
-        echo -en "Usage: ${b_red}crlf2lf ${b_green}file${c_reset}\n\n"
-        return 1
-    fi
-    TMP_FILE=$(mktemp)
-    tr -d '\r' < "$1" > $TMP_FILE
-    mv $TMP_FILE $1
-}
-
 # Convert FLAC to MP3 CBR 320kbits/s
 function flac2mp3 {
     if [ $# -lt 1 ] || ! [ -x /usr/bin/ffmpeg ]; then
