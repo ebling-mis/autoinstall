@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="gitconfig"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing git
-package-install rsync || retval=1
-package-install git git-doc || retval=1
+package_install rsync || retval=1
+package_install git git-doc || retval=1
 
 # Configuring git
 start_doing "Configuring git"

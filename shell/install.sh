@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="bash.bashrc .bashrc"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Configuring login message
 start_doing "Configuring login message"
@@ -17,8 +17,8 @@ finished_doing "$OK" "Configuration completed: login message"
 
 # Configuring bash
 start_doing "Configuring bash"
-cp bash.bashrc /etc/bash.bashrc &> /dev/null
-cp .bashrc /etc/skel/.bashrc &> /dev/null
+cp -f bash.bashrc /etc/bash.bashrc
+cp -f .bashrc /etc/skel/.bashrc
 for user in `ls /home`; do
     if [ -f "/home/$user/.bashrc" ]; then
         cp .bashrc /home/$user/.bashrc
@@ -30,7 +30,7 @@ finished_doing "$OK" "Configuration completed: bash"
 
 # Installing ruby & dependancies
 libstd=$(apt-cache search -n ^libstdc\\+\\+-.*-dev$ | sort -V | tail -n 1 | awk '{print $1}')
-package-install ruby ruby-dev ruby-bundler gcc g++ $libstd zlib1g-dev
+package_install ruby ruby-dev ruby-bundler gcc g++ $libstd zlib1g-dev
 
 # Return value
 exit $retval

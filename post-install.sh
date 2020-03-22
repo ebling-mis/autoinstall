@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Updating databse
 start_doing "Updating database"
-if updatedb &> /dev/null; then
+if updatedb > /dev/null 2>&1; then
     log "successfully updated database"
     finished_doing "$OK" "Successfully updated database"
 else
@@ -39,7 +39,7 @@ fi
 if [ -x /usr/bin/notify-send ]; then
     if [ "$1" = "--update" ] && [ "$send_desktop_notifications" = "update" ] || [ "$send_desktop_notifications" = "always" ]; then
         for user in $(who | cut -d ' ' -f 1 | sort | uniq); do
-            su $user -c "/usr/bin/notify-send 'System update completed.'" &> /dev/null
+            su $user -c "/usr/bin/notify-send 'System update completed.'" > /dev/null 2>&1
         done
     fi
 fi

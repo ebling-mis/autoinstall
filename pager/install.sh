@@ -1,15 +1,15 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing and configuring less as default pager
-if package-install less; then
+if package_install less; then
     start_doing "Configuring less"
-    if update-alternatives --set pager /bin/less &> /dev/null; then
+    if update-alternatives --set pager /bin/less > /dev/null 2>&1; then
         log "less set as default pager"
         finished_doing "$OK" "Package configuration completed: less"
     else
@@ -22,7 +22,7 @@ else
 fi
 
 # Installing most (can handle color, for man-pages only)
-package-install most || retval=1
+package_install most || retval=1
 
 # Return value
 exit $retval

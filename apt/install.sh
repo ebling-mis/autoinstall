@@ -1,15 +1,15 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Configuring apt sources
 start_doing "Configuring package manager"
 if [ -f "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" ]; then
-    cp "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" /etc/apt/sources.list &> /dev/null
+    cp -f "$LINUX_DISTR/$LINUX_DISTR_VERSION/sources.list" /etc/apt/sources.list
     log "new apt sources.list file installed for $LINUX_DISTR/$LINUX_DISTR_VERSION"
 else
     log "no suitable sources.list found for $LINUX_DISTR/$LINUX_DISTR_VERSION, ignoring"
@@ -18,8 +18,8 @@ finished_doing "$OK" "Configuration completed: package manager"
 
 # Cleaning system
 start_doing "Cleaning system"
-package-cache-clean
-if package-remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') &> /dev/null; then
+package_cache_clean
+if package_remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') > /dev/null 2>&1; then
     log "useless apt packages cleaned"
     finished_doing "$OK" "Apt cache and useless packages cleaned"
 else
@@ -29,16 +29,16 @@ else
 fi
 
 # Updating system
-package-upgrade || retval=1
+package_upgrade || retval=1
 
 # Install package for APT over HTTPS (required for some package repositories)
-package-install apt-transport-https || retval=1
+package_install apt-transport-https || retval=1
 
 # Installing debconf to configure the Debian system
-package-install debconf debconf-utils || retval=1
+package_install debconf debconf-utils || retval=1
 
 # Installing aptitude package manager
-package-install aptitude || retval=1
+package_install aptitude || retval=1
 
 # Return value
 exit $retval

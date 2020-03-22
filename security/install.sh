@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="sysctl.conf"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Securing permissions on system files
 start_doing "Securing permissions on system files"
@@ -48,7 +48,7 @@ finished_doing "$OK" "New permissions set on cron tables"
 # Updating kernel's security parameters
 start_doing "Updating kernel's security parameters"
 cp sysctl.conf /etc/sysctl.conf
-if sysctl -p &> /dev/null; then # Restart services using /etc/sysctl.conf
+if sysctl -p > /dev/null 2>&1; then # Restart services using /etc/sysctl.conf
     log "new kernel's parameters file installed in /etc/sysctl.conf"
     finished_doing "$OK" "New kernel's security parameters applied"
 else
@@ -59,7 +59,7 @@ fi
 
 # Disabling reboot with Ctrl+Alt+Del
 start_doing "Disabling reboot with Ctrl+Alt+Del"
-if ln -sf /bin/true /etc/systemd/system/ctrl-alt-del.target &> /dev/null; then
+if ln -sf /bin/true /etc/systemd/system/ctrl-alt-del.target; then
     log "disabling Ctrl+Alt+Del sequence : symlink creation successful"
     if systemctl daemon-reload; then # Restart systemd services
         log "systemctl daemon reload successful"
@@ -79,8 +79,8 @@ fi
 # /etc/securetty contains a list of all tty where root can log in
 start_doing "Configuring root login"
 if [ $(wc "/etc/securetty" -c | cut -f 1 -d ' ') -ne 0 ]; then
-    mv /etc/securetty /etc/securetty.old &> /dev/null
-    touch /etc/securetty &> /dev/null
+    mv -f /etc/securetty /etc/securetty.old
+    touch /etc/securetty
     log "new empty file /etc/securetty to prevent root login in any tty"
 else
     log "/etc/securetty is already empty, skipping"
@@ -89,12 +89,12 @@ finished_doing "$OK" "Disable direct root login from any tty"
 
 # Adding existing users to adm group
 start_doing "Creating adm group"
-addgroup adm &> /dev/null
+addgroup adm > /dev/null 2>&1
 continue_doing "Populating adm group"
-rm -Rf /home/lost+found/ &> /dev/null
+rm -rf /home/lost+found/
 for user in `ls /home`
 do
-    if ! adduser $user adm &> /dev/null; then
+    if ! adduser $user adm > /dev/null 2>&1; then
         log "error: failed to add user \"$user\" to group adm"
     fi
 done
@@ -130,9 +130,9 @@ fi
 # Disabling useless daemons
 start_doing "Disabling useless daemons"
 log "disabling bluetooth"
-package-remove bluetooth &> /dev/null
-insserv -r bluetooth &> /dev/null
-delgroup bluetooth &> /dev/null
+package_remove bluetooth > /dev/null 2>&1
+insserv -r bluetooth > /dev/null 2>&1
+delgroup bluetooth > /dev/null 2>&1
 finished_doing "$OK" "Disable useless daemons: bluetooth"
 
 # Return value

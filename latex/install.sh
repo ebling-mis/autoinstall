@@ -1,20 +1,20 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="texstudio.ini"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing LaTeX suite (minimal, then full)
-package-install texlive texlive-lang-french texlive-latex-extra || retval=1
-package-install texlive-full texlive-extra-utils || retval=1
+package_install texlive texlive-lang-french texlive-latex-extra || retval=1
+package_install texlive-full texlive-extra-utils || retval=1
 
 # Installing TeXStudio
-package-install texstudio || retval=1
+package_install texstudio || retval=1
 # Copying configuration to /home/
 start_doing "Configuring texstudio for users"
-rm -Rf /home/lost+found/ &> /dev/null
+rm -rf /home/lost+found/
 for user in `ls /home`; do
     mkdir -p /home/$user/.config/texstudio
     cp texstudio.ini /home/$user/.config/texstudio/texstudio.ini
@@ -25,16 +25,16 @@ done
 finished_doing "$OK" "User configuration for texstudio installed"
 
 # Installing Dia
-package-install dia || retval=1
+package_install dia || retval=1
 
 # Installing GNUPlot
-package-install gnuplot || retval=1
+package_install gnuplot || retval=1
 
 # Installing Poppler utils
-package-install poppler-utils || retval=1
+package_install poppler-utils || retval=1
 
 # Installing LaTeX plugins
-package-install vim-latexsuite || retval=1
+package_install vim-latexsuite || retval=1
 
 # Return value
 exit $retval

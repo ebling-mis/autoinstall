@@ -1,13 +1,13 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing knockd (port-knocking both for server and client)
-package-install knockd || retval=1
+package_install knockd || retval=1
 
 # Return value
 exit $retval

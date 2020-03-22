@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="vimrc lustre.vim"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Reconfiguring vim
 start_doing "Updating vim configuration"
@@ -20,10 +20,10 @@ if [ -x /usr/bin/vim ]; then
         VIMRC=$(file $VIMRC | awk '{print $5}')
     fi
     # Update config files if needed
-    if ! diff vimrc $VIMRC &> /dev/null; then
-        cp vimrc $VIMRC &> /dev/null
+    if ! diff vimrc $VIMRC > /dev/null 2>&1; then
+        cp -f vimrc $VIMRC
         # Syntax files
-        cp lustre.vim $VIMRUNTIME/syntax/lustre.vim &> /dev/null
+        cp -f lustre.vim $VIMRUNTIME/syntax/lustre.vim
         if [ -f $VIMRUNTIME/syntax/lustre.vim ]; then
             sed -i "s/filetype=ada/filetype=lustre/g" $VIMRC
             log "new vim configuration files installed"

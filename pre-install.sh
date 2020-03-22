@@ -1,25 +1,25 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Checking prerequisites
-check-dependancy bc
-check-dependancy cat # in coreutils
-check-dependancy sed
-check-dependancy awk
-check-dependancy grep
-check-dependancy git
-check-dependancy ping
-check-dependancy /sbin/ip
-check-dependancy lsb_release
+check_dependancy bc
+check_dependancy cat # in coreutils
+check_dependancy sed
+check_dependancy awk
+check_dependancy grep
+check_dependancy git
+check_dependancy ping
+check_dependancy /sbin/ip
+check_dependancy lsb_release
 
 # Checking log file
 start_doing "Checking log file"
-if ! [ -z $logfile ] && echo "" >> "$logfile" &> /dev/null; then
+if ! [ -z $logfile ] && echo "" >> "$logfile" 2> /dev/null; then
     log "starting new installation (timestamp: $(date +"%s"))"
     finished_doing "$OK" "Log file checked"
 else
@@ -29,7 +29,7 @@ fi
 
 # Checking current user privileges
 start_doing "Checking current user privileges"
-if [ $UID -eq 0 ]; then
+if [ $(id -ru) -eq 0 ]; then
     log "installation launched as root"
     finished_doing "$OK" "Installation launched with root privileges"
 else
@@ -40,7 +40,7 @@ fi
 
 # Checking current directory
 start_doing "Checking current directory"
-if [ ${PWD:0:5} = "/root" ]; then
+if [ "$(pwd | cut -c1-6)" = "/root/" ]; then
     log "installation launched in $PWD"
     finished_doing "$OK" "Installation launched in /root directory"
 else
@@ -51,7 +51,7 @@ fi
 
 # Testing network connectivity (try to contact the default gateway)
 start_doing "Testing network connectivity"
-if ping -q -c 2 -w 2 `/sbin/ip r | grep default | head -n 1 | cut -d ' ' -f 3` &> /dev/null; then
+if ping -q -c 2 -w 2 `/sbin/ip r | grep default | head -n 1 | cut -d ' ' -f 3` > /dev/null 2>&1; then
     log "network is up"
     finished_doing "$OK" "Network is up"
 else
@@ -62,12 +62,12 @@ fi
 
 # Testing internet connectivity
 start_doing "Testing internet connectivity"
-if ping -q -c 2 -w 2 8.8.8.8 &> /dev/null; then
+if ping -q -c 2 -w 2 8.8.8.8 > /dev/null 2>&1; then
     log "internet is up"
     finished_doing "$OK" "Internet is up"
 else
     log "warning: no ping response from 8.8.8.8"
-    if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
+    if ping -q -c 2 -w 2 www.google.com > /dev/null 2>&1; then
         log "internet is up"
         finished_doing "$OK" "Internet is up"
     else
@@ -78,12 +78,12 @@ else
         max_retries=3
         last_status=1
         while [ $max_retries -gt 0 ] && [ $last_status -ne 0 ]; do
-            echo -en "$REQ HTTP Proxy (http://[login:passwd@]8.8.8.8:88): "
+            printf "$REQ HTTP Proxy (http://[login:passwd@]8.8.8.8:88): "
             read PROXY
             log "user-defined proxy server: $PROXY"
             ip=$(echo $PROXY | sed -n 's#^http://\(.*@\)\?\([0-9]\{1,3\}\.[0-9]\{1,3\}.[0-9]\{1,3\}.[0-9]\{1,3\}\):[0-9]\{2,4\}$#\2#p')
             start_doing "Trying to contact ${ip}"
-            if ping -q -c 2 -w 2 ${ip} &> /dev/null; then
+            if ping -q -c 2 -w 2 ${ip} > /dev/null 2>&1; then
                 log "warning: proxy not responding, aborting"
                 finished_doing "$WARN" "Proxy server ${ip} not responding!"
                 max_retries=$(( $max_retries - 1 ))
@@ -91,7 +91,7 @@ else
                 continue
             fi
             export http_proxy=$PROXY
-            if ping -q -c 2 -w 2 www.google.com &> /dev/null; then
+            if ping -q -c 2 -w 2 www.google.com > /dev/null 2>&1; then
                 log "warning: proxy is responding, but no internet connection has been detected, aborting"
                 finished_doing "$WARN" "Proxy server ${ip} responding, but no internet connection has been detected!"
                 max_retries=$(( $max_retries - 1 ))
@@ -116,7 +116,7 @@ fi
 # Look for autoinstall updates
 start_doing "Looking for autoinstall updates"
 OLD_HEAD=$(git rev-parse HEAD)
-if git pull &> /dev/null; then
+if git pull > /dev/null 2>&1; then
     NEW_HEAD=$(git rev-parse HEAD)
     if [ "$OLD_HEAD" = "$NEW_HEAD" ]; then
         log "git repository already up-to-date"
@@ -134,10 +134,10 @@ fi
 
 # Identifying Linux distribution
 start_doing "Identifiying Linux distribution"
-distro=$(lsb_release -si)
-save-var LINUX_DISTR "${distro,,}"
-release=$(lsb_release -sc)
-save-var LINUX_DISTR_VERSION "${release,,}"
+distro=$(lsb_release -si | tr '[A-Z]' '[a-z]')
+save_var LINUX_DISTR "$distro"
+release=$(lsb_release -sc | tr '[A-Z]' '[a-z]')
+save_var LINUX_DISTR_VERSION "$release"
 
 # Checking compatibility with identified Linux distribution
 if ! [ "$check_compatibility" = "false" ]; then
@@ -161,7 +161,7 @@ if [ ! "$1" = "--update" ]; then
     ifaces_up=$(ip -o link | grep -i 'state up' | grep -vi 'loopback' | sed 's#[0-9]\+: \(.*\): .*#\1#g')
     log "network interfaces found: $(echo $ifaces_all)"
     log "active network interfaces found: $(echo $ifaces_up)"
-    required-var IFACE_WEB "WEB network interface name [$(echo $ifaces_all | sed 's? ?/?g')]"
+    required_var IFACE_WEB "WEB network interface name [$(echo $ifaces_all | sed 's? ?/?g')]"
 fi
 
 # Return value

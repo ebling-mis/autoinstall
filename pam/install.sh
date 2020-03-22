@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="limits.conf"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Restricting su command to group adm if it is not empty
 start_doing "Restricting su command to members of group adm"
@@ -20,9 +20,9 @@ fi
 
 # Installing libpam-cracklib to provide password constraints (length,
 # complexity, ...) alongside with the french & american dictionnaries
-if package-install libpam-cracklib wfrench wamerican; then
+if package_install libpam-cracklib wfrench wamerican; then
     start_doing "Configuring libpam-cracklib"
-    update-cracklib &> /dev/null
+    update-cracklib > /dev/null 2>&1
     # During installation, cracklib automatically changes the right
     # entry in /etc/pam.d/common-password: we check this
     if [ $(cat /etc/pam.d/common-password | grep -E '^password.*pam_cracklib.so.*$' | wc -l) -eq 1 ]; then
@@ -41,10 +41,10 @@ fi
 # Force user passwords expiration
 start_doing "Forcing user passwords expiration"
 if [ "$reset_user_passwords" = "true" ]; then
-    rm -Rf /home/lost+found/ &> /dev/null
+    rm -rf /home/lost+found/
     for user in `ls /home`
     do
-        passwd -e $user &> /dev/null
+        passwd -e $user > /dev/null 2>&1
         log "User '$user' has been requested to change password"
     done
     finished_doing "$OK" "All user passwords have expired"
@@ -54,7 +54,7 @@ else
 fi
 
 # Installing libpam-tmpdir to secure permissions for temporary files
-if package-install libpam-tmpdir; then
+if package_install libpam-tmpdir; then
     start_doing "Configuring libpam-tmpdir"
     # During installation, tmpdir automatically changes the right entry in
     # /etc/pam.d/common-session: we check this
@@ -72,8 +72,8 @@ fi
 
 # Securing some system logs
 start_doing "Securing some system logs"
-chmod 660 /var/log/lastlog &> /dev/null
-chmod 660 /var/log/faillog &> /dev/null
+chmod -f 660 /var/log/lastlog
+chmod -f 660 /var/log/faillog
 if sed -i -e 's?.*Umask.*?$Umask 0027?' /etc/rsyslog.conf; then
     log "default umask changed to 0027 in /etc/rsyslog.conf"
     finished_doing "$OK" "Secured some system logs from being read"
@@ -85,7 +85,7 @@ fi
 
 # Setting resource limits to users
 # This is mainly useful to avoid "Fork Bombs"
-# Ex: execute as a normal user the bash command `:(){ :|:&};:`
+# Ex: execute as a normal user the shell command `f(){ f|f&};f`
 # If no limit in the number of processes is set, the system freezes!
 start_doing "Defining some resource limits to users"
 export MAX_USABLE_RAM=$(cat /proc/meminfo | grep MemTotal | awk '{printf "%d\n", $2*0.75}')

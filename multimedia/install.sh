@@ -1,52 +1,56 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Replacing the default video reader
-package-remove totem || retval=1
-package-install vlc || retval=1
+package_remove totem || retval=1
+package_install vlc || retval=1
 
 # Add packages required to read a DVD
 if [ $(grep -ic videolan /etc/apt/sources.list) -eq 0 ]; then
     start_doing "Adding VideoLAN repository to sources.list"
     log "updating APT sources.list with VideoLAN repository"
-    echo -en "# VideoLAN repository, required to read DVD\ndeb http://download.videolan.org/pub/debian/stable/ /\n\n" >> /etc/apt/sources.list
-    if ! wget --max-redirect=0 -O - http://download.videolan.org/pub/debian/videolan-apt.asc 2> /dev/null | apt-key add - &> /dev/null; then
+    cat <<EOT >> /etc/apt/sources.list
+# VideoLAN repository, required to read DVD
+deb http://download.videolan.org/pub/debian/stable/ /
+
+EOT
+    if ! wget --max-redirect=0 -O - http://download.videolan.org/pub/debian/videolan-apt.asc 2> /dev/null | apt-key add - > /dev/null 2>&1; then
         log "error: cannot add VideoLAN key to APT"
         finished_doing "$FAIL" "Failed to add VideoLAN repository to sources.list!"
     else
-        package-update
+        package_update
         finished_doing "$OK" "VideoLAN repository now part of APT sources.list"
     fi
 fi
-package-install libdvdcss2
+package_install libdvdcss2
 
 # Replacing the default music reader
-package-remove banshee || retval=1
-package-remove rhythmbox || retval=1
-package-remove goobox || retval=1 # default minimal CD reader
-package-install gmusicbrowser || retval=1
+package_remove banshee || retval=1
+package_remove rhythmbox || retval=1
+package_remove goobox || retval=1 # default minimal CD reader
+package_install gmusicbrowser || retval=1
 
 # Install a minimal audio/video converter
-package-install ffmpeg || retval=1
+package_install ffmpeg || retval=1
 
 # Installing soundconverter
-package-install soundconverter || retval=1
+package_install soundconverter || retval=1
 
 # Installing puddletag (MP3 tags edition)
-package-install puddletag || retval=1
+package_install puddletag || retval=1
 
 # Replace the default picture reader
-package-remove shotwell shotwell-common || retval=1
-package-install gimp || retval=1
-package-install feh || retval=1
+package_remove shotwell shotwell-common || retval=1
+package_install gimp || retval=1
+package_install feh || retval=1
 
 # Install & configure ImageMagick
-if package-install imagemagick; then
+if package_install imagemagick; then
     start_doing "Configuring imagemagick"
     POLICY_FILE="/etc/ImageMagick-6/policy.xml"
     sed -i 's/\(.*policy domain="resource" name="memory" value="\).*\(".*\)/\11GiB\2/g' $POLICY_FILE
@@ -61,7 +65,7 @@ else
 fi
 
 # Install Hugin (to build panoramas)
-package-install hugin || retval=1
+package_install hugin || retval=1
 
 # Return value
 exit $retval

@@ -1,15 +1,15 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Cleaning system
 start_doing "Cleaning system"
-package-cache-clean
-if package-remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') &> /dev/null; then
+package_cache_clean
+if package_remove $(dpkg --get-selections | grep deinstall | awk '{print $1}') > /dev/null 2>&1; then
     log "useless apt packages cleaned"
     finished_doing "$OK" "Apt cache and useless packages cleaned"
 else
@@ -19,7 +19,7 @@ else
 fi
 
 # Updating system
-package-upgrade || retval=1
+package_upgrade || retval=1
 
 # Return value
 exit $retval

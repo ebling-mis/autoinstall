@@ -1,19 +1,19 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing firmware-linux
-package-install firmware-linux || retval=1
+package_install firmware-linux || retval=1
 
 # Installing WiFi drivers if needed
 # If lspci doesn't exist there is no PCI and no wireless card (RaspberryPi)
 if lspci 2> /dev/null | grep -qi "wifi\|wireless"; then
     log "a WiFi network adapter has been detected"
-    package-install firmware-iwlwifi || retval=1
+    package_install firmware-iwlwifi || retval=1
 else
     log "no WiFi network adapter detected, skipping iwlwifi installation"
 fi
@@ -22,16 +22,16 @@ fi
 # Same remark for lspci as above.
 if lspci 2> /dev/null | grep -qi "realtek"; then
     log "one or several Realtek PCI components have been detected"
-    package-install firmware-realtek || retval=1
+    package_install firmware-realtek || retval=1
 else
     log "no Realtek PCI components detected, skipping firmware-realtek"
 fi
 
 # Installing NTFS driver
-package-install ntfs-3g || retval=1
+package_install ntfs-3g || retval=1
 
 # Installing FAT drivers
-package-install dosfstools mtools || retval=1
+package_install dosfstools mtools || retval=1
 
 # Remove /media/usbX from /etc/fstab
 if grep -qi "/media/usb" /etc/fstab; then

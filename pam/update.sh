@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="limits.conf"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Reconfigure resource limits to users
 start_doing "Updating pam configuration"
-if ! diff limits.conf /etc/security/limits.conf &> /dev/null; then
+if ! diff limits.conf /etc/security/limits.conf > /dev/null 2>&1; then
     cp limits.conf /etc/security/limits.conf
     log "pam configuration updated"
     finished_doing "$OK" "Configuration updated: pam"

@@ -1,13 +1,13 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="vimrc lustre.vim"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing and configuring vim
-if package-install vim; then
+if package_install vim; then
     start_doing "Configuring vim"
     # Export vim $VIM and $VIMRUNTIME variables
     # http://vim.wikia.com/wiki/Find_VIMRUNTIME_in_a_bash_script
@@ -20,9 +20,9 @@ if package-install vim; then
         VIMRC=$(file $VIMRC | awk '{print $5}')
     fi
     # Copy configuration files
-    cp vimrc $VIMRC &> /dev/null
+    cp -f vimrc $VIMRC
     # Syntax files
-    cp lustre.vim $VIMRUNTIME/syntax/lustre.vim &> /dev/null
+    cp -f lustre.vim $VIMRUNTIME/syntax/lustre.vim
     if [ -f $VIMRUNTIME/syntax/lustre.vim ]; then
         sed -i "s/filetype=ada/filetype=lustre/g" $VIMRC
         log "new vim configuration files installed"

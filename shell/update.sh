@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="bash.bashrc"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Reconfiguring bash
 start_doing "Updating bash configuration"
-if ! diff bash.bashrc /etc/bash.bashrc &> /dev/null; then
+if ! diff bash.bashrc /etc/bash.bashrc > /dev/null 2>&1; then
     cp bash.bashrc /etc/bash.bashrc
     log "bash configuration updated"
     finished_doing "$OK" "Configuration updated: bash"

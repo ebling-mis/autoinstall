@@ -1,43 +1,43 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Analyzing kernel
-echo -en "$INFO Analyzing kernel...\n"
+printf "$INFO Analyzing kernel...\n"
 kernfile=`readlink -f /vmlinuz`
 kernel=`dpkg -S $kernfile | awk -F : '{print $1}'`
 apt-cache policy $kernel
-echo -en "$REQ Press Enter to continue "
-read
+printf "$REQ Press Enter to continue "
+read dummy
 
 # Analyzing services
-echo -en "$INFO Analyzing services...\n"
+printf "$INFO Analyzing services...\n"
 for i in `lsof -i | grep LISTEN | cut -d " " -f 1 | sort -u`; do
     user=`lsof -i | grep LISTEN | grep $i | sed 's?\( \)\{1,\}?\1?g' | cut -d " " -f 3 | uniq`
     pack=`dpkg -S $i | grep bin | cut -f 1 -d : | uniq | head -n 1`
-    echo -en " > Service $i (paquet: $pack) démarré en $user";
+    printf " > Service $i (paquet: $pack) démarré en $user";
     init=`dpkg -L $pack | grep init.d/`
     if [ ! -z "$init" ]; then
-        echo -en " par $init"
+        printf " par $init"
     fi
-    echo ""
+    printf "\n"
 done
-echo -en "$REQ Press Enter to continue "
-read
+printf "$REQ Press Enter to continue "
+read dummy
 
 # Analyzing running services
-echo -en "$INFO Analyzing running services...\n"
+printf "$INFO Analyzing running services...\n"
 netstat -lp --inet | less
 #netstat -a
-echo -en "$REQ Press Enter to quit "
-read
+printf "$REQ Press Enter to quit "
+read dummy
 
 # Analyzing open ports
-#echo -e "$INFO Analyzing open ports..."
+#printf "$INFO Analyzing open ports...\n"
 # http://nmap.org/man/fr/man-port-scanning-techniques.html
 # Options for nmap :
 #  -sS: TCP scan using SYN flag (-sT if not superuser)

@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES="gitconfig"
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Reconfiguring git
 start_doing "Updating git configuration"
-if ! diff gitconfig /etc/gitconfig &> /dev/null; then
+if ! diff gitconfig /etc/gitconfig > /dev/null 2>&1; then
     cp gitconfig /etc/gitconfig
     log "git configuration updated"
     finished_doing "$OK" "Configuration updated: git"

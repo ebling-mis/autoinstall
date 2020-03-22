@@ -1,8 +1,10 @@
+#!/bin/false
+
 #############################################
 #          Autoinstall environment          #
 #############################################
 
-# This bash file loads the user variables and functions needed to run the
+# This shell script loads the user variables and functions needed to run the
 # autoinstall scripts and execute some target-independant code. It should NOT
 # be edited by the normal user.
 
@@ -11,9 +13,9 @@ SELF_CONF_FILE=".autoinstall.lock"
 
 
 # Load configuration
-. $USER_CONF_FILE || exit 1
-. functions.sh || exit 1
-[ -f $SELF_CONF_FILE ] && . $SELF_CONF_FILE
+. ./$USER_CONF_FILE || exit 1
+. ./functions.sh || exit 1
+[ -f $SELF_CONF_FILE ] && . ./$SELF_CONF_FILE
 
 # Colors variables
 UNKNOWN="[    ]"

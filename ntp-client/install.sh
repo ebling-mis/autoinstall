@@ -1,17 +1,17 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing ntp-client
-if package-install ntp; then
+if package_install ntp; then
     # NTP default configuration is only a client one
     start_doing "Synchronizing the system clock"
     systemctl stop ntp.service
-    if ntpd -g &> /dev/null; then
+    if ntpd -g > /dev/null 2>&1; then
         log "ntp time synchronization successful"
         finished_doing "$OK" "System clock synchronized via NTP"
     else

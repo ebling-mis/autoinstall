@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Remove /media/usbX from /etc/fstab
 if grep -qi "/media/usb" /etc/fstab; then

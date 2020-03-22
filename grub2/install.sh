@@ -1,13 +1,13 @@
-#!/bin/bash
+#!/bin/sh
 
 # Dependancies
 DEPENDENCIES=""
 
 # Load environment
-. env.sh || exit 1
+. ./env.sh || exit 1
 
 # Installing binutils (to provide the strings command)
-package-install binutils || retval=1
+package_install binutils || retval=1
 
 # Exit immediately if GRUB is not installed
 start_doing "Checking bootloader"
@@ -61,10 +61,10 @@ fi
 start_doing "Creating grub2 password"
 if [ $(grep -ic pbkdf2 /etc/grub.d/00_header) -eq 0 ]; then
     # Asking for a login & a password if not defined
-    required-var GRUB2_LOGIN "grub2 login"
-    required-var GRUB2_PASSWD "grub2 password" --passwd
+    required_var GRUB2_LOGIN "grub2 login"
+    required_var GRUB2_PASSWD "grub2 password" --passwd
     # Creating password
-    echo -e "$GRUB2_PASSWD\n$GRUB2_PASSWD" > .grub2.tmp
+    printf "${GRUB2_PASSWD}\n${GRUB2_PASSWD}" > .grub2.tmp
     GRUB2_PASSWD_HASH=$(grub-mkpasswd-pbkdf2 < .grub2.tmp | grep pbkdf2 | sed -e 's/.* \(grub\.pbkdf2\.sha.*\)/\1/g')
     if [ -n $GRUB2_PASSWD_HASH ]; then
         echo "cat << EOF
@@ -91,7 +91,7 @@ fi
 # (extended partitions). The bug is reported (#773260), but not fixed yet.
 start_doing "Applying new grub2 configuration"
 dmesg --console-off # Disable dmesg
-if update-grub &> /dev/null; then
+if update-grub > /dev/null 2>&1; then
     log "udpate-grub successfull"
     finished_doing "$OK" "New grub2 configuration successfully applied"
     dmesg --console-on # Re-enable dmesg
