@@ -19,8 +19,8 @@ else
     retval=1
 fi
 
-# Installing the french version of manpages
-package_install manpages-fr manpages-fr-dev || retval=1
+# Installing manpages
+package_install manpages manpages-dev || retval=1
 
 # Return value
 exit $retval
