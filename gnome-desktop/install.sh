@@ -63,6 +63,8 @@ package_remove gnome-photos simple-scan gnome-documents gnome-music gnome-sound-
 package_remove vinagre vino || retval=1
 # Nettool (Network diagnostic for GNOME)
 package_remove gnome-nettool || retval=1
+# Bluetooth
+package_remove gnome-bluetooth || retval=1
 # Logs viewers
 package_remove gnome-system-log gnome-logs || retval=1
 # Package manager (graphical)
