@@ -1,51 +1,28 @@
 #!/bin/sh
 
 # Dependancies
-DEPENDENCIES="minecraft.desktop launcher.jar minecraft256.png mcedit-unified.desktop mcedit-unified256.png"
+DEPENDENCIES="mcedit-unified.desktop mcedit-unified256.png"
 
 # Load environment
 . ./env.sh || exit 1
 
 if [ "$install_games" = "true" ]; then
     # Install Minecraft
-    start_doing "Installing package minecraft"
-    mkdir -p /opt/minecraft
-    chown root:root /opt/minecraft
-    chmod a+rx /opt/minecraft
-
-    cp launcher.jar /opt/minecraft/
-    cp minecraft256.png /opt/minecraft/
-    chown root:root /opt/minecraft/*
-    chmod a+r /opt/minecraft/*
-
-    cp minecraft.desktop /usr/share/applications/
-    chown root:root /usr/share/applications/minecraft.desktop
-    chmod a+r /usr/share/applications/minecraft.desktop
-    finished_doing "$OK" "Package installation completed: minecraft"
-
-
-    # Install Minecraft Mapcrafter
-    if [ $(grep -ic mapcrafter /etc/apt/sources.list) -eq 0 ]; then
-        start_doing "Adding Mapcrafter repository to sources.list"
-        log "updating APT sources.list with Mapcrafter repository"
-        cat <<EOT >> /etc/apt/sources.list
-# Minecraft Mapcrafter
-deb http://packages.mapcrafter.org/debian $(lsb_release -sc) main
-
-EOT
-        if ! wget --max-redirect=0 -O - https://packages.mapcrafter.org/debian/keyring.gpg 2> /dev/null | apt-key add - > /dev/null 2>&1; then
-            log "error: cannot add Mapcrafter key to APT"
-            finished_doing "$FAIL" "Failed to add Mapcrafter repository to sources.list!"
-        else
-            package_update
-            finished_doing "$OK" "Mapcrafter repository now part of APT sources.list"
-        fi
+    start_doing "Downloading minecraft-launcher"
+    installer=/tmp/minecraft-launcher.deb
+    if ! wget --max-redirect=0 -O $installer https://launcher.mojang.com/download/Minecraft.deb > /dev/null 2>&1; then
+        log "error: cannot download minecraft-launcher from launcher.mojang.com"
+        finished_doing "$FAIL" "Failed to download minecraft-launcher from launcher.mojang.com!"
+    else
+        log "downloaded latest minecraft-launcher from launcher.mojang.com"
+        finished_doing "$OK" "Downloaded package minecraft-launcher"
+        package_install_from_deb "minecraft-launcher" $installer || retval=1
+        rm -f $installer
     fi
-    package_install mapcrafter
 
 
     # Install MCedit prerequisites
-    package_install python-pygame python-opengl python-yaml python-numpy python-xlib || retval=1
+    package_install python-pygame python-opengl python-yaml python-numpy python-xlib python-pillow || retval=1
     easy_install ftputil > /dev/null 2>&1
     log "installed ftputil"
 

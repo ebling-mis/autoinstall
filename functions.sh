@@ -203,6 +203,23 @@ package_install() {
 
     return 0
 }
+# $1: package human-readable name
+# $2: .deb file
+package_install_from_deb() {
+    [ $# -gt 0 ] || return 1
+    log "package installation request: $1 (from DEB file $2)"
+    start_doing "Installing package $1"
+    if apt install $2 > /dev/null 2>&1; then
+        log "package installation completed: $*"
+        finished_doing "$OK" "Package installation completed: $1"
+    else
+        log "error: failed to install: $*"
+        finished_doing "$FAIL" "Package installation failed: $1"
+        return 1
+    fi
+
+    return 0
+}
 package_remove() {
     [ $# -eq 0 ] && return 0 # exit immediately if nothing to purge
     log "package removal request: $*"
