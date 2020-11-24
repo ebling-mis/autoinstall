@@ -29,11 +29,23 @@ EOT
 fi
 package_install libdvdcss2
 
-# Replacing the default music reader
+# Remove the default music reader
 package_remove banshee || retval=1
 package_remove rhythmbox || retval=1
 package_remove goobox || retval=1 # default minimal CD reader
-package_install gmusicbrowser || retval=1
+
+# Install DeaDBeeF
+start_doing "Downloading deadbeef"
+installer=/tmp/deadbeef-static_1.8.4-1_amd64.deb.deb
+if ! wget -O $installer https://sourceforge.net/projects/deadbeef/files/travis/linux/1.8.4/deadbeef-static_1.8.4-1_amd64.deb/download > /dev/null 2>&1; then
+    log "error: cannot download deadbeef from sourceforge.net"
+    finished_doing "$FAIL" "Failed to download deadbeef from sourceforge.net!"
+else
+    log "downloaded deadbeef from sourceforge.net"
+    finished_doing "$OK" "Downloaded package deadbeef"
+    package_install_from_deb "deadbeef" $installer || retval=1
+    #rm -f $installer
+fi
 
 # Install a minimal audio/video converter
 package_install ffmpeg || retval=1
