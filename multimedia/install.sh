@@ -76,6 +76,9 @@ else
     retval=1
 fi
 
+# Install Darktable (to process RAW files)
+package_install darktable || retval=1
+
 # Install Hugin (to build panoramas)
 package_install hugin || retval=1
 
