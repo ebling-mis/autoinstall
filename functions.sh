@@ -87,6 +87,10 @@ required_var() {
 ###########################################################################
 # PACKAGE MANAGER INTERFACE
 
+# Export this to avoid interactive prompts during package installation or
+# update.
+export DEBIAN_FRONTEND=noninteractive
+
 check_dependancy() {
     if ! which $1 > /dev/null 2>&1; then
         finished_doing "$FAIL" "Missing dependancy: $1"

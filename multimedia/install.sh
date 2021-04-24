@@ -11,23 +11,22 @@ package_remove totem || retval=1
 package_install vlc || retval=1
 
 # Add packages required to read a DVD
-if [ $(grep -ic videolan /etc/apt/sources.list) -eq 0 ]; then
-    start_doing "Adding VideoLAN repository to sources.list"
-    log "updating APT sources.list with VideoLAN repository"
-    cat <<EOT >> /etc/apt/sources.list
-# VideoLAN repository, required to read DVD
-deb http://download.videolan.org/pub/debian/stable/ /
-
-EOT
-    if ! wget --max-redirect=0 -O - http://download.videolan.org/pub/debian/videolan-apt.asc 2> /dev/null | apt-key add - > /dev/null 2>&1; then
-        log "error: cannot add VideoLAN key to APT"
-        finished_doing "$FAIL" "Failed to add VideoLAN repository to sources.list!"
+if package_install libdvd-pkg; then
+    start_doing "Configuring libdvdcss2"
+    TMP_FILE=$(mktemp)
+    if ! dpkg-reconfigure -fnoninteractive libdvd-pkg > $TMP_FILE 2>&1; then
+        log "error: cannot configure libdvdcss2"
+        logtmpfile $TMP_FILE
+        finished_doing "$FAIL" "Failed to configure libdvdcss2!"
+        retval=1
     else
-        package_update
-        finished_doing "$OK" "VideoLAN repository now part of APT sources.list"
+        log "configured libdvdcss2"
+        finished_doing "$OK" "Package configuration completed: libdvdcss2"
     fi
+    rm -f $TMP_FILE
+else
+    retval=1
 fi
-package_install libdvdcss2
 
 # Remove the default music reader
 package_remove banshee || retval=1
