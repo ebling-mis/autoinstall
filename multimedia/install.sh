@@ -35,15 +35,15 @@ package_remove goobox || retval=1 # default minimal CD reader
 
 # Install DeaDBeeF
 start_doing "Downloading deadbeef"
-installer=/tmp/deadbeef-static_1.8.4-1_amd64.deb.deb
-if ! wget -O $installer https://sourceforge.net/projects/deadbeef/files/travis/linux/1.8.4/deadbeef-static_1.8.4-1_amd64.deb/download > /dev/null 2>&1; then
+installer=/tmp/deadbeef.deb
+if ! wget -O $installer https://sourceforge.net/projects/deadbeef/files/travis/linux/1.8.7/deadbeef-static_1.8.7-1_amd64.deb/download > /dev/null 2>&1; then
     log "error: cannot download deadbeef from sourceforge.net"
     finished_doing "$FAIL" "Failed to download deadbeef from sourceforge.net!"
 else
     log "downloaded deadbeef from sourceforge.net"
     finished_doing "$OK" "Downloaded package deadbeef"
     package_install_from_deb "deadbeef" $installer || retval=1
-    #rm -f $installer
+    rm -f $installer
 fi
 
 # Install a minimal audio/video converter
