@@ -74,6 +74,7 @@ update: $(CONFIGURATION)
 	-@pam/update.sh
 	-@apt/update.sh
 	-@firefox/update.sh
+	-@multimedia/update.sh
 	-@./post-install.sh --update # post-install
 
 $(CONFIGURATION): generate-conf.sh

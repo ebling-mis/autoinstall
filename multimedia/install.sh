@@ -76,7 +76,13 @@ else
 fi
 
 # Install Darktable (to process RAW files)
-package_install darktable || retval=1
+if package_install darktable liblensfun-bin; then
+    start_doing "Updating LensFun correction database"
+    lensfun-update-data > /dev/null 2>&1
+    finished_doing "$OK" "LensFun correction database up-to-date"
+else
+    retval=1
+fi
 
 # Install Hugin (to build panoramas)
 package_install hugin || retval=1
