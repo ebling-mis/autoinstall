@@ -1,10 +1,22 @@
 #!/bin/sh
 
 # Dependancies
-DEPENDENCIES="limits.conf"
+DEPENDENCIES="access.conf limits.conf"
 
 # Load environment
 . ./env.sh || exit 1
+
+# Prevent direct root login from any tty, force the use of su.
+start_doing "Disabling root login"
+if sed -i -e 's?^# *\(.*pam_access.so.*\)$?\1?1' /etc/pam.d/login; then
+    log "pam_access.so now enabled in /etc/pam.d/login"
+    cp access.conf /etc/security/access.conf
+    finished_doing "$OK" "Disabled direct root login from any tty"
+else
+    log "error: could not enabled pam_access.so"
+    finished_doing "$FAIL" "Could not restrict root login!"
+    retval=1
+fi
 
 # Restricting su command to group adm if it is not empty
 start_doing "Restricting su command to members of group adm"
