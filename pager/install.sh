@@ -9,7 +9,8 @@ DEPENDENCIES=""
 # Installing and configuring less as default pager
 if package_install less; then
     start_doing "Configuring less"
-    if update-alternatives --set pager /bin/less > /dev/null 2>&1; then
+    pager_alternative=$(update-alternatives --list pager | grep less)
+    if update-alternatives --set pager $pager_alternative > /dev/null 2>&1; then
         log "less set as default pager"
         finished_doing "$OK" "Package configuration completed: less"
     else
