@@ -75,18 +75,6 @@ else
     retval=1
 fi
 
-# Preventing root login from all tty by emptying /etc/securetty
-# /etc/securetty contains a list of all tty where root can log in
-start_doing "Configuring root login"
-if [ $(wc "/etc/securetty" -c | cut -f 1 -d ' ') -ne 0 ]; then
-    mv -f /etc/securetty /etc/securetty.old
-    touch /etc/securetty
-    log "new empty file /etc/securetty to prevent root login in any tty"
-else
-    log "/etc/securetty is already empty, skipping"
-fi
-finished_doing "$OK" "Disable direct root login from any tty"
-
 # Adding existing users to adm group
 start_doing "Creating adm group"
 addgroup adm > /dev/null 2>&1
