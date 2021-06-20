@@ -18,20 +18,26 @@ else
     finished_doing "$OK" "Command su restricted to members of group 'adm'"
 fi
 
-# Installing libpam-cracklib to provide password constraints (length,
-# complexity, ...) alongside with the french & american dictionnaries
-if package_install libpam-cracklib wfrench wamerican; then
-    start_doing "Configuring libpam-cracklib"
-    update-cracklib > /dev/null 2>&1
-    # During installation, cracklib automatically changes the right
+# Installing libpam-pwquality to provide password constraints (length,
+# complexity, ...) in replacement of the former libpam-cracklib.
+# See https://debian-facile.org/doc:securite:passwd:libpam-pwquality
+if package_install libpam-pwquality libpwquality-tools; then
+    start_doing "Configuring libpam-pwquality"
+    # During installation, pwquality automatically changes the right
     # entry in /etc/pam.d/common-password: we check this
-    if [ $(cat /etc/pam.d/common-password | grep -E '^password.*pam_cracklib.so.*$' | wc -l) -eq 1 ]; then
-        log "libpam-cracklib configuration successful"
-        log "passwords can be checked with <echo \"pass\" | cracklib-check>"
-        finished_doing "$OK" "Package configuration completed: libpam-cracklib"
+    if [ $(cat /etc/pam.d/common-password | grep -E '^password.*pam_pwquality.so.*$' | wc -l) -eq 1 ]; then
+        # Strengthen default rules:
+        #   difok=3         max 3 characters in common with previous password
+        #   minlen=8        minimal length of the password
+        #   minclass=2      at least 2 characters classes required
+        #   dictcheck=1     password cannot be a dictionnary word
+        sed -i 's?^\(password.*pam_pwquality.so.*\)$?\1 difok=3 minlen=8 minclass=2 dictcheck=1?1' /etc/pam.d/common-password
+        log "libpam-pwquality configuration successful"
+        log "passwords can be checked with pwscore"
+        finished_doing "$OK" "Package configuration completed: libpam-pwquality"
     else
-        log "error: libpam-cracklib has not been activated in /etc/pam.d/common-password"
-        finished_doing "$FAIL" "libpam-cracklib installed, but not activated in /etc/pam.d/common-password!"
+        log "error: libpam-pwquality has not been activated in /etc/pam.d/common-password"
+        finished_doing "$FAIL" "libpam-pwquality installed, but not activated in /etc/pam.d/common-password!"
         retval=1
     fi
 else
@@ -40,10 +46,9 @@ fi
 
 # Force user passwords expiration
 start_doing "Forcing user passwords expiration"
+rm -rf /home/lost+found/
 if [ "$reset_user_passwords" = "true" ]; then
-    rm -rf /home/lost+found/
-    for user in `ls /home`
-    do
+    for user in `ls /home`; do
         passwd -e $user > /dev/null 2>&1
         log "User '$user' has been requested to change password"
     done
