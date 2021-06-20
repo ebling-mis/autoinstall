@@ -75,6 +75,10 @@ package_remove transmission transmission-common transmission-gtk || retval=1
 package_remove gnome-weather || retval=1
 # Gnome TODO
 package_remove gnome-todo || retval=1
+# Inputs mediums
+package_remove im-config || retval=1
+# Parental control
+package_remove malcontent malcontent-gui || retval=1
 
 # Completing GNOME desktop installation
 package_install libnotify-bin || retval=1
@@ -82,7 +86,7 @@ package_install gnome-control-center || retval=1
 package_install gnome-tweak-tool || retval=1
 package_install network-manager network-manager-gnome || retval=1
 package_install nautilus || retval=1
-package_install meld nautilus-compare || retval=1
+package_install meld || retval=1
 package_install gedit || retval=1
 package_install file-roller || retval=1
 package_install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1
@@ -90,8 +94,7 @@ package_install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-he
 # Copying script to /home/
 start_doing "Installing user gnomeconfig scripts"
 rm -rf /home/lost+found/
-for user in `ls /home`
-do
+for user in `ls /home`; do
     cp gnomeconfig.sh /home/$user/gnomeconfig.sh
     chown $user:$user /home/$user/gnomeconfig.sh
     chmod 750 /home/$user/gnomeconfig.sh

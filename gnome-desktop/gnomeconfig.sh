@@ -1,20 +1,22 @@
-#!/bin/sh
+#!/bin/bash
 
 # Configuration script for GNOME
 # Use 'gsettings list-recursively' to show a list of commands
 
 gsettings set org.gnome.desktop.background show-desktop-icons false > /dev/null 2>&1 || echo "WARN: $LINENO"
 
+gsettings set org.gnome.desktop.calendar show-weekdate true > /dev/null 2>&1 || echo "WARN: $LINENO"
+
 gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'fr+latin9')]" > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.interface clock-format '24h' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.interface clock-show-date true > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.desktop.interface clock-show-weekday true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.interface clock-show-seconds false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.interface enable-animations true > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 gsettings set org.gnome.desktop.media-handling automount-open false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.media-handling automount false > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.desktop.notifications show-banners false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy remove-old-temp-files true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy old-files-age 14 > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy remove-old-trash-files true > /dev/null 2>&1 || echo "WARN: $LINENO"
@@ -51,6 +53,8 @@ gsettings set org.gnome.gedit.preferences.print print-syntax-highlighting false 
 gsettings set org.gnome.login-screen disable-user-list true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.login-screen enable-smartcard-authentication false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.login-screen enable-fingerprint-authentication false > /dev/null 2>&1 || echo "WARN: $LINENO"
+
+gsettings set org.gnome.mutter workspaces-only-on-primary false > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 gsettings set org.gnome.nautilus.preferences always-use-location-entry true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' > /dev/null 2>&1 || echo "WARN: $LINENO"
