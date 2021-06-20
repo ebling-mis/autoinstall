@@ -9,9 +9,8 @@ the software setup.
 
 Currently supported versions include:
 
-  * Debian 9 _(Stretch)_
   * Debian 10 _(Buster)_
-  * Raspbian (partially)
+  * Debian 11 _(Bullseye)_
 
 
 ## Prerequisites
@@ -42,19 +41,18 @@ It is recommanded to clone the AutoInstall repository somewhere in the /root
 directory of the computer.
 
 ### Philosophy
-The AutoInstall distinguishes two major installation templates:
+The AutoInstall purpose is to help system administrators to install (or reinstall)
+computers for end-users, ie. what we call _client_ computers.
+A _client_ will have a graphical user interface (GNOME Desktop in our case)
+providing several tools such as a web browser, audio/video readers, an office
+suite, ...
 
- * the _client_ will have a graphical user interface (GNOME Desktop in our
-   case) providing several tools such as a web browser, audio/video readers,
-   an office suite, ...
- * the _server_ will expose routing capabilities (it will consequently have two
-   network interfaces, one connected to the Internet and the other to a Local
-   Area Network, or LAN) as long as DNS, DHCP and SSH servers.
+The AutoInstall cannot be used to install computers acting as _servers_.
 
 
 ## API
 
-This paragraph briefly describes the public API of the AutoInstall v3.X _Caliper_.
+This paragraph briefly describes the public API of the AutoInstall v4.X _Drill_.
 
 ### Invocation
 The AutoInstall is invoked through a Makefile providing at least the following
