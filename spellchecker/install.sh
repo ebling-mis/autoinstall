@@ -12,7 +12,7 @@ package_install aspell-en || retval=1
 
 # Installing MySpell, used by Firefox/Thunderbird
 package_install myspell-fr || retval=1
-package_install myspell-en-gb || retval=1
+package_install myspell-dictionary-en || retval=1
 
 ## TODO: LanguageTool
 
