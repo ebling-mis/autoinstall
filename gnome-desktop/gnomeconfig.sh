@@ -4,6 +4,9 @@
 # Use 'gsettings list-recursively' to show a list of commands
 
 gsettings set org.gnome.desktop.background show-desktop-icons false > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.desktop.background primary-color "#00000000" > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.desktop.background secondary-color "#00000000" > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.desktop.background color-shading-type "solid" > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 gsettings set org.gnome.desktop.calendar show-weekdate true > /dev/null 2>&1 || echo "WARN: $LINENO"
 
