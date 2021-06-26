@@ -59,6 +59,7 @@ package_install puddletag || retval=1
 package_remove shotwell shotwell-common || retval=1
 package_install gimp || retval=1
 package_install feh || retval=1
+package_install exiv2 || retval=1
 
 # Install & configure ImageMagick
 if package_install imagemagick; then
