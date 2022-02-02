@@ -1,6 +1,7 @@
 [user]
 [alias]
     st = status
+    co = checkout
     wc = whatchanged --graph --decorate --oneline
     history = log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(yellow)%h%C(reset) %C(green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)[%an]%C(reset)%C(bold yellow)%d%C(reset)' --all
 [core]
@@ -12,6 +13,8 @@
     ui = true
 [push]
     default = simple
+[pull]
+    rebase = false
 [diff]
     renames = true
 [help]
