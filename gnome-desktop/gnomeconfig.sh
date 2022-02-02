@@ -96,6 +96,15 @@ else
     gsettings set org.gnome.shell favorite-apps "['firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" > /dev/null 2>&1 || echo "WARN: $LINENO"
 fi
 
+# KeePassXC configuration
+if [ -f $HOME/.config/keepassxc/keepassxc.ini ]; then
+    echo "" >> $HOME/.config/keepassxc/keepassxc.ini
+    echo "[Browser]" >> $HOME/.config/keepassxc/keepassxc.ini
+    echo "AllowExpiredCredentials=true" >> $HOME/.config/keepassxc/keepassxc.ini
+    echo "Enabled=true" >> $HOME/.config/keepassxc/keepassxc.ini
+    echo "SearchInAllDatabases=true" >> $HOME/.config/keepassxc/keepassxc.ini
+fi
+
 # Informations
 echo "Please edit ~/.config/user-dirs.dirs to configure your directories."
 
