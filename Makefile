@@ -72,6 +72,7 @@ update: $(CONFIGURATION)
 	-@shell/update.sh
 	-@vim/update.sh
 	-@pam/update.sh
+	-@ssh-server/update.sh
 	-@apt/update.sh
 	-@firefox/update.sh
 	-@multimedia/update.sh
