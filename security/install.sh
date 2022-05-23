@@ -48,7 +48,8 @@ finished_doing "$OK" "New permissions set on cron tables"
 # Updating kernel's security parameters
 start_doing "Updating kernel's security parameters"
 cp sysctl.conf /etc/sysctl.conf
-if sysctl -p > /dev/null 2>&1; then # Restart services using /etc/sysctl.conf
+sed -i 's?_IFACE_WEB_?'"$IFACE_WEB"'?g' /etc/sysctl.conf
+if sysctl --system > /dev/null 2>&1; then # Restart services using /etc/sysctl.conf
     log "new kernel's parameters file installed in /etc/sysctl.conf"
     finished_doing "$OK" "New kernel's security parameters applied"
 else
