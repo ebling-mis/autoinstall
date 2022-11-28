@@ -28,6 +28,24 @@ else
     retval=1
 fi
 
+# Add packages required to extract (rip) an audio CD
+if package_install abcde; then
+    start_doing "Configuring abcde"
+    ABCDE_CONFIG_FILE="/etc/abcde.conf"
+    sed -i 's/^#\?PADTRACKS=.*/PADTRACKS=y/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?FLAC=.*/FLAC=flac/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?OUTPUTTYPE=.*/OUTPUTTYPE=flac/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?OUTPUTFORMAT=.*/OUTPUTFORMAT='"'"'\${ARTISTFILE}\/\${ALBUMFILE}\/\${TRACKNUM}. \${TRACKFILE}'"'"'/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?ONETRACKOUTPUTFORMAT=.*/ONETRACKOUTPUTFORMAT=\$OUTPUTFORMAT/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?ALBUMARTFILE=.*/ALBUMARTFILE="cover.jpg"/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?ALBUMARTTYPE=.*/ALBUMARTTYPE="JPEG"/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?CONVERTOPTS=.*/CONVERTOPTS="-colorspace RGB -resize 500x500>"/g' $ABCDE_CONFIG_FILE
+    sed -i 's/^#\?EJECTCD=.*/EJECTCD=y/g' $ABCDE_CONFIG_FILE
+    finished_doing "$OK" "Package configuration completed: abcde"
+else
+    retval=1
+fi
+
 # Remove the default music reader
 package_remove banshee || retval=1
 package_remove rhythmbox || retval=1
@@ -46,8 +64,9 @@ else
     rm -f $installer
 fi
 
-# Install a minimal audio/video converter
+# Install minimal audio/video codecs
 package_install ffmpeg || retval=1
+package_install flac || retval=1
 
 # Installing soundconverter
 package_install soundconverter || retval=1
