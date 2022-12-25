@@ -56,7 +56,7 @@ client-install: common-install
 	-@./post-install.sh # post-install
 
 .PHONY: ssh-server-install
-ssh-server-install: pre-install /etc/init.d/firewall
+ssh-server-install: pre-install
 	-@ssh-server/install.sh
 	-@./post-install.sh # post-install
 
