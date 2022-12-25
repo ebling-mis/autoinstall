@@ -81,8 +81,6 @@ set spelllang=fr
 
 " AUTOCOMMANDS FOR SPECIFIC FILES {
 if has("autocmd")
-  " Lustre: use Ada syntax highlighting or define a new one in /usr/share/vim/vimXX/syntax/lustre.vim
-  autocmd BufNewFile,BufRead,Filetype *.lus set filetype=ada
   autocmd BufNewFile,BufRead,Filetype *.log set filetype=messages
   autocmd BufNewFile,BufRead,Filetype Makefile* set noexpandtab " Makefiles need tabs, not spaces
 endif

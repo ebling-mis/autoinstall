@@ -12,7 +12,7 @@ package_install nftables || retval=1
 # Installing the firewall script
 start_doing "Configuring package nftables"
 cp nftables.conf /etc/nftables.conf
-chmod 700 /etc/nftables.conf
+chmod 600 /etc/nftables.conf
 chown root:root /etc/nftables.conf
 log "installed /etc/nftables.conf"
 

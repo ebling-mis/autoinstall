@@ -92,7 +92,7 @@ required_var() {
 export DEBIAN_FRONTEND=noninteractive
 
 check_dependancy() {
-    if ! which $1 > /dev/null 2>&1; then
+    if ! command -v $1 > /dev/null 2>&1; then
         finished_doing "$FAIL" "Missing dependancy: $1"
         exit 1
     fi

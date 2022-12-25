@@ -16,7 +16,7 @@ Protocol 2                              # Protocol to accept
 HostKey /etc/ssh/ssh_host_rsa_key       # RSA key for protocol 2
 #HostKey /etc/ssh/ssh_host_dsa_key       # DSA key for protocol 2
 #HostKey /etc/ssh/ssh_host_ecdsa_key     # ECDSA key for protocol 2
-#HostKey /etc/ssh/ssh_host_ed25519_key   # EdDSA key for protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key   # EdDSA key for protocol 2
 # }
 
 # DAEMON {
@@ -52,7 +52,7 @@ GSSAPIAuthentication no                 # Authentication based on GSSAPI
 #GSSAPICleanupCredentials yes
 HostbasedAuthentication no              # Authentication based on rhosts (protocol 2)
 IgnoreRhosts yes                        # Don't read the user's ~/.rhosts and ~/.shosts fiiles
-#IgnoreUserKnownHosts yes                # Ignore the user's~/.ssh/known_hosts file during host-based authentication
+#IgnoreUserKnownHosts yes                # Ignore the user's ~/.ssh/known_hosts file during host-based authentication
 # }
 
 # SESSION {

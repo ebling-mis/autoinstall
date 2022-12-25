@@ -29,10 +29,11 @@ done
 printf "$REQ Press Enter to continue "
 read dummy
 
-# Analyzing running services
-printf "$INFO Analyzing running services...\n"
-netstat -lp --inet | less
-#netstat -a
+# Analyzing listening sockets
+printf "$INFO Checking listening IPv4 sockets...\n"
+ss -lp --ipv4 | less
+printf "$INFO Checking listening IPv6 sockets...\n"
+ss -lp --ipv6 | less
 printf "$REQ Press Enter to quit "
 read dummy
 

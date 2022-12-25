@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Dependancies
-DEPENDENCIES="vimrc lustre.vim"
+DEPENDENCIES="vimrc"
 
 # Load environment
 . ./env.sh || exit 1
@@ -9,7 +9,7 @@ DEPENDENCIES="vimrc lustre.vim"
 # Reconfiguring vim
 start_doing "Updating vim configuration"
 if [ -x /usr/bin/vim ]; then
-    # Export vim $VIM and $VIMRUNTIME variables
+    # Retrieve value of $VIM and $VIMRUNTIME variables
     # http://vim.wikia.com/wiki/Find_VIMRUNTIME_in_a_bash_script
     VIM=`vim -e -T dumb --cmd 'exe "set t_cm=\<C-M>"|echo $VIM|quit' | tr -d '\015' `
     VIMRUNTIME=`vim -e -T dumb --cmd 'exe "set t_cm=\<C-M>"|echo $VIMRUNTIME|quit' | tr -d '\015' `
@@ -22,14 +22,6 @@ if [ -x /usr/bin/vim ]; then
     # Update config files if needed
     if ! diff vimrc $VIMRC > /dev/null 2>&1; then
         cp -f vimrc $VIMRC
-        # Syntax files
-        cp -f lustre.vim $VIMRUNTIME/syntax/lustre.vim
-        if [ -f $VIMRUNTIME/syntax/lustre.vim ]; then
-            sed -i "s/filetype=ada/filetype=lustre/g" $VIMRC
-            log "new vim configuration files installed"
-        else
-            log "warning: missing lustre syntax file for vim"
-        fi
         finished_doing "$OK" "Configuration updated: vim"
     else
         log "vim configuration up-to-date, nothing to do"
