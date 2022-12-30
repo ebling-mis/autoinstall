@@ -9,6 +9,7 @@ DEPENDENCIES="gitconfig"
 # Installing git
 package_install rsync || retval=1
 package_install git git-doc || retval=1
+package_install git-filter-repo || retval=1
 
 # Configuring git
 start_doing "Configuring git"
