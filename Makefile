@@ -23,7 +23,7 @@ pre-install: $(CONFIGURATION)
 
 .PHONY: security-install
 security-install: pre-install
-	@apt/install.sh # critical
+	@pkg/install.sh # critical
 	@grub2/install.sh # critical
 	-@security/install.sh
 	-@pam/install.sh
@@ -73,7 +73,7 @@ update: $(CONFIGURATION)
 	-@vim/update.sh
 	-@pam/update.sh
 	-@ssh-server/update.sh
-	-@apt/update.sh
+	-@pkg/update.sh
 	-@firefox/update.sh
 	-@multimedia/update.sh
 	-@./post-install.sh --update # post-install

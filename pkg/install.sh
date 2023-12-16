@@ -40,6 +40,9 @@ package_install debconf debconf-utils || retval=1
 # Installing aptitude package manager
 package_install aptitude || retval=1
 
+# Installing snap package manager
+package_install snapd || retval=1
+
 # Return value
 exit $retval
 
