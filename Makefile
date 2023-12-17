@@ -44,7 +44,7 @@ common-install: security-install
 client-install: common-install
 	-@gnome-desktop/install.sh
 	-@java/install.sh
-	-@firefox/install.sh
+	-@browser/install.sh
 	-@latex/install.sh
 	-@spellchecker/install.sh
 	-@archives/install.sh
@@ -74,7 +74,7 @@ update: $(CONFIGURATION)
 	-@pam/update.sh
 	-@ssh-server/update.sh
 	-@pkg/update.sh
-	-@firefox/update.sh
+	-@browser/update.sh
 	-@multimedia/update.sh
 	-@./post-install.sh --update # post-install
 
