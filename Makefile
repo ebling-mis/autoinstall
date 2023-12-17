@@ -36,7 +36,6 @@ common-install: security-install
 	-@sysutils/install.sh
 	-@vim/install.sh
 	-@pager/install.sh
-	-@ntp-client/install.sh
 	-@ssh-client/install.sh
 	-@shell/install.sh
 

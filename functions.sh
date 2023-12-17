@@ -65,7 +65,7 @@ save_var() {
         # Modify the value of the variable
         sed -i -e 's/^\('"$1"'=.*\)$/'"$1"'="'"$2"'"/g' $SELF_CONF_FILE
     fi
-    . ./$SELF_CONF_FILE || exit 1
+    . $SELF_CONF_FILE || exit 1
 }
 # Check if a variable is defined in .autoinstall.lock, and if not, prompt
 # the user

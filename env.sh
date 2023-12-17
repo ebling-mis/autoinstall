@@ -4,18 +4,19 @@
 #          Autoinstall environment          #
 #############################################
 
+AUTOINSTALL_ROOT=$PWD
+
 # This shell script loads the user variables and functions needed to run the
 # autoinstall scripts and execute some target-independant code. It should NOT
 # be edited by the normal user.
 
-USER_CONF_FILE="autoinstall.conf" # must be consistent with name in Makefile
-SELF_CONF_FILE=".autoinstall.lock"
-
+USER_CONF_FILE="$AUTOINSTALL_ROOT/autoinstall.conf" # must be consistent with name in Makefile
+SELF_CONF_FILE="$AUTOINSTALL_ROOT/.autoinstall.lock"
 
 # Load configuration
-. ./$USER_CONF_FILE || exit 1
-. ./functions.sh || exit 1
-[ -f $SELF_CONF_FILE ] && . ./$SELF_CONF_FILE
+. $USER_CONF_FILE || exit 1
+. $AUTOINSTALL_ROOT/functions.sh || exit 1
+[ -f $SELF_CONF_FILE ] && . $SELF_CONF_FILE
 
 # Colors variables
 UNKNOWN="[    ]"
@@ -30,8 +31,8 @@ retval=0
 
 export PATH=/sbin:/usr/sbin:/usr/local/sbin:$PATH
 
-# We change directory
-ROOT=$PWD
+# We change directory so the script may assume it is executed from its
+# own directory
 cd "$(dirname "$0")" || exit 1
 
 # We check that all the dependancies are available in the script directory
