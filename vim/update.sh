@@ -7,30 +7,13 @@ DEPENDENCIES="vimrc"
 . ./env.sh || exit 1
 
 # Reconfiguring vim
-start_doing "Updating vim configuration"
 if [ -x /usr/bin/vim ]; then
-    # Retrieve value of $VIM and $VIMRUNTIME variables
-    # http://vim.wikia.com/wiki/Find_VIMRUNTIME_in_a_bash_script
-    VIM=`vim -e -T dumb --cmd 'exe "set t_cm=\<C-M>"|echo $VIM|quit' | tr -d '\015' `
-    VIMRUNTIME=`vim -e -T dumb --cmd 'exe "set t_cm=\<C-M>"|echo $VIMRUNTIME|quit' | tr -d '\015' `
-    # Determine location of the system vimrc file
-    VIMRC="$VIM/vimrc"
-    if [ -h $VIMRC ]; then
-        # Follow symlink
-        VIMRC=$(file $VIMRC | awk '{print $5}')
-    fi
-    # Update config files if needed
-    if ! diff vimrc $VIMRC > /dev/null 2>&1; then
-        cp -f vimrc $VIMRC
-        finished_doing "$OK" "Configuration updated: vim"
-    else
-        log "vim configuration up-to-date, nothing to do"
-        finished_doing "$OK" "Nothing to do for: vim"
-    fi
+    start_doing "Updating vim configuration"
+    cp -f vimrc /etc/vim/vimrc
+    finished_doing "$OK" "Configuration updated: vim"
 else
-    log "error: vim is not installed on this system"
-    finished_doing "$FAIL" "vim is not installed on this system!"
-    retval=1
+    log "warning: vim is not installed on this system"
+    finished_doing "$WARN" "vim is not installed on this system!"
 fi
 
 # Return value

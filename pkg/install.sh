@@ -31,14 +31,14 @@ fi
 # Updating system
 package_upgrade || retval=1
 
-# Install package for APT over HTTPS (required for some package repositories)
-package_install apt-transport-https || retval=1
-
 # Installing debconf to configure the Debian system
 package_install debconf debconf-utils || retval=1
 
 # Installing aptitude package manager
 package_install aptitude || retval=1
+
+# Installing snap package manager
+package_install snapd || retval=1
 
 # Return value
 exit $retval

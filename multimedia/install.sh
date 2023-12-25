@@ -77,6 +77,7 @@ package_install puddletag || retval=1
 # Replace the default picture reader
 package_remove shotwell shotwell-common || retval=1
 package_install gimp || retval=1
+package_install inkscape || retval=1
 package_install feh || retval=1
 package_install exiv2 || retval=1
 

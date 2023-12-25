@@ -38,12 +38,6 @@ if package_install libpam-pwquality libpwquality-tools; then
     # During installation, pwquality automatically changes the right
     # entry in /etc/pam.d/common-password: we check this
     if [ $(cat /etc/pam.d/common-password | grep -E '^password.*pam_pwquality.so.*$' | wc -l) -eq 1 ]; then
-        # Strengthen default rules:
-        #   difok=3         max 3 characters in common with previous password
-        #   minlen=8        minimal length of the password
-        #   minclass=2      at least 2 characters classes required
-        #   dictcheck=1     password cannot be a dictionnary word
-        sed -i 's?^\(password.*pam_pwquality.so.*\)$?\1 difok=3 minlen=8 minclass=2 dictcheck=1?1' /etc/pam.d/common-password
         log "libpam-pwquality configuration successful"
         log "passwords can be checked with pwscore"
         finished_doing "$OK" "Package configuration completed: libpam-pwquality"
@@ -91,14 +85,7 @@ fi
 start_doing "Securing some system logs"
 chmod -f 660 /var/log/lastlog
 chmod -f 660 /var/log/faillog
-if sed -i -e 's?.*Umask.*?$Umask 0027?' /etc/rsyslog.conf; then
-    log "default umask changed to 0027 in /etc/rsyslog.conf"
-    finished_doing "$OK" "Secured some system logs from being read"
-else
-    log "error: default umask change failed in /etc/rsyslog.conf"
-    finished_doing "$FAIL" "Failed to change default umask for system logs!"
-    retval=1
-fi
+finished_doing "$OK" "Secured some system logs from being read"
 
 # Setting resource limits to users
 # This is mainly useful to avoid "Fork Bombs"

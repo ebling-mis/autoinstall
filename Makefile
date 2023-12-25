@@ -23,7 +23,7 @@ pre-install: $(CONFIGURATION)
 
 .PHONY: security-install
 security-install: pre-install
-	@apt/install.sh # critical
+	@pkg/install.sh # critical
 	@grub2/install.sh # critical
 	-@security/install.sh
 	-@pam/install.sh
@@ -36,7 +36,6 @@ common-install: security-install
 	-@sysutils/install.sh
 	-@vim/install.sh
 	-@pager/install.sh
-	-@ntp-client/install.sh
 	-@ssh-client/install.sh
 	-@shell/install.sh
 
@@ -44,7 +43,7 @@ common-install: security-install
 client-install: common-install
 	-@gnome-desktop/install.sh
 	-@java/install.sh
-	-@firefox/install.sh
+	-@browser/install.sh
 	-@latex/install.sh
 	-@spellchecker/install.sh
 	-@archives/install.sh
@@ -73,8 +72,8 @@ update: $(CONFIGURATION)
 	-@vim/update.sh
 	-@pam/update.sh
 	-@ssh-server/update.sh
-	-@apt/update.sh
-	-@firefox/update.sh
+	-@pkg/update.sh
+	-@browser/update.sh
 	-@multimedia/update.sh
 	-@./post-install.sh --update # post-install
 

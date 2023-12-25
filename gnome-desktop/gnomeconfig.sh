@@ -61,14 +61,10 @@ gsettings set org.gnome.mutter workspaces-only-on-primary false > /dev/null 2>&1
 
 gsettings set org.gnome.nautilus.preferences always-use-location-entry true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.nautilus.preferences confirm-trash true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gtk.Settings.FileChooser sort-directories-first true > /dev/null 2>&1 || echo "WARN: $LINENO"
-# Largeur du panneau de gauche dans l'explorateur
-gsettings set org.gnome.nautilus.window-state sidebar-width 190 > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.window-state start-with-location-bar true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.nautilus.window-state start-with-sidebar true > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 gsettings set org.gnome.settings-daemon.peripherals.touchpad touchpad-enabled true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.settings-daemon.peripherals.touchpad tap-to-click true > /dev/null 2>&1 || echo "WARN: $LINENO"
@@ -94,15 +90,6 @@ if [ -f /usr/share/applications/firefox.desktop ]; then
     gsettings set org.gnome.shell favorite-apps "['firefox.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" > /dev/null 2>&1 || echo "WARN: $LINENO"
 else
     gsettings set org.gnome.shell favorite-apps "['firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" > /dev/null 2>&1 || echo "WARN: $LINENO"
-fi
-
-# KeePassXC configuration
-if [ -f $HOME/.config/keepassxc/keepassxc.ini ]; then
-    echo "" >> $HOME/.config/keepassxc/keepassxc.ini
-    echo "[Browser]" >> $HOME/.config/keepassxc/keepassxc.ini
-    echo "AllowExpiredCredentials=true" >> $HOME/.config/keepassxc/keepassxc.ini
-    echo "Enabled=true" >> $HOME/.config/keepassxc/keepassxc.ini
-    echo "SearchInAllDatabases=true" >> $HOME/.config/keepassxc/keepassxc.ini
 fi
 
 # Informations

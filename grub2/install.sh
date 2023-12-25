@@ -58,12 +58,12 @@ else
 fi
 
 # Creating grub2 password
-start_doing "Creating grub2 password"
 if [ $(grep -ic pbkdf2 /etc/grub.d/00_header) -eq 0 ]; then
     # Asking for a login & a password if not defined
     required_var GRUB2_LOGIN "grub2 login"
     required_var GRUB2_PASSWD "grub2 password" --passwd
     # Creating password
+    start_doing "Creating grub2 password"
     printf "${GRUB2_PASSWD}\n${GRUB2_PASSWD}" > .grub2.tmp
     GRUB2_PASSWD_HASH=$(grub-mkpasswd-pbkdf2 < .grub2.tmp | grep pbkdf2 | sed -e 's/.* \(grub\.pbkdf2\.sha.*\)/\1/g')
     if [ -n $GRUB2_PASSWD_HASH ]; then
@@ -74,7 +74,7 @@ EOF" >> /etc/grub.d/00_header
         log "new grub2 password added in /etc/grub.d/00_header"
         finished_doing "$OK" "New grub2 password set"
     else
-        log "error: failed to hash password, womething went wrong with grub-mkpasswd-pbkdf2"
+        log "error: failed to hash password, something went wrong with grub-mkpasswd-pbkdf2"
         finished_doing "$FAIL" "Failed to hash password, grub is not secured!"
         retval=1
     fi
