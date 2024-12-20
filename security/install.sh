@@ -116,14 +116,6 @@ else
     retval=1
 fi
 
-# Disabling useless daemons
-start_doing "Disabling useless daemons"
-log "disabling bluetooth"
-package_remove bluetooth > /dev/null 2>&1
-insserv -r bluetooth > /dev/null 2>&1
-delgroup bluetooth > /dev/null 2>&1
-finished_doing "$OK" "Disable useless daemons: bluetooth"
-
 # Return value
 exit $retval
 

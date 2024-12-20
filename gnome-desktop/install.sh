@@ -50,7 +50,6 @@ fi
 package_remove alacarte || retval=1             # old GNOME v2 config editor
 package_remove bijiben || retval=1              # note editor
 package_remove cheese || retval=1               # webcam
-package_remove gnome-bluetooth || retval=1
 package_remove gnome-dictionary || retval=1
 package_remove gnome-documents || retval=1
 package_remove gnome-font-viewer || retval=1
