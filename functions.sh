@@ -213,7 +213,7 @@ package_install_from_deb() {
     [ $# -gt 0 ] || return 1
     log "package installation request: $1 (from DEB file $2)"
     start_doing "Installing package $1"
-    if apt install $2 > /dev/null 2>&1; then
+    if dpkg -i $2 > /dev/null 2>&1 || apt-get install -y -f > /dev/null 2>&1; then
         log "package installation completed: $1"
         finished_doing "$OK" "Package installation completed: $1"
     else

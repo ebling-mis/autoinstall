@@ -9,8 +9,8 @@ the software setup.
 
 Currently supported versions include:
 
-  * Debian 11 _(Bullseye)_
   * Debian 12 _(Bookworm)_
+  * Debian 13 _(Trixie)_
 
 
 ## Prerequisites

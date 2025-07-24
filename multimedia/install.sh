@@ -54,7 +54,7 @@ package_remove goobox || retval=1 # default minimal CD reader
 # Install DeaDBeeF
 start_doing "Downloading deadbeef"
 installer=/tmp/deadbeef.deb
-if ! wget -O $installer https://sourceforge.net/projects/deadbeef/files/travis/linux/1.9.3/deadbeef-static_1.9.3-1_amd64.deb/download > /dev/null 2>&1; then
+if ! wget -O $installer https://sourceforge.net/projects/deadbeef/files/travis/linux/1.10.0/deadbeef-static_1.10.0-1_amd64.deb/download > /dev/null 2>&1; then
     log "error: cannot download deadbeef from sourceforge.net"
     finished_doing "$FAIL" "Failed to download deadbeef from sourceforge.net!"
 else
@@ -84,7 +84,7 @@ package_install exiv2 || retval=1
 # Install & configure ImageMagick
 if package_install imagemagick; then
     start_doing "Configuring imagemagick"
-    POLICY_FILE="/etc/ImageMagick-6/policy.xml"
+    POLICY_FILE=$(find /etc/ImageMagick-*/ -name 'policy.xml')
     sed -i 's/\(.*policy domain="resource" name="memory" value="\).*\(".*\)/\11GiB\2/g' $POLICY_FILE
     sed -i 's/\(.*policy domain="resource" name="map" value="\).*\(".*\)/\12GiB\2/g' $POLICY_FILE
     sed -i 's/\(.*policy domain="resource" name="width" value="\).*\(".*\)/\164KP\2/g' $POLICY_FILE

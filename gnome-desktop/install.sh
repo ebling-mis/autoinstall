@@ -47,28 +47,27 @@ else
 fi
 
 # Removing useless packages
-package_remove alacarte || retval=1             # old GNOME v2 config editor
-package_remove bijiben || retval=1              # note editor
-package_remove cheese || retval=1               # webcam
+package_remove alacarte || retval=1             # Old GNOME v2 config editor
+package_remove bijiben || retval=1              # Note editor
+package_remove cheese || retval=1               # Webcam
+package_remove gnome-connections || retval=1    # Remote desktop
 package_remove gnome-dictionary || retval=1
-package_remove gnome-documents || retval=1
 package_remove gnome-font-viewer || retval=1
 package_remove gnome-games || retval=1
 package_remove gnome-logs || retval=1           # Logs viewer
 package_remove gnome-music || retval=1
 package_remove gnome-nettool || retval=1        # Network diagnostic tool for GNOME
 package_remove gnome-photos || retval=1
+package_remove gnome-snapshot || retval=1       # Camera
 package_remove gnome-sound-recorder || retval=1
-package_remove gnome-system-log || retval=1     # Logs viewer
 package_remove gnome-todo || retval=1
+package_remove gnome-tour || retval=1
 package_remove gnome-weather || retval=1
 package_remove im-config || retval=1            # Input mediums
 package_remove malcontent malcontent-gui || retval=1 # Parental control
 package_remove polari || retval=1               # IRC client
 package_remove synaptic || retval=1             # Graphical package manager
 package_remove transmission transmission-common transmission-gtk || retval=1 # Bittorent client
-package_remove vinagre || retval=1              # Remote desktop client for GNOME
-package_remove vino || retval=1                 # VNC client for GNOME
 
 # Completing GNOME desktop installation
 package_install libnotify-bin || retval=1
