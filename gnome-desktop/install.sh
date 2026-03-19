@@ -72,11 +72,11 @@ package_remove transmission transmission-common transmission-gtk || retval=1 # B
 # Completing GNOME desktop installation
 package_install libnotify-bin || retval=1
 package_install gnome-control-center || retval=1
+package_install gnome-text-editor || retval=1
 package_install gnome-tweaks || retval=1
 package_install network-manager network-manager-gnome || retval=1
 package_install nautilus || retval=1
 package_install meld || retval=1
-package_install gedit || retval=1
 package_install file-roller || retval=1
 package_install libreoffice libreoffice-gnome libreoffice-l10n-fr libreoffice-help-fr || retval=1
 
