@@ -28,9 +28,12 @@ cp .bashrc /root/.bashrc
 log "new bash configuration file installed"
 finished_doing "$OK" "Configuration completed: bash"
 
+# Installing python & dependancies
+package_install python3 pylint || retval=1
+
 # Installing ruby & dependancies
 libstd=$(apt-cache search -n ^libstdc\\+\\+-..-dev$ | sort -V | tail -n 1 | awk '{print $1}')
-package_install ruby ruby-dev ruby-bundler gcc g++ $libstd zlib1g-dev
+package_install ruby ruby-dev ruby-bundler gcc g++ $libstd zlib1g-dev || retval=1
 
 # Return value
 exit $retval
