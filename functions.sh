@@ -250,18 +250,3 @@ package_remove() {
     fi
 }
 
-package_install_from_snap() {
-    [ $# -gt 0 ] || return 1
-    log "package installation request: $1 (from snap)"
-    start_doing "Installing package $1"
-    if snap install $1 > /dev/null 2>&1; then
-        log "package installation completed: $1"
-        finished_doing "$OK" "Package installation completed: $1"
-    else
-        log "error: failed to install: $1"
-        finished_doing "$FAIL" "Package installation failed: $1"
-        return 1
-    fi
-
-    return 0
-}
