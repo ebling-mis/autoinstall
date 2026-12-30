@@ -20,6 +20,7 @@ gsettings set org.gnome.desktop.interface enable-animations true > /dev/null 2>&
 
 gsettings set org.gnome.desktop.media-handling automount-open false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.media-handling automount false > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.desktop.privacy disable-camera true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy remove-old-temp-files true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy old-files-age 14 > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.privacy remove-old-trash-files true > /dev/null 2>&1 || echo "WARN: $LINENO"
@@ -33,25 +34,14 @@ gsettings set org.gnome.desktop.wm.preferences theme 'Adwaita' > /dev/null 2>&1 
 gsettings set org.gnome.desktop.wm.preferences titlebar-uses-system-font false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Cantarell Bold 11' > /dev/null 2>&1 || echo "WARN: $LINENO"
 
-# Configuring EOG (Photo Browser)
-gsettings set org.gnome.eog.view transparency 'background' > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.eog.view background-color 'rgb(0,0,0)' > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.eog.ui sidebar false > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.eog.ui statusbar false > /dev/null 2>&1 || echo "WARN: $LINENO"
-
-gsettings set org.gnome.gedit.preferences.editor auto-indent true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor auto-save false > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor bracket-matching true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor create-backup-copy false > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor display-line-numbers true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor highlight-current-line true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor insert-spaces true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor tabs-size 4 > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor use-default-font true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor right-margin-position 80 > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.editor display-right-margin true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.print print-line-numbers 1 > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.gedit.preferences.print print-syntax-highlighting false > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor auto-indent true > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor highlight-current-line true > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor indent-style 'space' > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor tab-width 4 > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor restore-session false > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor show-line-numbers true > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor right-margin-position 80 > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.TextEditor show-right-margin true > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 gsettings set org.gnome.login-screen disable-user-list true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.login-screen enable-smartcard-authentication false > /dev/null 2>&1 || echo "WARN: $LINENO"
@@ -59,20 +49,22 @@ gsettings set org.gnome.login-screen enable-fingerprint-authentication false > /
 
 gsettings set org.gnome.mutter workspaces-only-on-primary false > /dev/null 2>&1 || echo "WARN: $LINENO"
 
+gsettings set org.gnome.nautilus.list-view default-zoom-level 'small' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences always-use-location-entry true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gnome.nautilus.preferences show-create-link true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'never' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view' > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gtk.Settings.FileChooser sort-directories-first true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.nautilus.window-state start-with-location-bar true > /dev/null 2>&1 || echo "WARN: $LINENO"
+gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 gsettings set org.gnome.settings-daemon.peripherals.touchpad touchpad-enabled true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.settings-daemon.peripherals.touchpad tap-to-click true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.settings-daemon.peripherals.touchpad natural-scroll false > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.settings-daemon.peripherals.touchpad horiz-scroll-enabled true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.settings-daemon.peripherals.touchpad disable-while-typing false > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.keyboard remember-numlock-state true > /dev/null 2>&1 || echo "WARN: $LINENO"
-gsettings set org.gnome.settings-daemon.peripherals.keyboard numlock-state 'on' > /dev/null 2>&1 || echo "WARN: $LINENO"
+settings set org.gnome.desktop.peripherals.keyboard remember-numlock-state true > /dev/null 2>&1 || echo "WARN: $LINENO"
+settings set org.gnome.desktop.peripherals.keyboard numlock-state true > /dev/null 2>&1 || echo "WARN: $LINENO"
 xrandr -o normal # fix screen orientation
 gsettings set org.gnome.settings-daemon.peripherals.touchscreen orientation-lock true > /dev/null 2>&1 || echo "WARN: $LINENO"
 gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing' > /dev/null 2>&1 || echo "WARN: $LINENO"
@@ -86,11 +78,7 @@ gsettings set org.gtk.Settings.ColorChooser selected-color "(true, 0.93333333333
 gsettings set org.gtk.Settings.ColorChooser custom-colors "[(0.0, 1.0, 0.0, 1.0)]" > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 # Favorite apps
-if [ -f /usr/share/applications/firefox.desktop ]; then
-    gsettings set org.gnome.shell favorite-apps "['firefox.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" > /dev/null 2>&1 || echo "WARN: $LINENO"
-else
-    gsettings set org.gnome.shell favorite-apps "['firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" > /dev/null 2>&1 || echo "WARN: $LINENO"
-fi
+gsettings set org.gnome.shell favorite-apps "['firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'libreoffice-writer.desktop', 'gnome-terminal.desktop']" > /dev/null 2>&1 || echo "WARN: $LINENO"
 
 # Informations
 echo "Please edit ~/.config/user-dirs.dirs to configure your directories."

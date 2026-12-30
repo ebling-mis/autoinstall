@@ -60,8 +60,8 @@ fi
 
 # Disabling reboot with Ctrl+Alt+Del
 start_doing "Disabling reboot with Ctrl+Alt+Del"
-if ln -sf /bin/true /etc/systemd/system/ctrl-alt-del.target; then
-    log "disabling Ctrl+Alt+Del sequence : symlink creation successful"
+if systemctl mask ctrl-alt-del.target; then
+    log "Ctrl+Alt+Del sequence is now disabled"
     if systemctl daemon-reload; then # Restart systemd services
         log "systemctl daemon reload successful"
         finished_doing "$OK" "Disable reboot by pressing Ctrl+Alt+Del"
@@ -71,8 +71,8 @@ if ln -sf /bin/true /etc/systemd/system/ctrl-alt-del.target; then
         retval=1
     fi
 else
-    log "error: disabling Ctrl+Alt+Del sequence : unable to create symlink"
-    finished_doing "$FAIL" "Disabling Ctrl+Alt+Del sequence: unable to create symlink!"
+    log "error: could not disable Ctrl+Alt+Del sequence"
+    finished_doing "$FAIL" "Disabling Ctrl+Alt+Del sequence failed!"
     retval=1
 fi
 
@@ -115,14 +115,6 @@ else
     finished_doing "$WARN" "Failed to reset permissions to system defaults in /home!"
     retval=1
 fi
-
-# Disabling useless daemons
-start_doing "Disabling useless daemons"
-log "disabling bluetooth"
-package_remove bluetooth > /dev/null 2>&1
-insserv -r bluetooth > /dev/null 2>&1
-delgroup bluetooth > /dev/null 2>&1
-finished_doing "$OK" "Disable useless daemons: bluetooth"
 
 # Return value
 exit $retval

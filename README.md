@@ -9,8 +9,8 @@ the software setup.
 
 Currently supported versions include:
 
-  * Debian 11 _(Bullseye)_
   * Debian 12 _(Bookworm)_
+  * Debian 13 _(Trixie)_
 
 
 ## Prerequisites
@@ -35,7 +35,7 @@ install a few depedancies by hand before downloading the AutoInstall itself:
 
 > apt-get -y install git lsb-release make
 >
-> git clone https://bitbucket.org/ebling-mis/autoinstall.git
+> git clone <repository_url>
 
 It is recommanded to clone the AutoInstall repository somewhere in the /root
 directory of the computer.
@@ -104,7 +104,5 @@ instance.
 ## Development, release notes and bugs
 
 Further informations about AutoInstall development can be found in
-[the wiki of this repository](https://bitbucket.org/ebling-mis/autoinstall/wiki).
-
-If you find any bug, please submit it to **ebling _DOT_ mis _AT_ protonmail _DOT_ com**. Thanks!
+*the wiki of this repository*.
 
